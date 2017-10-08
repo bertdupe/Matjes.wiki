@@ -2,12 +2,14 @@
 
 To ease the development of the code and to simplify the merging procedure between the different groups, some simple rules should be followed. Here is a small summary of these rules:
 
-1 The developers should compile the code with the make file `make.debug-serial`. This make file uses gfortran to compile the code. It will check everything that can be checked (unused variables, subroutine and function call - type and number of variable). It compiles with backtrace and full debugging options. With this makefile, all warnings are considered as errors and will stop the compilation.
+1. The developers should compile the code with the make file `make.debug-serial`. This make file uses gfortran to compile the code. It will check everything that can be checked (unused variables, subroutine and function call - type and number of variable). It compiles with backtrace and full debugging options. With this makefile, all warnings are considered as errors and will stop the compilation.
 
-2 The file names should not contain any *_*. Use *-* instead if it is necessary. The default extension if *.f90*.
+2. The file names should not contain any **_**. Use **-** instead if it is necessary.
 
-3 All modules should start with *m_*. The module names should have the same name as the file names. In that case, the *-* sign should be replaced by *_*. Example: The module contained in `init-spin.f90` should be called `m_init_spin`.
+3. The default extension if **.f90**.
 
-4 try as much as possible to code *interfaces* containing *module procedures*. The compiler will then check the type and the size of variables that are passed as arguments to choose the good subroutines. On top of that, it will make sure that there are no memory corruption or memory loss
+4. All modules should start with **m_**. The module names should have the same name as the file names. In that case, the **-** sign should be replaced by **_**. Example: The module contained in `init-spin.f90` should be called `m_init_spin`.
 
-5 If you code in MPI or Cuda, write the parallel commands into single subroutines. The reason is to try to avoid as much as possible the CPP pre-compiler options mixed with the serial subroutine. Adding precompiler options decrease the readability of the code.
+5. try as much as possible to code **interfaces** containing *module procedures*. The compiler will then check the type and the size of variables that are passed as arguments to choose the good subroutines. On top of that, it will make sure that there are no memory corruption or memory loss
+
+6. If you code in MPI or Cuda, write the parallel commands into single subroutines. The reason is to try to avoid as much as possible the CPP pre-compiler options mixed with the serial subroutine. Adding precompiler options decrease the readability of the code.
