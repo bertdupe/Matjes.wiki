@@ -27,5 +27,5 @@ At the end, we average over the average steps.
 ### Literature for reading
 
 * G. T. u. N. M. Newman, Mark EJ und Barkema. *Monte Carlo methods in statistical physics*, volume **13**. Clarendon Press Oxford, (1999).
-* Metropolis, A. Rosenbluth, Marshall Rosenbluth, A. Teller und Edward Teller: *Equation of state calculation by fast computing machines**. In: Journal of Chemical Physics. Band 21, 1953, S. 1087–1092
+* Metropolis, A. Rosenbluth, Marshall Rosenbluth, A. Teller und Edward Teller: *Equation of state calculation by fast computing machines*. In: Journal of Chemical Physics. Band 21, 1953, S. 1087–1092
 * T. Müller-Gronbach, E. Novak, and K. Ritter. *Monte Carlo-Algorithmen*. Springer- Verlag, (2012).
