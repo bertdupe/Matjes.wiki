@@ -25,6 +25,7 @@ At the end, we average over the average steps.
 ![](https://www.sinova-group.physik.uni-mainz.de/files/2018/01/Bildschirmfoto-2018-01-10-um-11.44.33.png)
 
 ### Literature for reading
-* Metropolis, A. Rosenbluth, Marshall Rosenbluth, A. Teller und Edward Teller: Equation of state calculation by fast computing machines. In: Journal of Chemical Physics. Band 21, 1953, S. 1087–1092
-* G. T. u. N. M. Newman, Mark EJ und Barkema. Monte Carlo methods in statistical physics, volume 13. Clarendon Press Oxford, (1999).
-* T. Müller-Gronbach, E. Novak, and K. Ritter. Monte Carlo-Algorithmen. Springer- Verlag, (2012).
+
+* G. T. u. N. M. Newman, Mark EJ und Barkema. *Monte Carlo methods in statistical physics*, volume **13**. Clarendon Press Oxford, (1999).
+* Metropolis, A. Rosenbluth, Marshall Rosenbluth, A. Teller und Edward Teller: *Equation of state calculation by fast computing machines**. In: Journal of Chemical Physics. Band 21, 1953, S. 1087–1092
+* T. Müller-Gronbach, E. Novak, and K. Ritter. *Monte Carlo-Algorithmen*. Springer- Verlag, (2012).
