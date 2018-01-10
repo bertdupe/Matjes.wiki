@@ -1,3 +1,4 @@
+### Theory
 A Monte-Carlo (MC) algorithms are using random numbers. One of the most famous examples for a MC-simulation is the calculation of π, which you can find on the internet. 
 
 The goal of theoretical investigations using MC simulations of thermic systems is to calculate the expectation value of the energy and other thermodynamically quantities depending on temperature.
@@ -13,3 +14,12 @@ The starting point of a MC simulation is a starting configuration of a spin stru
 *p<sub>relax</sub> = (X<sub>i</sub>|X<sub>i+1</sub>) =1* if ∆E ≤ 0 and the energy of the new state *X<sub>i+1</sub>* is lower, and *p<sub>relax</sub>(X<sub>i</sub>|X<sub>i+1</sub>) = e<sup>−β∆E</sup>* if ∆E > 0 and the energy of the new state *X<sub>i+1</sub>* is higher. The random orientation in Fig.(b) is chosen in a solid angle (blue shaded area in Fig. (a)) which yield an average exchange of the spin with a probability of 50%.
 
 ![](https://www.sinova-group.physik.uni-mainz.de/files/2018/01/Bildschirmfoto-2018-01-10-um-11.49.19.png)
+
+### Practice
+
+In practice, we distinguish between three different MC-steps.
+First, we relax the system to the next local energy minimum (relaxation steps).
+Then we sample our states (average steps), these are the *X<sub>i</sub>* states from above.
+In between the average steps, we do autocorrelation steps. 
+At the end, we average over the average steps.
+![](https://www.sinova-group.physik.uni-mainz.de/files/2018/01/Bildschirmfoto-2018-01-10-um-11.44.33.png)
