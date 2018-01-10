@@ -1,5 +1,5 @@
 ### Theory
-A Monte-Carlo (MC) algorithms are using random numbers. One of the most famous examples for a MC-simulation is the calculation of π, which you can find on the internet. 
+Monte-Carlo (MC) algorithms are using random numbers. One of the most famous examples for a MC-simulation is the calculation of π, which you can find on the internet. 
 
 The goal of theoretical investigations using MC simulations of thermic systems is to calculate the expectation value of the energy and other thermodynamically quantities depending on temperature.
 In order to calculate this numerically, all possible states in a Boltzmann distribution have to be taken into account and the expectation value of your observable A is *⟨A⟩ = ∑ A<sub>n</sub> e<sup>-βE<sub>n</sub>*, where *E<sub>n</sub>* is the energy of state *X<sub>n</sub>*, *A<sub>n</sub>* the value of *A* in state *X<sub>n</sub>* and *β=1/k<sub>B</sub>T*. This needs an enormous calculation effort. 
