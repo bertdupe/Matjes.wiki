@@ -6,8 +6,8 @@ The schematic procedure of the PTMC is shown in Fig. YX and explained in the fol
 
 1. Create R identical spin structures, the so-called replicas.
 2. Relax the Replicas with the Metropolis MC Algorithm into the next local energy minimum. The system at temperature Ti is then in state Xm with the energy Em.
-3. After relaxation, the spin structures of adjacent temperatures are swapped with a certain probability p_swap, which depends on the Energy of the spin strutcures E_mn and the temperatures Ti, i+1 of the (beteilitgten) replicas. Then p_swap is: 
-pswap = min(1, exp(∆β∆E)), 
+3. After relaxation, the spin structures of adjacent temperatures are swapped with a certain probability *p<sub>swap</sub>*, which depends on the Energy of the spin strutcures E_mn and the temperatures *T<sub>i,i+1</sub>* of the (beteilitgten) replicas. Then *p<sub>swap</sub>* is: 
+*p<sub>swap</sub>* = min(1, exp(∆β∆E)), 
 which means, that on the one hand the replicas were always swapped, if the energy of the replica with higher temperature is lower (pswap = 1 if ∆β∆E ≥ 0. In that case, the replica at lower temperature is certainly in a local energy minimum and can so exit it. On the other hand, the replicas were swapped with a probability e∆β∆E , if energy of the replica with lower temperature is lower (∆β∆E < 0). Here, it is ∆β = 1/(kBTi+1) − 1/(kBTi) and ∆E = En − Em . The higher the energy difference or temperature difference is, the lower the swapping probability is. 
 4. After the swapping, the replicas are again relaxed with the Metropolis MC algorithm (step 2) and swapped afterwards. These relaxation steps are the autocorrelation steps, since they ensure the decorrelation between the spin structures. 
 5 During the simulation time, all relaxed energies Em (and other quantities), which occurred at a certain temperature are stored, at the end, the average value, and other thermodynamic quantities are calculated for this temperature. 
