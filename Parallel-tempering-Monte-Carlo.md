@@ -12,8 +12,8 @@ which means, that on the one hand the replicas were always swapped, if the energ
 5 During the simulation time, all relaxed energies Em (and other quantities), which occurred at a certain temperature are stored, at the end, the average value, and other thermodynamic quantities are calculated for this temperature. 
 When choosing the temperature steps, it is important to choose enough steps to make sure, that the temperature difference is small enough to ensure a swapping of the replicas. When choosing too much temperature steps, it needs a long time for one replica, sample the whole temperature range. The highest temperature should be choosen large enough, that only one minimum of the free energy exists, because only then, the replica can completely forget the minimum, in which it was trapped. The lowest temperature can be chosen in the range of interest.
 
-Literature for reading:
-.	R. H. Swendsen and J.-S. Wang. Physical Review Letters 57, (1986).
-.	C. J. Geyer. (1991).  
-.	K. Hukushima and K. Nemoto. Journal of the Physical Society of Japan 65, (1996).  
-.	Earl, David J and Deem, Michael W. Phys. Chem. Chem. Phys. 7 (2005)
+### Literature for reading:
+* R. H. Swendsen and J.-S. Wang. *Physical Review Letters* **57**, (1986).
+* C. J. Geyer. (1991).  
+* K. Hukushima and K. Nemoto. *Journal of the Physical Society of Japan* **65**, (1996).  
+* Earl, David J and Deem, Michael W.. *Phys. Chem. Chem. Phys.* **7** (2005)
