@@ -6,7 +6,8 @@ Due to frustration of the magnetic interactions, the spin system can exhibit at 
 ### Parallel-Tempering Monte-Carlo (PTMC)
 The idea of the PTMC is to overcome energy barriers with thermal energy and so exit metastable states. During the simulation time, one spin structure is heated up and cooled down. The parallelism is refelected in the parallel simulation of different spin structures at different temperatures at the same time. 
 The schematic procedure of the PTMC is shown in Fig. YX and explained in the following. 
-![](https://www.sinova-group.physik.uni-mainz.de/files/2018/01/Bildschirmfoto-2018-01-22-um-10.08.46-1.png)
+
+<img src="https://www.sinova-group.physik.uni-mainz.de/files/2018/01/Bildschirmfoto-2018-01-22-um-10.08.46-1.png" width="450">
 
 1. Create R identical spin structures, the so-called replicas.
 2. Relax the Replicas with the Metropolis MC Algorithm into the next local energy minimum. The system at temperature *T<sub>i</sub>* is then in state *X<sub>m</sub>* with the energy *E<sub>m</sub>*.
