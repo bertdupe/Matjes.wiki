@@ -9,10 +9,12 @@ The schematic procedure of the PTMC is shown in the following figure and explain
 
 <img src="https://www.sinova-group.physik.uni-mainz.de/files/2018/01/Bildschirmfoto-2018-01-22-um-10.08.46-1.png" width="450">
 
-1. Create R identical spin structures, the so-called replicas. They are then distributed over the temperature range. 
-2. Relax the Replicas with the Metropolis MC Algorithm into the next local energy minimum. The system at temperature *T<sub>i</sub>* is then in state *X<sub>m</sub>* with the energy *E<sub>m</sub>*.
-3. After relaxation, the spin structures of adjacent temperatures are swapped with a certain probability *p<sub>swap</sub>*, which depends on the Energy of the spin strutcures E_mn and the temperatures *T<sub>i,i+1</sub>* of the (beteilitgten) replicas. Then *p<sub>swap</sub>* is: 
+1. Create R identical spin structures, the so-called replicas. They are then distributed over the temperature range (T*<sub>1</sub>* - T*<sub>8</sub>* in the figure). 
+2. Relax the Replicas with the [[Metropolis MC|Metropolis Monte Carlo]] algorithm into the next local energy minimum (MC-Relaxation). The system at temperature *T<sub>i</sub>* is then in state *X<sub>m</sub>* with the energy *E<sub>m</sub>*.
+3. After relaxation, the spin structures of adjacent temperatures are swapped with a certain probability *p<sub>swap</sub>*, which depends on the Energy of the spin structures *E<sub>m,n</sub>* and the temperatures *T<sub>i,i+1</sub>* of the (beteilitgten) replicas (PTMC). Then *p<sub>swap</sub>* is: 
+
 *p<sub>swap</sub>* = min(1, exp(∆*β*∆*E*)), 
+
 which means, that on the one hand the replicas were always swapped, if the energy of the replica with higher temperature is lower (*p<sub>swap</sub>* = 1 if ∆*β*∆*E* ≥ 0. In that case, the replica at lower temperature is certainly in a local energy minimum and can so exit it. On the other hand, the replicas were swapped with a probability exp(∆*β*∆*E*), if energy of the replica with lower temperature is lower (∆*β*∆*E* < 0). Here, it is ∆*β* = 1/(*k<sub>B</sub>T<sub>i+1</sub>*) − 1/(*k<sub>B</sub>T<sub>i</sub>*) and ∆*E* = *E<sub>n</sub>* - *E<sub>m</sub>*. The higher the energy difference or temperature difference is, the lower the swapping probability is. 
 4. After the swapping, the replicas are again relaxed with the [[Metropolis MC|Metropolis Monte Carlo]] algorithm (step 2) and swapped afterwards. These relaxation steps are the autocorrelation steps, since they ensure the decorrelation between the spin structures. 
 5. During the simulation time, all relaxed energies *E<sub>m</sub>* (and other quantities), which occurred at a certain temperature are stored, at the end, the average value, and other thermodynamic quantities are calculated for this temperature. 
