@@ -1,5 +1,6 @@
 ### Why do we need the Parallel Tempering Monte Carlo (PTMC)
 Due to frustration of the magnetic interactions, the spin system can exhibit at finite temperature many metastable states, as for example skyrmions, antiskyrmions or higher order skyrmions. Especially in the region of the phase transition, the huge amount of metastable states creates a lot of local energy minima in the energy landscape (Fig. XY). The [[Metropolis MC|Metropolis Monte Carlo]] algorithm can only overcome energy barriers which are smaller than kBT and the system can be trapped in a local energy minima during the whole simulation time. To sample a larger volume of the phase space (and sample much more different states) is needed to receive a good estimated value of the thermodynamic quantities. Therefore, a technique is needed, which can overcome energy barriers, exit metastable states and can reach the ground state of the system at least once during the simulation time. Such a technique is the PTMC.
+
 <img src="https://www.sinova-group.physik.uni-mainz.de/files/2018/01/Bildschirmfoto-2018-01-22-um-10.06.29.png" width="250">
 
 ### Parallel-Tempering Monte-Carlo (PTMC)
