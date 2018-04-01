@@ -18,7 +18,7 @@ Usually, the LL equation is extended by the temperature or by the torque and has
 
 To convert the LL to the LLG, we start from the LLG. Each side of the LLG must be multiplied by *M &times;*. This gives:
 
-*&hbar; (M &times; dM/dt)= M &times; (M &times; B) + &alpha; M &times (M &times; dM/dt)*
+*&hbar; (M &times; dM/dt)= M &times; (M &times; B) + &alpha; M &times; (M &times; dM/dt)*
 
 This equation can be replaced in the LLG equation
 
