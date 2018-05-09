@@ -35,7 +35,7 @@ The undamped LL equation can be extended by a phenomenological damping term whic
 
 The first term on the right side is the precession term (blue arrow in the following figure) the second term is the damping term (red arrow in the following figure) of the magnetic moments into the direction of the effective field. 
 
-![width = 350](https://www.sinova-group.physik.uni-mainz.de/files/2018/05/Bildschirmfoto-2018-05-09-um-16.56.17.png)
+<img src="https://www.sinova-group.physik.uni-mainz.de/files/2018/05/Bildschirmfoto-2018-05-09-um-16.56.17.png" width="350">
 
 
 For very large damping terms &alpha;<sub>LL</sub>, the LL equation yield wrong results.
