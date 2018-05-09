@@ -9,7 +9,7 @@ The dynamics of the magnetic moments is described with the Landau-Lifschitz (LL)
 # Magnetic moment in an effective (magnetic) field
 
 ## Without damping
-The quantum mechanical equation of motion of the expectation value &#60; *S*&#62; of for a single spin *<math>\vec S<math>* is given by 
+The quantum mechanical equation of motion of the expectation value &#60; *S*&#62; of for a single spin *<math>\vec S</math>* is given by 
 
 *i&hbar;* d/d*t* &lt;*S*&gt;(*t*) = <[*S*,*H*(*S*,*t*)]>, 
 
