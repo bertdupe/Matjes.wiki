@@ -33,6 +33,14 @@ The undamped LL equation can be extended by a phenomenological damping term whic
 
 *&part;* **m**<sub>*i*</sub> / *&part;t* = -*&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> - &alpha;<sub>LL</sub>/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>)
 
+The first term on the right side is the precession term (blue arrow in the following figure) the second term is the damping term (red arrow in the following figure) of the magnetic moments into the direction of the effective field. 
+
+![](https://www.sinova-group.physik.uni-mainz.de/files/2018/05/Bildschirmfoto-2018-05-09-um-16.56.17.png)
+
+
+For very large damping terms &alpha;<sub>LL</sub>, the LL equation yield wrong results.
+
+Therefore, the LLG equation with another damping term can be used. 
 
 # From the Landau Lifschitz (LL) to the Landau Lifschitz Gilbert (LLG) equation
 
