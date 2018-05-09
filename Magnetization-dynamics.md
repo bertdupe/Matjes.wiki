@@ -23,7 +23,7 @@ We now apply the following aspects:
 
 This yields the LL equation without damping:
 
-*Delta m_i/ dt = -*&gamma;*/*&mu;*<sub>*s*</sub>**m**<sub>*i*</sub>&times; **H**<sub>*i*,eff</sub>  
+*&part;* **m**<sub>*i*</sub>/ *&part;t* = -*&gamma;*/*&mu;*<sub>*s*</sub>**m**<sub>*i*</sub>&times; **H**<sub>*i*,eff</sub>  
 
 So the magnetic moment **m**<sub>*i*</sub> precesses around the effective field **H**<sub>*i*,eff</sub> without changing its length. 
 
