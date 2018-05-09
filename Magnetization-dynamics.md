@@ -1,4 +1,38 @@
+# TEXT NOT READY!
+
 # Introduction
+
+In order to describe the time dependent behaviour of magnetic moments in an effective field, we use the magnetization dynamics. 
+
+The dynamics of the magnetic moments is described with the Landau-Lifschitz (LL) or Landau-Lifschitz-Gilbert (LLG) equation, which are classical equations of motion based on a quantum mechanical spin system. The two equations differ in the describtion of the damping but can be converted into each other, which will be shown below. 
+
+# Magnetic moment in an effective (magnetic) field
+
+## Without damping
+The quantum mechanical equation of motion of the expectation value <S> of for a single spin S is given by 
+
+*i&hbar d/dt<S>(t) = <[S,H(S,t)]> *, 
+
+where H(S,t) is the Hamilton operator.
+
+We now apply the following aspects:
+-	For isotropic Hamiltonian holds: *<[S, H]> = -i&hbar; <S x &part; H/&part; S>*
+-	Transition from quantum mechanical to classical equation of motion via Ehrenfest theorem: *s = <S>* and *H = <H>*
+-	Spin s and normalized magnetic moment m = &mu;_i/&mu;_s  (&mu;_i: magnetic moment, &mu;_s: absolute value of *&mu;_i*) are connected via the gyromaganetic ratio: *s_i = - M_i/&gamma; = - &mu;_B &mi; / &gamma;* (here, *&gamma;* is the absolute value of the gyromagnetic ratio)
+-	For the effective magnetic field holds:* H_i,eff = -(&part; H / &part; m_i)*
+
+This yields the LL equation without damping:
+
+*Delta m_i/ dt = -&gamma;/&mu;_s m_i &times; H*
+
+So the magnetic moment *m_i* precesses around the effective field without changing its length. 
+
+## With damping
+
+The undamped LL equation can be extended by a phenomenological damping term which yiels the LL equation: 
+
+*Delta m_i/ dt = -&gamma;/&mu;_s m_i &times; H - &alpha;_LL/&mu;_s m_i &times; (m_i &times; H) *
+
 
 # From the Landau Lifschitz (LL) to the Landau Lifschitz Gilbert (LLG) equation
 
@@ -27,3 +61,6 @@ This equation can be replaced in the LLG equation
 Ce qui conduit à
 
 *(&hbar;^2 + &alpha;^2) dM/dt= &hbar; (M &times; B) + &alpha; (M &times; (M &times; B)
+
+
+# Integration mechanism
