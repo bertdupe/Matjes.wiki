@@ -11,14 +11,14 @@ The dynamics of the magnetic moments is described with the Landau-Lifschitz (LL)
 ## Without damping
 The quantum mechanical equation of motion of the expectation value &#60;**S**&#62; of for a single spin **S** is given by 
 
-*i&hbar;* d/d*t* &lt;*S*&gt;(*t*) = <[*S*,*H*(*S*,*t*)]>, 
+*i&hbar;* d/d*t* &lt;**S**&gt;(*t*) = <[**S**,*&Hcirc;*(**S**,*t*)]>, 
 
-where H(S,t) is the Hamilton operator.
+where *&Hcirc;*(**S**,*t*) is the Hamilton operator.
 
 We now apply the following aspects:
--	For isotropic Hamiltonian holds: *<[S, H]> = -i&hbar; <S x &part; H/&part; S>*
--	Transition from quantum mechanical to classical equation of motion via Ehrenfest theorem: *s = <S>* and *H = <H>*
--	Spin s and normalized magnetic moment m = &mu;_i/&mu;_s  (&mu;_i: magnetic moment, &mu;_s: absolute value of *&mu;_i*) are connected via the gyromaganetic ratio: *s_i = - M_i/&gamma; = - &mu;_B &mi; / &gamma;* (here, *&gamma;* is the absolute value of the gyromagnetic ratio)
+-	For isotropic Hamiltonian holds: <[**S**,*&Hcirc;*]> = -*i&hbar;* <**S** &times;*&part; &Hcirc;/&part;* **S**>
+-	Transition from quantum mechanical to classical equation of motion via Ehrenfest theorem: **s** = <**S**> and *&Hcirc;* = <*H*>
+-	Spin **s** and normalized magnetic moment **m**<sub>i</sub> = **&mu;** **<sub>i</sub> /&mu; **<sub>s</sub>   (&mu; **<sub>i</sub>: magnetic moment, &mu; ** *<sub>s</sub>*: absolute value of **&mu; ** *<sub>i</sub>*) are connected via the gyromaganetic ratio: **s** *<sub>i</sub>* = - ** M** *<sub>i</sub>/&gamma;* = - &mu; *<sub>i</sub>* **m** *<sub>i</sub>*; / &gamma;* (here, *&gamma;* is the absolute value of the gyromagnetic ratio)
 -	For the effective magnetic field holds:* H_i,eff = -(&part; H / &part; m_i)*
 
 This yields the LL equation without damping:
