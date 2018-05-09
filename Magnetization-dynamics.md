@@ -23,7 +23,7 @@ We now apply the following aspects:
 
 This yields the LL equation without damping:
 
-*&part;* **m**<sub>*i*</sub>/ *&part;t* = -*&gamma;*/*&mu;*<sub>*s*</sub>**m**<sub>*i*</sub>&times; **H**<sub>*i*,eff</sub>  
+*&part;* **m**<sub>*i*</sub> / *&part;t* = -*&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>  
 
 So the magnetic moment **m**<sub>*i*</sub> precesses around the effective field **H**<sub>*i*,eff</sub> without changing its length. 
 
@@ -31,7 +31,7 @@ So the magnetic moment **m**<sub>*i*</sub> precesses around the effective field 
 
 The undamped LL equation can be extended by a phenomenological damping term which yiels the LL equation: 
 
-*Delta m_i/ dt = -&gamma;/&mu;_s m_i &times; H - &alpha;_LL/&mu;_s m_i &times; (m_i &times; H) *
+*&part;* **m**<sub>*i*</sub> / *&part;t* = -*&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> - &alpha;<sub>LL</sub>/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>)
 
 
 # From the Landau Lifschitz (LL) to the Landau Lifschitz Gilbert (LLG) equation
