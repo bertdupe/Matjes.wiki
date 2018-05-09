@@ -6,10 +6,10 @@ In order to describe the time dependent behaviour of magnetic moments in an effe
 
 The dynamics of the magnetic moments is described with the Landau-Lifschitz (LL) or Landau-Lifschitz-Gilbert (LLG) equation, which are classical equations of motion based on a quantum mechanical spin system. The two equations differ in the describtion of the damping but can be converted into each other, which will be shown below. 
 
-# Magnetic moment in an effective (magnetic) field
+# Magnetic moment in an effective field
 
 ## Without damping
-The quantum mechanical equation of motion of the expectation value <S> of for a single spin S is given by 
+The quantum mechanical equation of motion of the expectation value *<S>* of for a single spin S is given by 
 
 *i&hbar d/dt<S>(t) = <[S,H(S,t)]> *, 
 
