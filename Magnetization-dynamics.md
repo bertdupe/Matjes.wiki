@@ -54,6 +54,11 @@ It can be shown, that this equation can be transformed into a LL like form, whic
 *&part;* **m**<sub>*i*</sub> / *&part;t* = - <sup>&gamma;</sup>/<sub>(1+&alpha;<sup>2</sup>)*&mu;*<sub>*s*</sub></sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> - <sup>&gamma;&alpha;</sup>/<sub>(1+&alpha;<sup>2</sup>)</sub> **m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>)
 
 The difference between the LL and LLG equation is small for &alpha;<<1.
+
+In the case of the LLG equation, the damping also influences the precession. 
+
+For small damping &alpha;<sup>2</sup> is negligible, and with &alpha;<sub>LL</sub> = &gamma;&alpha; the LL and LLG are the same. 
+
 In the following, we will show, how the Gilbert equation is transformed to the LLG equation. 
 
 ### Transformation of Gilbert equation to LLG equation
@@ -68,6 +73,11 @@ This (**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t* ) can
 
 With the Leibniz rule for double cross product, **m**<sub>*i*</sub><sup>*2*</sup> = 1 and **m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t* = 0 we yield the LLG equation.
 
+## Thermal excitations
+
+To include the temperature, an effective noise **&ceta;**<sub>*i*</sub> is included to the effective field **H**<sub>*i*,eff</sub>. 
+It follows the stochastic LLG equation:
+*&part;* **m**<sub>*i*</sub> / *&part;t* = - <sup>&gamma;</sup>/<sub>(1+&alpha;<sup>2</sup>)*&mu;*<sub>*s*</sub></sub> **m**<sub>*i*</sub> &times; [**H**<sub>*i*,eff</sub>+**&ceta;**<sub>*i*</sub>] - <sup>&gamma;&alpha;</sup>/<sub>(1+&alpha;<sup>2</sup>)</sub> **m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; [**H**<sub>*i*,eff</sub>+**&ceta;**<sub>*i*</sub>])
 
 <!--
 
