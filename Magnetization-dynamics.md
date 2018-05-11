@@ -42,10 +42,18 @@ For very large damping terms &alpha;<sub>LL</sub>, the LL equation yield wrong r
 Therefore, the LLG equation with another damping term can be used. 
 
 ### LLG equation
-In order to avoid the wrong results for &alpha;<sub>LL</sub> &rarr; &infin;, the LLG equation can be used, which is: 
+In order to avoid the wrong results for &alpha;<sub>LL</sub> &rarr; &infin;, the following Gilbert equation was proposed:
 
-*&part;* **m**<sub>*i*</sub> / *&part;t* = -*&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> - &alpha;(**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t*)
+*&part;* **m**<sub>*i*</sub> / *&part;t* = -*&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> - &alpha;(**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t*) ,
 
+where &alpha; is the Gilbert damping constant. The damping term is now dependent on the derivation of the magnetic moment with time (*&part;* **m**<sub>*i*</sub> / *&part;t*). 
+
+It can be shown, that this equation can be transformed into 
+
+
+<!--
+
+This is another way of writing the LL(G) equation, with other definitions of the prefactors. 
 ## How to convert from LL to LLG
 
 To convert the LL to the LLG, we start from the LLG. Each side of the LLG must be multiplied by *M &times;*. This gives:
@@ -59,9 +67,6 @@ This equation can be replaced in the LLG equation
 Ce qui conduit à
 
 *(&hbar;^2 + &alpha;^2) dM/dt= &hbar; (M &times; B) + &alpha; (M &times; (M &times; B)
-
-<!--
-This is another way of writing the LL(G) equation, with other definitions of the prefactors. 
 
 # From the Landau Lifschitz (LL) to the Landau Lifschitz Gilbert (LLG) equation
 
