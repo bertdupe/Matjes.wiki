@@ -81,7 +81,11 @@ It follows the stochastic LLG equation:
 *&part;* **m**<sub>*i*</sub> / *&part;t* = - <sup>&gamma;</sup>/<sub>(1+&alpha;<sup>2</sup>)*&mu;*<sub>*s*</sub></sub> **m**<sub>*i*</sub> &times; [**H**<sub>*i*,eff</sub>+**&zeta;**<sub>*i*</sub>] - <sup>&gamma;&alpha;</sup>/<sub>(1+&alpha;<sup>2</sup>)</sub> **m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; [**H**<sub>*i*,eff</sub>+**&zeta;**<sub>*i*</sub>])
 
 The noise is a white noise with:
-<**&zeta;**<sub>*I*</sub>> = 0.
+<**&zeta;**<sub>*i*</sub>> = 0.
+
+## (Current induced) spin transfer torque model
+
+
 
 <!--
 
