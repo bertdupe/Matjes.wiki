@@ -7,7 +7,7 @@ In order to describe the time dependent behaviour of magnetic moments in an effe
 The dynamics of the magnetic moments is described with the Landau-Lifschitz (LL) or Landau-Lifschitz-Gilbert (LLG) equation, which are classical equations of motion based on a quantum mechanical spin system. The two equations differ in the describtion of the damping.
 
 # Magnetic moment in an effective field
-We will derive the classical LL(G) equation based on a quantum spin system for a magnetic moment **M** in an effective field **H**<sub>*i*,eff</sub>, first without, then with damping. 
+First, we will derive the classical LL(G) equation based on a quantum spin system for a magnetic moment **M** in an effective field **H**<sub>*i*,eff</sub>, first without, then with damping. After we will show how thermal noise is included, then, a electric current is also considered within the spin transfer torque model.
 
 ## Without damping
 The quantum mechanical equation of motion of the expectation value &#60;**S**&#62; of for a single spin **S** is given by 
@@ -83,7 +83,7 @@ It follows the stochastic LLG equation:
 The noise is a white noise with:
 <**&zeta;**<sub>*i*</sub>> = 0.
 
-## (Current induced) spin transfer torque model
+## With electric current
 
 
 
