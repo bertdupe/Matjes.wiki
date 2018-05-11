@@ -55,6 +55,24 @@ It can be shown, that this equation can be transformed into a LL like form, whic
 The difference between the LL and LLG equation is small for &alpha;<<1.
 In the following, we will show, how the Gilbert equation is transformed to the LLG equation. 
 
+### Transformation of Gilbert equation to LLG equation
+
+We start from Gilbert equation. Each side of the LLG must be multiplied by **m**<sub>*i*</sub> &times;. This gives:
+
+**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t* = - *&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>) - &alpha;**m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t*), 
+
+This (**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t* ) can now be replaced in the Gilbert equation and all parts with a time derivative can be put on one side. 
+
+*&part;* **m**<sub>*i*</sub> / *&part;t* - &alpha;<sup>*2*</sup>**m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t*)= - &gamma;/*&mu;*<sub>*s*</sub> (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>) - &gamma;&alpha;/*&mu;*<sub>*s*</sub>**m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>)
+
+**m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>) 
+
+
+
+<!--
+
+This is another way of writing the LL(G) equation, with other definitions of the prefactors. 
+
 ## How to convert from LL to LLG
 
 To convert the LL to the LLG, we start from the LLG. Each side of the LLG must be multiplied by *M &times;*. This gives:
@@ -68,9 +86,7 @@ This equation can be replaced in the LLG equation
 Ce qui conduit à
 
 *(&hbar;^2 + &alpha;^2) dM/dt= &hbar; (M &times; B) + &alpha; (M &times; (M &times; B)
-<!--
 
-This is another way of writing the LL(G) equation, with other definitions of the prefactors. 
 # From the Landau Lifschitz (LL) to the Landau Lifschitz Gilbert (LLG) equation
 
 In the classical approximation of the magnetization, the dynamics of magnetic moments is governed by the Landau Lifschitz equation:
