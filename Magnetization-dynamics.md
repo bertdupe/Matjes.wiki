@@ -50,7 +50,7 @@ where &alpha; is the Gilbert damping constant. The damping term is now dependent
 
 It can be shown, that this equation can be transformed into a LL like form, which is then called the LLG equation: 
 
-*&part;* **m**<sub>*i*</sub> / *&part;t* = <sup>-*&gamma;*</sup>/<sub>*&mu;*<sub>*s*</sub></sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> - &alpha;<sub>LL</sub>/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>)
+*&part;* **m**<sub>*i*</sub> / *&part;t* = -<sup>*&gamma;*</sup>/<sub>(1+&alpha;<sup>2</sup>)*&mu;*<sub>*s*</sub></sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> -<sup>&gamma;&alpha;</sup>/<sub>(1+&alpha;<sup>2</sup>)**m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>)
 
 
 <!--
