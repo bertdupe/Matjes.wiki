@@ -44,7 +44,7 @@ Therefore, the LLG equation with another damping term can be used.
 ### LLG equation
 In order to avoid the wrong results for &alpha;<sub>LL</sub> &rarr; &infin;, the following Gilbert equation was proposed:
 
-*&part;* **m**<sub>*i*</sub> / *&part;t* = -*&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> - &alpha;(**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t*) ,
+*&part;* **m**<sub>*i*</sub> / *&part;t* = -*&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> + &alpha;(**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t*) ,
 
 where &alpha; is the Gilbert damping constant. The damping term is here dependent on the derivation of the magnetic moment with time (*&part;* **m**<sub>*i*</sub> / *&part;t*). 
 
@@ -59,14 +59,13 @@ In the following, we will show, how the Gilbert equation is transformed to the L
 
 We start from Gilbert equation. Each side of the LLG must be multiplied by **m**<sub>*i*</sub> &times;. This gives:
 
-**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t* = - *&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>) - &alpha;**m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t*), 
+**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t* = - *&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>) + &alpha;**m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t*), 
 
 This (**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t* ) can now be replaced in the Gilbert equation and all parts with a time derivative can be put on one side. 
 
 *&part;* **m**<sub>*i*</sub> / *&part;t* - &alpha;<sup>*2*</sup>**m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t*)= - &gamma;/*&mu;*<sub>*s*</sub> (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>) - &gamma;&alpha;/*&mu;*<sub>*s*</sub>**m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>)
 
-**m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>) 
-
+With the Leibniz rule for double cross product, **m**<sub>*i*</sub><sup>*2*</sup> = 1 and **m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t* = 0 we yield the LLG equation.
 
 
 <!--
