@@ -28,7 +28,7 @@ This yields the LL equation without damping:
 So the magnetic moment **m**<sub>*i*</sub> precesses around the effective field **H**<sub>*i*,eff</sub> without changing its length. 
 
 ## With damping
-
+### LL equation
 The undamped LL equation can be extended by a phenomenological damping term which yiels the LL equation: 
 
 *&part;* **m**<sub>*i*</sub> / *&part;t* = -*&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> - &alpha;<sub>LL</sub>/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>)
@@ -39,9 +39,12 @@ The first term on the right side is the precession term (blue arrow in the follo
 
 
 For very large damping terms &alpha;<sub>LL</sub>, the LL equation yield wrong results.
-
 Therefore, the LLG equation with another damping term can be used. 
 
+### LLG equation
+In order to avoid the wrong results for &alpha;<sub>LL</sub> &rarr; &infin;, the LLG equation can be used, which is: 
+
+*&part;* **m**<sub>*i*</sub> / *&part;t* = -*&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> - &alpha;(**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t*)
 
 ## How to convert from LL to LLG
 
@@ -57,7 +60,10 @@ Ce qui conduit à
 
 *(&hbar;^2 + &alpha;^2) dM/dt= &hbar; (M &times; B) + &alpha; (M &times; (M &times; B)
 
-<!-- # From the Landau Lifschitz (LL) to the Landau Lifschitz Gilbert (LLG) equation
+<!--
+This is another way of writing the LL(G) equation, with other definitions of the prefactors. 
+
+# From the Landau Lifschitz (LL) to the Landau Lifschitz Gilbert (LLG) equation
 
 In the classical approximation of the magnetization, the dynamics of magnetic moments is governed by the Landau Lifschitz equation:
 
