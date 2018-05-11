@@ -48,7 +48,9 @@ In order to avoid the wrong results for &alpha;<sub>LL</sub> &rarr; &infin;, the
 
 where &alpha; is the Gilbert damping constant. The damping term is now dependent on the derivation of the magnetic moment with time (*&part;* **m**<sub>*i*</sub> / *&part;t*). 
 
-It can be shown, that this equation can be transformed into 
+It can be shown, that this equation can be transformed into a LL like form, which is then called the LLG equation: 
+
+*&part;* **m**<sub>*i*</sub> / *&part;t* = <sup>-*&gamma;*</sup>/<sub>*&mu;*<sub>*s*</sub></sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> - &alpha;<sub>LL</sub>/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>)
 
 
 <!--
