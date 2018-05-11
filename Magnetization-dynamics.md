@@ -46,16 +46,15 @@ In order to avoid the wrong results for &alpha;<sub>LL</sub> &rarr; &infin;, the
 
 *&part;* **m**<sub>*i*</sub> / *&part;t* = -*&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> - &alpha;(**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t*) ,
 
-where &alpha; is the Gilbert damping constant. The damping term is now dependent on the derivation of the magnetic moment with time (*&part;* **m**<sub>*i*</sub> / *&part;t*). 
+where &alpha; is the Gilbert damping constant. The damping term is here dependent on the derivation of the magnetic moment with time (*&part;* **m**<sub>*i*</sub> / *&part;t*). 
 
 It can be shown, that this equation can be transformed into a LL like form, which is then called the LLG equation: 
 
 *&part;* **m**<sub>*i*</sub> / *&part;t* = - <sup>&gamma;</sup>/<sub>(1+&alpha;<sup>2</sup>)*&mu;*<sub>*s*</sub></sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> - <sup>&gamma;&alpha;</sup>/<sub>(1+&alpha;<sup>2</sup>)</sub> **m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>)
 
+The difference between the LL and LLG equation is small for &alpha;<<1.
+In the following, we will show, how the Gilbert equation is transformed to the LLG equation. 
 
-<!--
-
-This is another way of writing the LL(G) equation, with other definitions of the prefactors. 
 ## How to convert from LL to LLG
 
 To convert the LL to the LLG, we start from the LLG. Each side of the LLG must be multiplied by *M &times;*. This gives:
@@ -64,12 +63,14 @@ To convert the LL to the LLG, we start from the LLG. Each side of the LLG must b
 
 This equation can be replaced in the LLG equation
 
-*&hbar; dM/dt= (M &times; B) + &alpha; / &hbar; (M &times; (M &times; B) + &alpha; M &times; (M &times; dM/dt))*
+*&hbar; dM/dt = (M &times; B) + &alpha; / &hbar; (M &times; (M &times; B) + &alpha; M &times; (M &times; dM/dt))*
 
 Ce qui conduit à
 
 *(&hbar;^2 + &alpha;^2) dM/dt= &hbar; (M &times; B) + &alpha; (M &times; (M &times; B)
+<!--
 
+This is another way of writing the LL(G) equation, with other definitions of the prefactors. 
 # From the Landau Lifschitz (LL) to the Landau Lifschitz Gilbert (LLG) equation
 
 In the classical approximation of the magnetization, the dynamics of magnetic moments is governed by the Landau Lifschitz equation:
