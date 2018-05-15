@@ -85,6 +85,36 @@ The noise is a white noise with:
 
 ## With electric current
 
+With Current.
+
+When an eclectic current is applied to the magnetic system, the spins of the STROMLADUNGSTRÄGER interact with the local magnetization due to the conservation of angular momentum. This yield the spin transfer torque effect. A current can be used for example to move domain walls. 
+
+To include the effect of an electric current to the dynamic of an magnetic moment in an effective field, the LL, Gilbert and LLG equations can be extended with two terms, describing the adiabatic and non-adiabatic spin transfer torque effects. 
+
+### Adiabatic spin torque effect
+
+The adiabatic spin torque effect describes the spin polarised current parallel to the change of the magnetization in a domain wall (for example both along the x-direction).
+
+We assume in this adiabatic assumption, that the spins of the spin current are always along the local magnetization. As the local magnetization is changing along x, the x-component of the spin current density *j<sub>x<\sub>* is also changing in space. Due to the conservation of angular momentum, the local magnetization FEELS a torque.
+
+With the effective spin current *u<sub>x<\sub> = j<sub>x<\sub> / M<sub>s<\sub>*, the change of magnetization with time is for the general case (any direction of spin current)
+
+&part;**m**/&part;*t*  = - (**u** CDOT **&nabla**)**S**
+
+### Non-adiabatic spin torque effect
+
+The non-adiabatic spin transfer torque term describes the contributions of the spin transfer torque effect of the electron spins which are not parallel to the change of the magnetization in a domain wall. Its contribution to the LL equation is
+
+&part;**m**/&part;*t*  = *&beta;* **S** &times; (**u** CDOT **&nabla**)**S** ,
+
+where *&beta;* is a non-adiabatic factor. 
+
+### Equations of motion
+
+With the adiabatic and non-adiabatic term all spin orbit torque effects can be described. 
+
+The equations of motion which describe the dynamics of a magnetic moment in an effective field are now:
+
 
 
 <!--
