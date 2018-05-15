@@ -99,13 +99,13 @@ We assume in this adiabatic assumption, that the spins of the spin current are a
 
 With the effective spin current *u<sub>x</sub> = j<sub>x</sub> / M<sub>s</sub>*, the change of magnetization with time is for the general case (any direction of spin current)
 
-&part;**m**/&part;*t*  = - (**u** CDOT **&nabla;**)**S**
+&part;**m**/&part;*t*  = - (**u** &bull; **&nabla;**)**S**
 
 ### Non-adiabatic spin torque effect
 
 The non-adiabatic spin transfer torque term describes the contributions of the spin transfer torque effect of the electron spins which are not parallel to the change of the magnetization in a domain wall. Its contribution to the LL equation is
 
-&part;**m**/&part;*t*  = *&beta;* **S** &times; (**u** CDOT **&nabla;**)**S** ,
+&part;**m**/&part;*t*  = *&beta;* **S** &times; (**u** &bull; **&nabla;**)**S** ,
 
 where *&beta;* is a non-adiabatic factor. 
 
