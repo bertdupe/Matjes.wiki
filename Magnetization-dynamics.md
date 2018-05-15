@@ -85,9 +85,7 @@ The noise is a white noise with:
 
 ## With electric current
 
-With Current.
-
-When an eclectic current is applied to the magnetic system, the spins of the charge carriers interact with the local magnetization due to the conservation of angular momentum. This yield the spin transfer torque effect. A current can be used for example to move domain walls. 
+When an eclectic current is applied to the magnetic system, the spins of the charge carriers interact with the local magnetization.  Due to the conservation of angular momentum. This yield the spin transfer torque effect. A current can be used for example to move domain walls. 
 
 To include the effect of an electric current to the dynamic of an magnetic moment in an effective field, the LL, Gilbert and LLG equations can be extended with two terms, describing the adiabatic and non-adiabatic spin transfer torque effects. 
 
@@ -95,7 +93,7 @@ To include the effect of an electric current to the dynamic of an magnetic momen
 
 The adiabatic spin torque effect describes the spin polarised current parallel to the change of the magnetization in a domain wall (for example both along the x-direction).
 
-We assume in this adiabatic assumption, that the spins of the spin current are always along the local magnetization. As the local magnetization is changing along x, the x-component of the spin current density *j<sub>x</sub>* is also changing in space. Due to the conservation of angular momentum, the local magnetization FEELS a torque.
+We assume in this adiabatic assumption, that the spins of the spin current are always along the local magnetization. As the local magnetization is changing along x, the x-component of the spin current density *j<sub>x</sub>* is also changing in space. Due to the conservation of angular momentum, the local magnetization exerts a torque.
 
 With the effective spin current *u<sub>x</sub> = j<sub>x</sub> / M<sub>s</sub>*, the change of magnetization with time is for the general case (any direction of spin current)
 
