@@ -179,24 +179,33 @@ They all follow the approximation instruction:
 
 where &Phi; is the increment function. This instruction can be subdivided into:
 
-**explicit intervened procedure**
+** Explicit one step process:**
 
 *x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) , 
 
 where &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) depends only on *x*<sub>*i*</sub> and *t*<sub>*i*</sub>.
 
-**implicit intervened procedure**
+** Implicit one step process:**
 
 *x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> &Phi;(*x*<sub>*i*</sub>,*x*<sub>*i*+1</sub>,*t*<sub>*i*</sub>) , 
 
 where &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) depends on *x*<sub>*i*</sub>, *t*<sub>*i*</sub> and also on the next (unknown) element *x*<sub>*i*+1</sub>.
 
-**more step process**
+** More step process:**
 
 *x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> &Phi;(*x*<sub>*0*</sub>,*x*<sub>*1*</sub>,...,*x*<sub>*i*</sub>,*x*<sub>*i*+1</sub>,*t*<sub>*i*</sub>) , 
 
 where &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) depends on *x*<sub>*i*</sub>, *t*<sub>*i*</sub>, the next (unknown) element *x*<sub>*i*+1</sub> and previous elements *x*<sub>*0*</sub>,*x*<sub>*1*</sub>,... .
 
+
+## Euler method
+
+The simplest method to integrate a differential equation is the Euler method.
+The explizit Euler method with &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) = f(*x*<sub>*i*</sub>) is: 
+
+*x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> f(*x*<sub>*i*</sub>) .
+
+The problem of explizit intervened procedure, that these methods can show an instability. 
 
 
 
