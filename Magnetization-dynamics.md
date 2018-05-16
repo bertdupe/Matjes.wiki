@@ -117,12 +117,9 @@ LL equation:
 
 *&part;* **m**<sub>*i*</sub> / *&part;t* = - *&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> - &alpha;<sub>LL</sub>/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>) - (**u** &bull; **&nabla;**)**S** + *&beta;*<sub>LL</sub> **S** &times; (**u** &bull; **&nabla;**)**S**
 
-
 Gilbert equation:
 
-*&part;* **m**<sub>*i*</sub> / *&part;t* = - *&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> + &alpha;(**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t*) - (**u** &bull; **&nabla;**)**S** + *&beta;**S** &times; (**u** &bull; **&nabla;**)**S** ,
-
-
+*&part;* **m**<sub>*i*</sub> / *&part;t* = - *&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> + &alpha;(**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t*) - (**u** &bull; **&nabla;**)**S** + *&beta;* **S** &times; (**u** &bull; **&nabla;**)**S** ,
 
 LLG equation:
 
