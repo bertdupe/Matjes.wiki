@@ -158,7 +158,7 @@ In order to correct the dynamics for high values of the damping, the LLG equatio
 Usually, the LL equation is extended by the temperature or by the torque and has to be rewritten as LLG.-->
 
 
-# Integration mechanism
+# Integration mechanisms
 
 The equations of motions are differential equations of the form: 
 
@@ -166,7 +166,17 @@ The equations of motions are differential equations of the form:
 
 where *x* is the unknown factor which can be a scalar or vectorial function. Such a differential equation can be displayed in the integral representation:
 
-*x*(*t*) = *x*<sub>0</sub> + &int;<sub>*t*<sub>0</sub></sub><sup>t</sup>*f*(*x*(*t*'),*t*')*dt*'
+*x*(*t*) = *x*<sub>0</sub> + &int;<sub>*t*<sub>0</sub></sub><sup>t</sup> *f*(*x*(*t*'),*t*')*dt*' .
+
+This differential equation can be solved (integrated) numerically.
+
+To integrate the differential equation numerically, the time interval *T* = [*t*<sub>0</sub>,*t*] has to be discretized to *T* = {*t*<sub>0</sub>,*t*<sub>1</sub>,...,*t*<sub>N</sub>} with the time steps &Delta;*t* = *t*<sub>*i*+1</sub>,*t*<sub>*i*</sub>.
+
+Different procedures to solve this equations will follow. They all follow the approximation instruction: 
+
+*x*<sub>*i*+1</sub> = <sub>*i*</sub> + &Delta;*t* &Phi;
+
+
 
 
 
