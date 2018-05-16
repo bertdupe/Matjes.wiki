@@ -215,7 +215,7 @@ A sketch of the two methods is shown in the following graph. On the left, the ex
 ## Midpoint method
 
 In the midpoint method the explicit and implicit Euler methods are combined. <br>
-With &Phi; = (f(*x*<sub>*i*+1</sub>) + f(*x*<sub>*i*+1</sub>))/2 this yields
+With &Phi; = (f(*x*<sub>*i*</sub>) + f(*x*<sub>*i*+1</sub>))/2 this yields
 
 *x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> (f(*x*<sub>*i*+1</sub>) + f(*x*<sub>*i*+1</sub>))/2
 
@@ -226,7 +226,14 @@ so a average slope is calculated and taken into account. A sketch can be seen in
 
 ## Heun method
 
-In this method is similar to the midpoint method, but *x*<sub>*i*+1</sub> is first calculated with the explicit Euler method (*x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> f(*x*<sub>*i*</sub>)), so &Phi; = (f(*x*<sub>*i*+1</sub>) + f(*x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> f(*x*<sub>*i*</sub>)))/2. With this, the Heun method is a explicit one step method with the calculation specification:
+In this method is similar to the midpoint method, but *x*<sub>*i*+1</sub> is first calculated with the explicit Euler method (*x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> f(*x*<sub>*i*</sub>)), so &Phi; = (f(*x*<sub>*i*</sub>) + f(*x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> f(*x*<sub>*i*</sub>)))/2. With this, the Heun method is a explicit one step method with the calculation specification:
 
-*x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> (f(*x*<sub>*i*+1</sub>) + f(*x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> f(*x*<sub>*i*</sub>)))/2
+*x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> (f(*x*<sub>*i*</sub>) + f(*x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> f(*x*<sub>*i*</sub>)))/2
 
+A sketch can be seen in the following graph.
+
+<img src="https://www.sinova-group.physik.uni-mainz.de/files/2018/05/Bildschirmfoto-2018-05-16-um-14.42.36.png" width="450">
+
+
+
+### Semi-implicit method 
