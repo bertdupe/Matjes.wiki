@@ -114,7 +114,16 @@ With the adiabatic and non-adiabatic term all spin orbit torque effects can be d
 The equations of motion which describe the dynamics of a magnetic moment in an effective field are now:
 
 LL equation:
-*&part;* **m**<sub>*i*</sub> / *&part;t* = -*&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> - &alpha;<sub>LL</sub>/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>) - (**u** &bull; **&nabla;**)**S** + *&beta;*<sub>LL</sub> **S** &times; (**u** &bull; **&nabla;**)**S**
+
+*&part;* **m**<sub>*i*</sub> / *&part;t* = - *&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> - &alpha;<sub>LL</sub>/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>) - (**u** &bull; **&nabla;**)**S** + *&beta;*<sub>LL</sub> **S** &times; (**u** &bull; **&nabla;**)**S**
+
+Gilbert equation:
+
+*&part;* **m**<sub>*i*</sub> / *&part;t* = - *&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> + &alpha;(**m**<sub>*i*</sub> &times; *&part;* **m**<sub>*i*</sub> / *&part;t*) - (**u** &bull; **&nabla;**)**S** + *&beta;**S** &times; (**u** &bull; **&nabla;**)**S** ,
+
+LLG equation:
+
+*&part;* **m**<sub>*i*</sub> / *&part;t* = - <sup>&gamma;</sup>/<sub>(1+&alpha;<sup>2</sup>)*&mu;*<sub>*s*</sub></sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> - <sup>&gamma;&alpha;</sup>/<sub>(1+&alpha;<sup>2</sup>)</sub> **m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>) - <sup>(1+&beta;&alpha;)</sup>/<sub>(1+&alpha;<sup>2</sup>)</sub> (**u** &bull; **&nabla;**)**S** + <sup>(&alpha;-&beta;)</sup>/<sub>(1+&alpha;<sup>2</sup>)</sub> **S** &times; (**u** &bull; **&nabla;**)**S** 
 
 <!--
 
