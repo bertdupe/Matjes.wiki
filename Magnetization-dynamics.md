@@ -159,3 +159,16 @@ Usually, the LL equation is extended by the temperature or by the torque and has
 
 
 # Integration mechanism
+
+The equations of motions are differential equations of the form: 
+
+*d*/*dt* *x*(*t*) = *f*(*x*(*t*),*t*) ,
+
+where *x* is the unknown factor which can be a scalar or vectorial function. Such a differential equation can be displayed in the integral representation:
+
+*x*(*t*) = *x*<sub>0</sub> + &int;<sub>*t*<sub>0</sub></sub><sup>t</sup>*f*(*x*(*t*'),*t*')*dt*'
+
+
+
+
+
