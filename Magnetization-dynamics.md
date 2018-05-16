@@ -209,7 +209,7 @@ The problem of explizit one step processes is, that these methods can show an in
 
 A sketch of the two methods is shown in the following graph. On the left, the explicit Euler method, and on the right, the implicit Euler method is shown. 
 
-<img src="https://www.sinova-group.physik.uni-mainz.de/files/2018/05/Bildschirmfoto-2018-05-16-um-13.50.25.png" width="500">
+<img src="https://www.sinova-group.physik.uni-mainz.de/files/2018/05/Bildschirmfoto-2018-05-16-um-13.50.25.png" width="700">
 
 
 
