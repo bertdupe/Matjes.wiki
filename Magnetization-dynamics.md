@@ -235,5 +235,6 @@ A sketch can be seen in the following graph.
 <img src="https://www.sinova-group.physik.uni-mainz.de/files/2018/05/Bildschirmfoto-2018-05-16-um-14.42.36.png" width="450">
 
 
-
 ### Semi-implicit method 
+
+<img src="https://www.sinova-group.physik.uni-mainz.de/files/2018/05/Bildschirmfoto-2018-05-16-um-15.22.19.png" width="700">
