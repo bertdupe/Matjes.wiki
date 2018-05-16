@@ -197,14 +197,21 @@ where &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) depends on *x*<sub>*i*</sub>, *
 
 ## Euler method
 
-The simplest method to integrate a differential equation is the Euler method.<br>
+The simplest method to integrate a differential equation is the Euler method. Here, the slope f(*x*<sub>*i*</sub>) at position *x*<sub>*i*</sub>, which is given by the differential equation
+is taken into account. <br>
 The explizit Euler method with &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) = f(*x*<sub>*i*</sub>) is: 
 
 *x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> f(*x*<sub>*i*</sub>) .
 
-The problem of explizit one step processes is, that these methods can show an instability. Another possibility is the implicit Euler method with &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) = f(*x*<sub>*i*+1</sub>, which yield
+The problem of explizit one step processes is, that these methods can show an instability. Another possibility is the implicit Euler method with &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) = f(*x*<sub>*i*+1</sub>), which yield
 
 *x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> f(*x*<sub>*i*+1</sub>) .
+
+A sketch of the two methods is shown in the following graph. On the left, the explicit Euler method, and on the right, the implicit Euler method is shown. 
+
+<img src="https://www.sinova-group.physik.uni-mainz.de/files/2018/05/Bildschirmfoto-2018-05-16-um-13.50.25.png" width="350">
+
+
 
 
 
