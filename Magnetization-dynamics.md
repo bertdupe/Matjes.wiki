@@ -113,7 +113,8 @@ With the adiabatic and non-adiabatic term all spin orbit torque effects can be d
 
 The equations of motion which describe the dynamics of a magnetic moment in an effective field are now:
 
-
+LL equation:
+*&part;* **m**<sub>*i*</sub> / *&part;t* = -*&gamma;*/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub> - &alpha;<sub>LL</sub>/*&mu;*<sub>*s*</sub> **m**<sub>*i*</sub> &times; (**m**<sub>*i*</sub> &times; **H**<sub>*i*,eff</sub>) - (**u** &bull; **&nabla;**)**S** + *&beta;*<sub>LL</sub> **S** &times; (**u** &bull; **&nabla;**)**S**
 
 <!--
 
