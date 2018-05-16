@@ -158,7 +158,7 @@ In order to correct the dynamics for high values of the damping, the LLG equatio
 Usually, the LL equation is extended by the temperature or by the torque and has to be rewritten as LLG.-->
 
 
-# Integration mechanisms
+# Numerical integration methods
 
 The equations of motions are differential equations of the form: 
 
@@ -172,9 +172,30 @@ This differential equation can be solved (integrated) numerically.
 
 To integrate the differential equation numerically, the time interval *T* = [*t*<sub>0</sub>,*t*] has to be discretized to *T* = {*t*<sub>0</sub>,*t*<sub>1</sub>,...,*t*<sub>N</sub>} with the time steps &Delta;*t* = *t*<sub>*i*+1</sub>,*t*<sub>*i*</sub>.
 
-Different procedures to solve this equations will follow. They all follow the approximation instruction: 
+In the following, different procedures to solve this equations are explained, where all of them only include the previous point *x*<sub>*i*</sub>.
+They all follow the approximation instruction: 
 
-*x*<sub>*i*+1</sub> = <sub>*i*</sub> + &Delta;*t* &Phi;
+*x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> &Phi;
+
+where &Phi; is the increment function. This instruction can be subdivided into:
+
+**explicit intervened procedure**
+
+*x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) , 
+
+where &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) depends only on *x*<sub>*i*</sub> and *t*<sub>*i*</sub>.
+
+**implicit intervened procedure**
+
+*x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> &Phi;(*x*<sub>*i*</sub>,*x*<sub>*i*+1</sub>,*t*<sub>*i*</sub>) , 
+
+where &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) depends on *x*<sub>*i*</sub>, *t*<sub>*i*</sub> and also on the next (unknown) element *x*<sub>*i*+1</sub>.
+
+**more step process**
+
+*x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> &Phi;(*x*<sub>*0*</sub>,*x*<sub>*1*</sub>,...,*x*<sub>*i*</sub>,*x*<sub>*i*+1</sub>,*t*<sub>*i*</sub>) , 
+
+where &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) depends on *x*<sub>*i*</sub>, *t*<sub>*i*</sub>, the next (unknown) element *x*<sub>*i*+1</sub> and previous elements *x*<sub>*0*</sub>,*x*<sub>*1*</sub>,... .
 
 
 
