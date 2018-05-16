@@ -187,7 +187,7 @@ where &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) depends only on *x*<sub>*i*</su
 ** Implicit one step process:**<br>
 *x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> &Phi;(*x*<sub>*i*</sub>,*x*<sub>*i*+1</sub>,*t*<sub>*i*</sub>) , 
 
-where &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) depends on *x*<sub>*i*</sub>, *t*<sub>*i*</sub> and also on the next (unknown) element *x*<sub>*i*+1</sub>.
+where &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) depends on *x*<sub>*i*</sub>, *t*<sub>*i*</sub> and also on the next (unknown) element *x*<sub>*i*+1</sub>. Such implicit methods have to be solved for *x*<sub>*i*+1</sub> before it can be calculated.
 
 ** More step process:**<br>
 *x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> &Phi;(*x*<sub>*0*</sub>,*x*<sub>*1*</sub>,...,*x*<sub>*i*</sub>,*x*<sub>*i*+1</sub>,*t*<sub>*i*</sub>) , 
@@ -212,7 +212,15 @@ A sketch of the two methods is shown in the following graph. On the left, the ex
 <img src="https://www.sinova-group.physik.uni-mainz.de/files/2018/05/Bildschirmfoto-2018-05-16-um-13.50.25.png" width="700">
 
 
+## Midpoint method
 
+In the midpoint method the explicit and implicit Euler methods are combined. With &Phi; = (f(*x*<sub>*i*+1</sub>) + f(*x*<sub>*i*+1</sub>))/2 this yields
+
+*x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> (f(*x*<sub>*i*+1</sub>) + f(*x*<sub>*i*+1</sub>))/2
+
+so a average slope is calculated and taken into account. 
+
+<img src="https://www.sinova-group.physik.uni-mainz.de/files/2018/05/Bildschirmfoto-2018-05-16-um-14.26.21.png" width="450">
 
 
 
