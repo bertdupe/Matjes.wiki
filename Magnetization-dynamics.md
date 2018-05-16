@@ -179,20 +179,17 @@ They all follow the approximation instruction:
 
 where &Phi; is the increment function. This instruction can be subdivided into:
 
-** Explicit one step process:**
-
+** Explicit one step process:**<br>
 *x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) , 
 
 where &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) depends only on *x*<sub>*i*</sub> and *t*<sub>*i*</sub>.
 
-** Implicit one step process:**
-
+** Implicit one step process:**<br>
 *x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> &Phi;(*x*<sub>*i*</sub>,*x*<sub>*i*+1</sub>,*t*<sub>*i*</sub>) , 
 
 where &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) depends on *x*<sub>*i*</sub>, *t*<sub>*i*</sub> and also on the next (unknown) element *x*<sub>*i*+1</sub>.
 
-** More step process:**
-
+** More step process:**<br>
 *x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> &Phi;(*x*<sub>*0*</sub>,*x*<sub>*1*</sub>,...,*x*<sub>*i*</sub>,*x*<sub>*i*+1</sub>,*t*<sub>*i*</sub>) , 
 
 where &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) depends on *x*<sub>*i*</sub>, *t*<sub>*i*</sub>, the next (unknown) element *x*<sub>*i*+1</sub> and previous elements *x*<sub>*0*</sub>,*x*<sub>*1*</sub>,... .
@@ -200,13 +197,14 @@ where &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) depends on *x*<sub>*i*</sub>, *
 
 ## Euler method
 
-The simplest method to integrate a differential equation is the Euler method.
+The simplest method to integrate a differential equation is the Euler method.<br>
 The explizit Euler method with &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) = f(*x*<sub>*i*</sub>) is: 
 
 *x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> f(*x*<sub>*i*</sub>) .
 
-The problem of explizit intervened procedure, that these methods can show an instability. 
+The problem of explizit one step processes is, that these methods can show an instability. Another possibility is the implicit Euler method with &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) = f(*x*<sub>*i*+1</sub>, which yield
 
+*x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> f(*x*<sub>*i*+1</sub>) .
 
 
 
