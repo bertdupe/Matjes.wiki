@@ -235,6 +235,27 @@ A sketch can be seen in the following graph.
 <img src="https://www.sinova-group.physik.uni-mainz.de/files/2018/05/Bildschirmfoto-2018-05-16-um-14.42.36.png" width="450">
 
 
-### Semi-implicit method 
+## Semi-implicit method B (SIB)
+This method after Mentik et al. (2010) was proposed to solve the LL equation.
+
+In the SIB method, two steps are made, a predicator step (first rough estimation of the integration) and a corrector step, which includes the predicator step.
+
+In the predictor step, the midpoint method is applied, but the implicit calculation of the effective field is replaced by an explicit one 
+
+**H**<sub>*j*,eff</sub> ((X<sub>*j*</sub>+ X<sub>*j*+1</sub>)/2) ->**H**<sub>*j*,eff</sub> (X<sub>*j*</sub>)
+
+where different magnetic moments are now indicated by *j*. 
+
+In the corrector step, again the midpoint method is applied and but now, the effective field is calculated from the starting point and the predictor point.
+
+**H**<sub>*j*,eff</sub> ((X<sub>*j*</sub>+ X<sub>*j*+1</sub>)/2) ->**H**<sub>*j*,eff</sub> ((X<sub>*j*</sub>+ X<sub>predictor</sub>)/2
+
+A sketch of the predictor (left) and corrector (right) step is shown in the figure below. 
 
 <img src="https://www.sinova-group.physik.uni-mainz.de/files/2018/05/Bildschirmfoto-2018-05-16-um-15.22.19.png" width="700">
+
+#Further reading: 
+
+C. Schieback, PhD thesis (2010)
+S. von Malottki, Master’s thesis (2016)
+Mentik et al. (2010)
