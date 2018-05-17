@@ -254,7 +254,7 @@ A sketch of the predictor (left) and corrector (right) step is shown in the figu
 
 <img src="https://www.sinova-group.physik.uni-mainz.de/files/2018/05/Bildschirmfoto-2018-05-16-um-15.22.19.png" width="700">
 
-#Further reading: 
+# Further reading: 
 
 * C. Schieback, PhD thesis (2010)
 * S. von Malottki, Master’s thesis (2016)
