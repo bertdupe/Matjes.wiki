@@ -179,17 +179,17 @@ They all follow the approximation instruction:
 
 where &Phi; is the increment function. This instruction can be subdivided into:
 
-** Explicit one step process:**<br>
+**Explicit one step process:**<br>
 *x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) , 
 
 where &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) depends only on *x*<sub>*i*</sub> and *t*<sub>*i*</sub>.
 
-** Implicit one step process:**<br>
+**Implicit one step process:**<br>
 *x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> &Phi;(*x*<sub>*i*</sub>,*x*<sub>*i*+1</sub>,*t*<sub>*i*</sub>) , 
 
 where &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) depends on *x*<sub>*i*</sub>, *t*<sub>*i*</sub> and also on the next (unknown) element *x*<sub>*i*+1</sub>. Such implicit methods have to be solved for *x*<sub>*i*+1</sub> before it can be calculated.
 
-** More step process:**<br>
+**More step process:**<br>
 *x*<sub>*i*+1</sub> = *x*<sub>*i*</sub> + &Delta;*t*<sub>*i*</sub> &Phi;(*x*<sub>*0*</sub>,*x*<sub>*1*</sub>,...,*x*<sub>*i*</sub>,*x*<sub>*i*+1</sub>,*t*<sub>*i*</sub>) , 
 
 where &Phi;(*x*<sub>*i*</sub>,*t*<sub>*i*</sub>) depends on *x*<sub>*i*</sub>, *t*<sub>*i*</sub>, the next (unknown) element *x*<sub>*i*+1</sub> and previous elements *x*<sub>*0*</sub>,*x*<sub>*1*</sub>,... .
