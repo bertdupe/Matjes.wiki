@@ -1,5 +1,3 @@
-# TEXT NOT READY!
-
 # Introduction
 
 In order to describe the time dependent behaviour of magnetic moments in an effective field, we use the magnetization dynamics. 
