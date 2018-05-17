@@ -256,6 +256,6 @@ A sketch of the predictor (left) and corrector (right) step is shown in the figu
 
 #Further reading: 
 
-C. Schieback, PhD thesis (2010)
-S. von Malottki, Master’s thesis (2016)
-Mentik et al. (2010)
+* C. Schieback, PhD thesis (2010)
+* S. von Malottki, Master’s thesis (2016)
+* Mentink et al., Journal of Physics: Condensed Matter **22**, 17(2010)
