@@ -2,7 +2,9 @@
 
 To ease the development of the code and to simplify the merging procedure between the different groups, some simple rules should be followed. Here is a small summary of these rules:
 
-1. The developers should compile the code with the make file `make.debug-serial`. This make file uses gfortran to compile the code. It will check everything that can be checked (unused variables, subroutine and function call - type and number of variable). It compiles with backtrace and full debugging options. With this makefile, all warnings are considered as errors and will stop the compilation.
+1. The developers should compile the code with the make file `make.debug-serial`. This make file uses gfortran to compile the code. It will check everything that can be checked (unused variables, subroutine and function call - type and number of variable). It compiles with backtrace and full debugging options:
+FFLAGS= -O0 -g -fbacktrace -ffpe-trap=invalid,overflow,zero,underflow,denormal -ffree-form -fimplicit-none -ffree-line-length-none
+With this makefile, all warnings are considered as errors and will stop the compilation.
 
 2. The file names should not contain any **_**. Use **-** instead if it is necessary.
 
