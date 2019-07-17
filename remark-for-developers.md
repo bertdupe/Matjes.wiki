@@ -15,3 +15,5 @@ With this makefile, all warnings are considered as errors and will stop the comp
 5. try as much as possible to code **interfaces** containing *module procedures*. The compiler will then check the type and the size of variables that are passed as arguments to choose the good subroutines. On top of that, it will make sure that there are no memory corruption or memory loss
 
 6. If you code in MPI or Cuda, write the parallel commands into single subroutines. The reason is to try to avoid as much as possible the CPP pre-compiler options mixed with the serial subroutine. Adding precompiler options decrease the readability of the code.
+
+7. All the routine that requires the motif (table of neighbors, table of distances...) should be incorporated into the setup-sims.f90 file. The setup is done at the beginning because it takes time and then the table of neighbors is destroyed.
