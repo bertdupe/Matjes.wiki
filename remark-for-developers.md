@@ -10,6 +10,8 @@ With this makefile, all warnings are considered as errors and will stop the comp
 
 3. The default extension if **.f90**.
 
+4. all function and subroutine should have the **implicit none** statement. The modules should contain public and private statements.
+
 4. All modules should start with **m_**. The module names should have the same name as the file names. In that case, the **-** sign should be replaced by **_**. Example: The module contained in `init-spin.f90` should be called `m_init_spin`.
 
 5. try as much as possible to code **interfaces** containing *module procedures*. The compiler will then check the type and the size of variables that are passed as arguments to choose the good subroutines. On top of that, it will make sure that there are no memory corruption or memory loss
