@@ -24,6 +24,7 @@
 * `gra_freq` 100.       fréquence d'écriture des fichiers (ici tout les 100 itérations)
 * `CalTheta` .F.       calcul les fichier de configuration en fonction de theta et phi
 * `Energy_Distrib` .F.     calcul le densité de distribution de l'énergie
+* `write_ham`.true.        écriture de l'Hamiltonian
 
 # paramètre du réseau
 * `Nsize` 10 10 1        taille du réseau
@@ -43,13 +44,13 @@
 * `integration` 1             (1: simple integration 2:Heun  3: SIB ) 
 * `timestep` 100.0         (pas de temps en fs)
 * `duration` 10000         (in units of dt)
-* `damping` 0.0            damping de la dynamique
+* `damping` 0.0            damping de la dynamique no units
 * `resolution` 500 500     résolution des images Povray (ne sert plus)
-* `torque` 0.0000          torque SOT field like
-* `damptorque` 0.0         torque SOT damping-like
+* `torque` 0.0000          torque SOT field like no units
+* `damptorque` 0.0         torque SOT damping-like no units
 * `Ipol` 0.0 0.0 0.0       polarisation du courant
-* `adia` 0.0       torque adiabatique Slonceswki (dépend de gradient de M)
-* `nonadia` 0.0       torque non-adiabatique Slonceswki (dépend de gradient de M)
+* `adia` 0.0       torque adiabatique Slonceswki (dépend de gradient de M) no units
+* `nonadia` 0.0       torque non-adiabatique Slonceswki (dépend de gradient de M) no units
 * `stmtorque` .F. 1.0 1.0 0.0.         torque SOT créé par STM (True/fasle tip radius / tip height / strength)
 * `Ffield` .F.        calcul la densité de distribution de la force
 * `STMtemp` .F.         calcul la température créée par la pointe
@@ -58,7 +59,6 @@
 * `update_time` .false.       pas de temps adaptatif
 * `discretization` 15       nombre de point par période
 
-#heavyside_1 T Efield 0.0 0.0 20.0 0.0 0.0 0.0 1 600      !field initial_value(3) end_value(3) t_start t_end
-#shape plane 0.0 0.0 0.0 0.0               ! shape center cutoff 
-
-write_ham .true.
+# champ non uniforme
+* `heavyside_1` T Efield 0.0 0.0 20.0 0.0 0.0 0.0 1 600      !field initial_value(3) end_value(3) t_start t_end
+* `shape plane` 0.0 0.0 0.0 0.0               ! shape center cutoff 
