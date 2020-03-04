@@ -41,24 +41,22 @@
 
 #input for the dynamic (unité fs)
 * `integration` 1             (1: simple integration 2:Heun  3: SIB ) 
-* `timestep` 100.0         (nombre d'itération)
+* `timestep` 100.0         (pas de temps en fs)
 * `duration` 10000         (in units of dt)
 * `damping` 0.0            damping de la dynamique
 * `resolution` 500 500     résolution des images Povray (ne sert plus)
-* `torque` 0.0000          torque field like
-* `damptorque` 0.0         torque damping-like
+* `torque` 0.0000          torque SOT field like
+* `damptorque` 0.0         torque SOT damping-like
 * `Ipol` 0.0 0.0 0.0       polarisation du courant
-* `adia` 0.0
-nonadia 0.0
-stmtorque .F. 1.0 1.0 0.0
-Ffield .F
-STMtemp .F.
-Efreq 10
-#dipdip .true.
-
-# update time
-update_time .false.
-discretization 15
+* `adia` 0.0       torque adiabatique Slonceswki (dépend de gradient de M)
+* `nonadia` 0.0       torque non-adiabatique Slonceswki (dépend de gradient de M)
+* `stmtorque` .F. 1.0 1.0 0.0.         torque SOT créé par STM (True/fasle tip radius / tip height / strength)
+* `Ffield` .F.        calcul la densité de distribution de la force
+* `STMtemp` .F.         calcul la température créée par la pointe
+* `Efreq` 10         fréquence d'écriture en dynamique (toute les 10 itérations)
+* `dipdip` .true.       dipole dipole
+* `update_time` .false.       pas de temps adaptatif
+* `discretization` 15       nombre de point par période
 
 #heavyside_1 T Efield 0.0 0.0 20.0 0.0 0.0 0.0 1 600      !field initial_value(3) end_value(3) t_start t_end
 #shape plane 0.0 0.0 0.0 0.0               ! shape center cutoff 
