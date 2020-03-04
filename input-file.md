@@ -1,0 +1,67 @@
+#le chat mange la souris
+simulation magnet-dynamics
+H_ext 0.0 0.0 0.0
+E_ext 0.0 0.0 0.0
+Tini 1.0d0
+Tfin 1.0d0
+J_1 10.0d-3
+#magnetoelectric coupling
+ME_sym_1 0.0d-3
+ME_antisym_1 0.0d-3
+#     Biquadratic Spin exchange constant
+J_B 0.0
+#     long range dipolar interaction
+ani_1 0.0d-3 0.0d-3 -1.0d-4
+#     four spin interaction
+K_1 0.0
+#  DM interaction
+DMI_1   0.0d-3
+#DM-vector 1.0 1.0 1.0
+gra_topo .F.
+Periodic_log .T. .T. .F.
+gra_fft .F.
+gra_log .F.
+gra_freq 100
+#writting deleting
+CalTheta .F.
+Energy_Distrib .F.
+
+# parameters of the lattice
+Nsize 10 10 1
+alat 1.0 1.0 1.0
+lattice
+1.0 0.0 0.0
+0.0 1.0 0.0
+0.0 0.0 1.0
+#0.5 -0.86602540378 0.0
+#0.5 0.86602540378 0.0
+#0.0 0.0 1.0
+motif 1 atoms
+Fe 0.0 0.0 0.0 0.5
+#Ir 0.33333333 0.666666666 -0.5 0.0
+
+#input for the dynamic
+integration 1  (1: simple integration 2:Heun  3: SIB ) 
+timestep 100.0  (fs)
+duration 10000  (in units of dt)
+damping 0.0
+resolution 500 500
+torque 0.0000
+damptorque 0.0
+Ipol 0.0 0.0 0.0
+adia 0.0
+nonadia 0.0
+stmtorque .F. 1.0 1.0 0.0
+Ffield .F
+STMtemp .F.
+Efreq 10
+#dipdip .true.
+
+# update time
+update_time .false.
+discretization 15
+
+#heavyside_1 T Efield 0.0 0.0 20.0 0.0 0.0 0.0 1 600      !field initial_value(3) end_value(3) t_start t_end
+#shape plane 0.0 0.0 0.0 0.0               ! shape center cutoff 
+
+write_ham .true.
