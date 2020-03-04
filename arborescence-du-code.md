@@ -35,3 +35,31 @@ contains all the routines that are writing stuff
 # io-utils
 
 contains all the routines that are used to read and write the variables. It contains also the routine to open files...
+
+# Libraries and variables
+
+contains all the basic and derived type that are used during the simulations
+
+# MonteCarlo
+
+all the routines related to the Monte Carlo simulations
+
+# operators
+
+all the routines that are taking matrices of pointers to carry out an operation: calculate the topological charge; the energy, the fields...
+
+# setup
+
+setup of the simulation (this is extremely complex). Be very careful if you change anything there
+
+# Solvers
+
+the different solvers and propagators
+
+# symmetries
+
+calculate the symmetries to apply to the system
+
+# utilities
+
+some utilities: vector operations...
