@@ -17,13 +17,13 @@
 `DMI_2`   0.0d-3        DMI deuxième voisin
 
 # input/ouput
-* `gra_topo .F       trace la distribution de charge topologique
-* Periodic_log .T. .T. .F        conditions périodiques
-* gra_fft .F       calcul la FFT
-* gra_log .F       calcul les fichiers Povray et les fichiers de configurations (Mx,My,Mz)
-* gra_freq 100.       fréquence d'écriture des fichiers (ici tout les 100 itérations)
-* CalTheta .F.       calcul les fichier de configuration en fonction de theta et phi
-* Energy_Distrib .F.     calcul le densité de distribution de l'énergie
+* `gra_topo` .F       trace la distribution de charge topologique
+* `Periodic_log` .T. .T. .F        conditions périodiques
+* `gra_fft` .F       calcul la FFT
+* `gra_log` .F       calcul les fichiers Povray et les fichiers de configurations (Mx,My,Mz)
+* `gra_freq` 100.       fréquence d'écriture des fichiers (ici tout les 100 itérations)
+* `CalTheta` .F.       calcul les fichier de configuration en fonction de theta et phi
+* `Energy_Distrib` .F.     calcul le densité de distribution de l'énergie
 
 # paramètre du réseau
 * `Nsize` 10 10 1        taille du réseau
@@ -35,7 +35,7 @@
 #0.5 -0.86602540378 0.0
 #0.5 0.86602540378 0.0
 #0.0 0.0 1.0
-* `motif` 1 atoms           motif de la cellule unité
+* `motif` 1 atoms           motif de la cellule unité en coordonné interne (x*R(:,1)+y*R(:,2)+z*R(:,3))
 `Fe 0.0 0.0 0.0 0.5`              atome name, position, magnetic moment en magnéton de Bohr
 (`Ir 0.33333333 0.666666666 -0.5 0.0`)
 
