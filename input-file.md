@@ -26,10 +26,10 @@ DMI_2   0.0d-3        DMI deuxième voisin
 # paramètre du réseau
 * Nsize 10 10 1        taille du réseau
 * alat 1.0 1.0 1.0        paramètre de maille
-* lattice            réseau en cartésien
-1.0 0.0 0.0
-0.0 1.0 0.0
-0.0 0.0 1.0
+* `lattice`            réseau en cartésien
+`1.0 0.0 0.0`
+`0.0 1.0 0.0`
+`0.0 0.0 1.0`
 #0.5 -0.86602540378 0.0
 #0.5 0.86602540378 0.0
 #0.0 0.0 1.0
