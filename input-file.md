@@ -7,22 +7,21 @@
 # constantes d'échanges en eV
 * J_1 10.0d-3     constante d'échange premier voisin en eV
 J_2 1.0d-3       constante d'échange deuxième voisin
-* ME_sym_1 0.0d-3         couplage ME symétrique
-* ME_antisym_1 0.0d-3.      couplage ME antisymétrique
+* ME_sym_1 0.0d-3         couplage magnétoélectrique symétrique premier voisin (affecte l'échange) en eV.nm/V
+* ME_antisym_1 0.0d-3      couplage magnétoélectrique antisymétrique premier voisin (affecte le DMI) en eV.nm/V
 * J_B 0.0        Biquadratic Spin exchange constant
 * ani_1 0.0d-3 0.0d-3 -1.0d-4         anisotropic constant (0,0,-1.0d-4)
 * K_1 0.0        interaction 4-spin
 * DMI_1   0.0d-3        DMI premier voisin
 DMI_2   0.0d-3        DMI deuxième voisin
 # input/ouput
-* gra_topo .F.
-Periodic_log .T. .T. .F.
-gra_fft .F.
-gra_log .F.
-gra_freq 100
-#writting deleting
-CalTheta .F.
-Energy_Distrib .F.
+* gra_topo .F       trace la distribution de charge topologique
+* Periodic_log .T. .T. .F        conditions périodiques
+* gra_fft .F       calcul la FFT
+* gra_log .F       calcul les fichiers Povray et les fichiers de configurations (Mx,My,Mz)
+* gra_freq 100.       fréquence d'écriture des fichiers (ici tout les 100 itérations)
+* CalTheta .F.       calcul les fichier de configuration en fonction de theta et phi
+* Energy_Distrib .F.     calcul le densité de distribution de l'énergie
 
 # parameters of the lattice
 Nsize 10 10 1
