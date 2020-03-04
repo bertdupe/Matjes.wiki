@@ -1,21 +1,23 @@
 * #le chat mange la souris     Nom de la simulation
-* simulation magnet-dynamics   type de simulation (magnet-dynamics , spin-dynamics, metropolis, GNEB, parallel-tempering, minimization, entropic, tight-binding)
-* H_ext 0.0 0.0 0.0      Champ magnétique externe en Tesla
-* E_ext 0.0 0.0 0.0      Champ électrique externe en V/nm
-* Tini 1.0d0      température initiale en Kelvin
-* Tfin 1.0d0      température finale en Kelvin
+* `simulation` magnet-dynamics   type de simulation (magnet-dynamics , spin-dynamics, metropolis, GNEB, parallel-tempering, minimization, entropic, tight-binding)
+* `H_ext` 0.0 0.0 0.0      Champ magnétique externe en Tesla
+* `E_ext` 0.0 0.0 0.0      Champ électrique externe en V/nm
+* `Tini` 1.0d0      température initiale en Kelvin
+* `Tfin` 1.0d0      température finale en Kelvin
+
 # constantes d'échanges en eV
-* J_1 10.0d-3     constante d'échange premier voisin en eV
-J_2 1.0d-3       constante d'échange deuxième voisin
-* ME_sym_1 0.0d-3         couplage magnétoélectrique symétrique premier voisin (affecte l'échange) en eV.nm/V
-* ME_antisym_1 0.0d-3      couplage magnétoélectrique antisymétrique premier voisin (affecte le DMI) en eV.nm/V
-* J_B 0.0        Biquadratic Spin exchange constant
-* ani_1 0.0d-3 0.0d-3 -1.0d-4         anisotropic constant (0,0,-1.0d-4)
-* K_1 0.0        interaction 4-spin
-* DMI_1   0.0d-3        DMI premier voisin
-DMI_2   0.0d-3        DMI deuxième voisin
+* `J_1` 10.0d-3     constante d'échange premier voisin en eV
+`J_2` 1.0d-3       constante d'échange deuxième voisin
+* `ME_sym_1` 0.0d-3         couplage magnétoélectrique symétrique premier voisin (affecte l'échange) en eV.nm/V
+* `ME_antisym_1` 0.0d-3      couplage magnétoélectrique antisymétrique premier voisin (affecte le DMI) en eV.nm/V
+* `J_B` 0.0        Biquadratic Spin exchange constant
+* `ani_1` 0.0d-3 0.0d-3 -1.0d-4         anisotropic constant (0,0,-1.0d-4)
+* `K_1` 0.0        interaction 4-spin
+* `DMI_1`   0.0d-3        DMI premier voisin
+`DMI_2`   0.0d-3        DMI deuxième voisin
+
 # input/ouput
-* gra_topo .F       trace la distribution de charge topologique
+* `gra_topo .F       trace la distribution de charge topologique
 * Periodic_log .T. .T. .F        conditions périodiques
 * gra_fft .F       calcul la FFT
 * gra_log .F       calcul les fichiers Povray et les fichiers de configurations (Mx,My,Mz)
@@ -24,8 +26,8 @@ DMI_2   0.0d-3        DMI deuxième voisin
 * Energy_Distrib .F.     calcul le densité de distribution de l'énergie
 
 # paramètre du réseau
-* Nsize 10 10 1        taille du réseau
-* alat 1.0 1.0 1.0        paramètre de maille
+* `Nsize` 10 10 1        taille du réseau
+* `alat` 1.0 1.0 1.0        paramètre de maille
 * `lattice`            réseau en cartésien
 `1.0 0.0 0.0`
 `0.0 1.0 0.0`
@@ -33,20 +35,20 @@ DMI_2   0.0d-3        DMI deuxième voisin
 #0.5 -0.86602540378 0.0
 #0.5 0.86602540378 0.0
 #0.0 0.0 1.0
-* motif 1 atoms           motif de la cellule unité
+* `motif` 1 atoms           motif de la cellule unité
 Fe 0.0 0.0 0.0 0.5              atome name, position, magnetic moment
 (Ir 0.33333333 0.666666666 -0.5 0.0)
 
-#input for the dynamic
-integration 1  (1: simple integration 2:Heun  3: SIB ) 
-timestep 100.0  (fs)
-duration 10000  (in units of dt)
-damping 0.0
-resolution 500 500
-torque 0.0000
-damptorque 0.0
-Ipol 0.0 0.0 0.0
-adia 0.0
+#input for the dynamic (unité fs)
+* `integration` 1             (1: simple integration 2:Heun  3: SIB ) 
+* `timestep` 100.0         (nombre d'itération)
+* `duration` 10000         (in units of dt)
+* `damping` 0.0            damping de la dynamique
+* `resolution` 500 500     résolution des images Povray (ne sert plus)
+* `torque` 0.0000          torque field like
+* `damptorque` 0.0         torque damping-like
+* `Ipol` 0.0 0.0 0.0       polarisation du courant
+* `adia` 0.0
 nonadia 0.0
 stmtorque .F. 1.0 1.0 0.0
 Ffield .F
