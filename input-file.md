@@ -23,19 +23,19 @@ DMI_2   0.0d-3        DMI deuxième voisin
 * CalTheta .F.       calcul les fichier de configuration en fonction de theta et phi
 * Energy_Distrib .F.     calcul le densité de distribution de l'énergie
 
-# parameters of the lattice
-Nsize 10 10 1
-alat 1.0 1.0 1.0
-lattice
+# paramètre du réseau
+* Nsize 10 10 1        taille du réseau
+* alat 1.0 1.0 1.0        paramètre de maille
+* lattice            réseau en cartésien
 1.0 0.0 0.0
 0.0 1.0 0.0
 0.0 0.0 1.0
 #0.5 -0.86602540378 0.0
 #0.5 0.86602540378 0.0
 #0.0 0.0 1.0
-motif 1 atoms
-Fe 0.0 0.0 0.0 0.5
-#Ir 0.33333333 0.666666666 -0.5 0.0
+* motif 1 atoms           motif de la cellule unité
+Fe 0.0 0.0 0.0 0.5              atome name, position, magnetic moment
+(Ir 0.33333333 0.666666666 -0.5 0.0)
 
 #input for the dynamic
 integration 1  (1: simple integration 2:Heun  3: SIB ) 
