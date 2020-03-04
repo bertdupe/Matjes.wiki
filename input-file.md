@@ -1,13 +1,14 @@
 * #le chat mange la souris     Nom de la simulation
 * simulation magnet-dynamics   type de simulation (magnet-dynamics , spin-dynamics, metropolis, GNEB, parallel-tempering, minimization, entropic, tight-binding)
-H_ext 0.0 0.0 0.0
-E_ext 0.0 0.0 0.0
-Tini 1.0d0
-Tfin 1.0d0
-J_1 10.0d-3
-#magnetoelectric coupling
-ME_sym_1 0.0d-3
-ME_antisym_1 0.0d-3
+* H_ext 0.0 0.0 0.0      Champ magnétique externe en Tesla
+* E_ext 0.0 0.0 0.0      Champ électrique externe en V/nm
+* Tini 1.0d0      température initiale en Kelvin
+* Tfin 1.0d0      température finale en Kelvin
+# constante d'échange en eV
+* J_1 10.0d-3     constante d'échange premier voisin en eV
+J_2 1.0d-3       constante d'échange deuxième voisin
+* ME_sym_1 0.0d-3         couplage ME symétrique
+* ME_antisym_1 0.0d-3.      couplage ME antisymétrique
 #     Biquadratic Spin exchange constant
 J_B 0.0
 #     long range dipolar interaction
