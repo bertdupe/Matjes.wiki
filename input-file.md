@@ -1,5 +1,5 @@
-#le chat mange la souris
-simulation magnet-dynamics
+* #le chat mange la souris     Nom de la simulation
+* simulation magnet-dynamics   type de simulation (magnet-dynamics , spin-dynamics, metropolis, GNEB, parallel-tempering, minimization, entropic, tight-binding)
 H_ext 0.0 0.0 0.0
 E_ext 0.0 0.0 0.0
 Tini 1.0d0
