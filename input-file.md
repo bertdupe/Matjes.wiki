@@ -36,8 +36,8 @@
 #0.5 0.86602540378 0.0
 #0.0 0.0 1.0
 * `motif` 1 atoms           motif de la cellule unité
-Fe 0.0 0.0 0.0 0.5              atome name, position, magnetic moment
-(Ir 0.33333333 0.666666666 -0.5 0.0)
+`Fe 0.0 0.0 0.0 0.5`              atome name, position, magnetic moment en magnéton de Bohr
+(`Ir 0.33333333 0.666666666 -0.5 0.0`)
 
 #input for the dynamic (unité fs)
 * `integration` 1             (1: simple integration 2:Heun  3: SIB ) 
