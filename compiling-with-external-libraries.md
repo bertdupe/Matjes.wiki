@@ -1,7 +1,12 @@
-Matjes has been interfaced with Fortran 2003 libraries and uses the C_bindings
+Matjes has been interfaced with Fortran 2003 libraries and uses the C_bindings with different external libraries such as FFTW3 and the Sparse matrix solvers.
 
 # FFTW libraries
 
 for explanations see:
 For the explanations see the web page of the FFTW3 libraries and especially the page that describe exactly with FFTW compute:  
 [FFTW3 howto](http://www.fftw.org/fftw3_doc/The-1d-Discrete-Fourier-Transform-_0028DFT_0029.html#The-1d-Discrete-Fourier-Transform-_0028DFT_0029)
+
+The FFTW libraries are very useful to calculate convolution products of the type
+![f1]
+
+[f1]: http://chart.apis.google.com/chart?cht=tx&chl=m_0c^2
