@@ -16,4 +16,4 @@ For Fourier transform of the convolution products of the type ![f2] can be writt
 
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl=\int{f(r-x)g(x)}
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=\mathcal{F}
-[f3]: http://chart.apis.google.com/chart?cht=tx&chl=\mathcal{F}(\int{f(r-x)g(x)})
+[f3]: http://chart.apis.google.com/chart?cht=tx&chl={\mathcal{F}(\int{f(r-x)g(x)})=\int{\mathcal{F}(f(r-x))\mathcal{F}(g(x)})}
