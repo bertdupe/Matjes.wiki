@@ -9,4 +9,4 @@ For the explanations see the web page of the FFTW3 libraries and especially the 
 The FFTW libraries are very useful to calculate convolution products of the type
 ![f1]
 
-[f1]: http://chart.apis.google.com/chart?cht=tx&chl=\int{f(r-x) \cdot g(x)}
+[f1]: http://chart.apis.google.com/chart?cht=tx&chl=\int{f(r-x)g(x)}
