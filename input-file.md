@@ -66,6 +66,10 @@
 * `shape plane`   25.0 25.0 0.0 10.0               spatial shape, center(x y z), cutoff distance
 
 ##  Temperature pulse 
+
+in default forme, the pulse has the following form:
+![](https://zupimages.net/viewer.php?id=20/20/gbxu.png)
+
 * `T0` 1.0                initial temperature (K)
 * `t_start_pulse` 0       t_0, in default forme pulse will start at t_exp+t_start-3*sigma (integer, number of timesteps)
 * `alpha` 1.0d0           is this damping
@@ -76,7 +80,7 @@
 * `expo` 0.47             exponent of inverse time polynomial during cooling
 * `sigma` 5                mean width of pulse (fs), also control time when pulse starts
 * `t_cut_pulse` 2500      in default forme, controls time when cooling stops when time > t_cut+start
-* `forme` exponential`    will be default if unspecifed
+* `forme` `exponential`    will be default if unspecifed
 
 ## EM wave
 The EM wave has the form
