@@ -71,9 +71,14 @@ in default forme, the pulse has the following form:
 <a href="https://zupimages.net/viewer.php?id=20/20/gbxu.png"><img src="https://zupimages.net/up/20/20/gbxu.png" alt="" /></a>
 
 with with
- t<sub>0</sub>=t<sub>exp</sub>+t<sub>start</sub>-3&sigma;
-and
-t<sub>1</sub>=t<sub>exp</sub>+t<sub>start</sub>
+ t<sub>0</sub>=t<sub>exp</sub>+t<sub>start</sub>-3&sigma;,
+
+t<sub>1</sub>=t<sub>exp</sub>+t<sub>start</sub>,
+
+t<sub>M</sub>=t<sub>exp</sub>,
+
+t<sub>m</sub>=t<sub>frac</sub>
+
 
 
 * `T0` 1.0                initial temperature (K)
@@ -81,18 +86,18 @@ t<sub>1</sub>=t<sub>exp</sub>+t<sub>start</sub>
 * `alpha` 1.0d0           dimensionless factor used to renormalize to T_c
 * `I_exp` 20.0d0          I_0, amplitude of pulse in eV (exponential prefactor)
 * `I_over_x` 5            I_1, in default forme this is used as coefficient for cooling phase
-* `t_exp` 16              t_M or t_exp, controls the start time of the pulse (fs), if forme exponential: pulse starts at *t_exp-3*sigma 
-* `t_frac` 19.62          t_M in default forme, cooling happens as T(time) = T0 + I_over_x / (time-t_start t_frac)^(expo) 
-* `expo` 0.47             k, ponent of inverse time polynomial during cooling
-* `sigma` 5                mean width of pulse (fs), also control time when pulse starts
-* `t_cut_pulse` 2500      in default forme, controls time when cooling stops when time > t_cut+start
+* `t_exp` 16              controls the start time of the pulse (fs), if forme exponential: pulse starts at *t_exp-3*sigma 
+* `t_frac` 19.62          t_m in default forme (fs_, cooling happens as T(time) = T0 + I_over_x / (time-t_start t_frac)^(expo) 
+* `expo` 0.47              k, exponent of inverse time polynomial during cooling
+* `sigma` 5                mean width of pulse (fs), also controls time when pulse starts
+* `t_cut_pulse` 2500      in default forme, controls time when cooling stops (fs) when time > t_cut_pulse+t_start_pulse
 * `forme` `exponential`    will be default if unspecifed
 
 ## EM wave
 The EM wave has the form
 
 E <sub>x,y,z</sub>(t) = E<sub>0</sub> cos(&omega;<sub>l</sub> t ) exp(- (t-t<sub>0</sub>)/&tau; )<sup>2</sup>
-
+with
  E<sub>0</sub> = &alpha; I<sub>0</sub> in V/nm
 and
 &omega;<sub>l</sub> = 2&pi;c / &lambda;<sub>l</sub> in fs<sup>-1</sup>
