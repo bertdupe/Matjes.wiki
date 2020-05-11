@@ -70,11 +70,15 @@
 in default forme, the pulse has the following form:
 <a href="https://zupimages.net/viewer.php?id=20/20/gbxu.png"><img src="https://zupimages.net/up/20/20/gbxu.png" alt="" /></a>
 
-with t
+with with
+ t<sub>0</sub>=t<sub>exp</sub>+t<sub>start</sub>-3&sigma;
+and
+t<sub>1</sub>=t<sub>exp</sub>+t<sub>start</sub>
+
 
 * `T0` 1.0                initial temperature (K)
 * `t_start_pulse` 0       t_0, in default forme pulse will start at t_exp+t_start-3*sigma (integer, number of timesteps)
-* `alpha` 1.0d0           is this damping
+* `alpha` 1.0d0           dimensionless factor used to renormalize to T_c
 * `I_exp` 20.0d0          I_0, amplitude of pulse in eV (exponential prefactor)
 * `I_over_x` 5            I_1, in default forme this is used as coefficient for cooling phase
 * `t_exp` 16              t_M or t_exp, controls the start time of the pulse (fs), if forme exponential: pulse starts at *t_exp-3*sigma 
@@ -89,9 +93,6 @@ The EM wave has the form
 
 E <sub>x,y,z</sub>(t) = E<sub>0</sub> cos(&omega;<sub>l</sub> t ) exp(- (t-t<sub>0</sub>)/&tau; )<sup>2</sup>
 
-with t<sub>0</sub>=t<sub>exp</sub>+t<sub>start</sub>-3&sigma;
-t<sub>1</sub>=t<sub>exp</sub>+t<sub>start</sub>
-
  E<sub>0</sub> = &alpha; I<sub>0</sub> in V/nm
 and
 &omega;<sub>l</sub> = 2&pi;c / &lambda;<sub>l</sub> in fs<sup>-1</sup>
@@ -100,6 +101,6 @@ and
 * `t_cut` -20        -t_cut will be used as end of wave if t_cut < 0 (integer, number of timesteps)
 * `lambda_l`          10.0d0   spatial wavelength (nm?)
 * `Tau` 100.0d0       time width of pulse will be 6*Tau (fs) centred on t_0 if t_start > 0, t_cut > 0, otherwise it will be t_cut-t_start
-* `I_0` 1.0d7        amplitude of pulse
+* `I_0` 1.0d7        amplitude of pulse in W.cm<sub>-2</sub>, the code will convert back to V/nm
 * `t_0` 7.0d0        time centre of pulse (fs)
 
