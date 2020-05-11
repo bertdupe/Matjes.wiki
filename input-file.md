@@ -70,6 +70,8 @@
 in default forme, the pulse has the following form:
 <a href="https://zupimages.net/viewer.php?id=20/20/gbxu.png"><img src="https://zupimages.net/up/20/20/gbxu.png" alt="" /></a>
 
+with t
+
 * `T0` 1.0                initial temperature (K)
 * `t_start_pulse` 0       t_0, in default forme pulse will start at t_exp+t_start-3*sigma (integer, number of timesteps)
 * `alpha` 1.0d0           is this damping
@@ -87,7 +89,8 @@ The EM wave has the form
 
 E <sub>x,y,z</sub>(t) = E<sub>0</sub> cos(&omega;<sub>l</sub> t ) exp(- (t-t<sub>0</sub>)/&tau; )<sup>2</sup>
 
-with
+with t<sub>0</sub>=t<sub>exp</sub>+t<sub>start</sub>-3&sigma;
+t<sub>1</sub>=t<sub>exp</sub>+t<sub>start</sub>
 
  E<sub>0</sub> = &alpha; I<sub>0</sub> in V/nm
 and
