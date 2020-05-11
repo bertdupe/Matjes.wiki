@@ -112,6 +112,6 @@ and
 * `t_cut` -20        -t_cut will be used as end of wave if t_cut < 0 (integer, number of timesteps)
 * `lambda_l`          10.0d0   spatial wavelength (nm?)
 * `Tau` 100.0d0       time width of pulse will be 6*Tau (fs) centred on t_0 if t_start > 0, t_cut > 0, otherwise it will be t_cut-t_start
-* `I_0` 1.0d7        amplitude of pulse in W.cm<sub>-2</sub>, the code will convert back to V/nm
+* `I_0` 1.0d7        amplitude of pulse in W.cm<sup>-2</sup>, the code will convert back to V/nm
 * `t_0` 7.0d0        time centre of pulse (fs)
 
