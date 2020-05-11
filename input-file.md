@@ -67,7 +67,7 @@
 
 ##  Temperature pulse 
 
-in default forme, the pulse has the following form:
+in default form, the pulse has the following form:
 <a href="https://zupimages.net/viewer.php?id=20/20/gbxu.png"><img src="https://zupimages.net/up/20/20/gbxu.png" alt="" /></a>
 
 with with
@@ -82,15 +82,15 @@ t<sub>m</sub>=t<sub>frac</sub>
 
 
 * `T0` 1.0                initial temperature (K)
-* `t_start_pulse` 0       t_0, in default forme pulse will start at t_exp+t_start-3*sigma (integer, number of timesteps)
+* `t_start_pulse` 0       t_0, controls start of pulse in default form (integer, number of timesteps)
 * `alpha` 1.0d0           dimensionless factor used to renormalize to T_c
-* `I_exp` 20.0d0          I_0, amplitude of pulse in eV (exponential prefactor)
-* `I_over_x` 5            I_1, in default forme this is used as coefficient for cooling phase
-* `t_exp` 16              controls the start time of the pulse (fs), if forme exponential: pulse starts at *t_exp-3*sigma 
-* `t_frac` 19.62          t_m in default forme (fs), cooling happens as T(time) = T0 + I_over_x / (time-t_start t_frac)^(expo) 
-* `expo` 0.47              k, exponent of inverse time polynomial during cooling
-* `sigma` 5                mean width of pulse (fs), also controls time when pulse starts
-* `t_cut_pulse` 2500      in default forme, controls time when cooling stops (fs) when time > t_cut_pulse+t_start_pulse
+* `I_exp` 20.0d0          I_0, amplitude of pulse (K) (exponential prefactor)
+* `I_over_x` 5            I_1, in default form this is used as coefficient for cooling phase
+* `t_exp` 16              controls the start time of the pulse (fs). In exponential form, pulse starts for t > t_exp - 3*sigma and ends for t> t_exp + 3*sigma 
+* `t_frac` 19.62          t_m in default form (fs), used in default form for cooling
+* `expo` 0.47             k, exponent of inverse time polynomial during cooling in default form
+* `sigma` 5               mean width of pulse (fs), also controls time when pulse starts
+* `t_cut_pulse` 2500      in default form, controls time when cooling stops (fs) when time > t_cut_pulse+t_start_pulse
 * `forme` `exponential`    will be default if unspecifed
 
 ## EM wave
