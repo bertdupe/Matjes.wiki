@@ -71,9 +71,9 @@ in default form, the pulse has the following form:
 <a href="https://zupimages.net/viewer.php?id=20/20/gbxu.png"><img src="https://zupimages.net/up/20/20/gbxu.png" alt="" /></a>
 
 with with
- t<sub>0</sub>=t<sub>exp</sub>+t<sub>start</sub>-3&sigma;,
+ t<sub>0</sub>=t<sub>exp</sub>+t<sub>start</sub>-3&sigma; in default or t<sub>0</sub>=t<sub>exp</sub>-3&sigma; in exponential
 
-t<sub>1</sub>=t<sub>exp</sub>+t<sub>start</sub>,
+t<sub>1</sub>=t<sub>exp</sub>+t<sub>start</sub> in default or t<sub>1</sub>=t<sub>exp</sub>-3&sigma in exponential,
 
 t<sub>M</sub>=t<sub>exp</sub>,
 
