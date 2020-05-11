@@ -72,7 +72,7 @@
 * `I_exp` 20.0d0          I_0, amplitude of pulse in eV (exponential prefactor)
 * `I_over_x` 5            I_1, in default forme this is used as coefficient for cooling phase
 * `t_exp` 16              t_M or t_exp, controls the start time of the pulse (fs), if forme exponential: pulse starts at *t_exp-3*sigma 
-* `t_frac` 19.62          t_M in default forme, cooling happens as T(t) = T0 + I_over_x / (time-t_start t_frac)^(expo) 
+* `t_frac` 19.62          t_M in default forme, cooling happens as T(time) = T0 + I_over_x / (time-t_start t_frac)^(expo) 
 * `expo` 0.47             exponent of inverse time polynomial during cooling
 * `sigma` 5                mean width of pulse (fs), also control time when pulse starts
 * `t_cut_pulse` 2500      in default forme, controls time when cooling stops when time > t_cut+start
