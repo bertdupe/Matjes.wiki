@@ -1,1 +1,3 @@
-here are the GNEB parameters given in the input
+# GNEB input file description
+
+The GNEB input file is called GNEB.in. It contains a lot of parameters
