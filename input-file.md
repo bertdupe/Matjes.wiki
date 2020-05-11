@@ -63,7 +63,7 @@
 * `num_excitations` 2   total number of excitations       
 * `EMwave_1` `T` `Efield` 0.0 0.0 0.0 0.0 0.0 0.0 0 0        time function (heavyside_i, rampe_i, TPulse_i, EMwave_i) where i is the excitation index, boolean (T/F), order parameter name (Bfield, Efield, temperature), initial_value(3 or 1), end_value(3 or 1), t_start(fs) t_end(fs). For EMwave and Tpulse only time function, T/F and order parameter are used.
 * `TPulse_2` `T` `temperature` 0.0 0.0 0.0 0.0
-* `shape plane`   25.0 25.0 0.0 10.0               spatial shape (square, plane, cylinder), center(x y z), cutoff distance
+* `shape plane`   25.0 25.0 0.0 10.0               spatial shape (square, plane, cylinder), centre(x y z), cutoff distance
 
 ##  Temperature pulse 
 
@@ -94,13 +94,19 @@ t<sub>m</sub>=t<sub>frac</sub>
 * `forme` `exponential`    will be default if unspecifed
 
 ## EM wave
+
 The EM wave has the form
 
 E <sub>x,y,z</sub>(t) = E<sub>0</sub> cos(&omega;<sub>l</sub> t ) exp(- (t-t<sub>0</sub>)/&tau; )<sup>2</sup>
+ 
 with
- E<sub>0</sub> = &alpha; I<sub>0</sub> in V/nm
+
+ 
+E<sub>0</sub> = &alpha; I<sub>0</sub> in V/nm
 and
-&omega;<sub>l</sub> = 2&pi;c / &lambda;<sub>l</sub> in fs<sup>-1</sup>
+
+
+&omega;<sub>l</sub> = 2&pi;c / &lambda;<sub>l</sub> in fs<sup>-1</sup>.
 
 * `t_start` -1       -t_start will be used as start of wave if t_start < 0 (integer, number of timesteps)
 * `t_cut` -20        -t_cut will be used as end of wave if t_cut < 0 (integer, number of timesteps)
