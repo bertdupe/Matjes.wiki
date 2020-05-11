@@ -79,6 +79,10 @@
 * `forme` exponential`    will be default if unspecifed
 
 ## EM wave
+The EM wave has the form
+
+E <sub>x,y,z</sub>(t) = E<sub>0</sub> cos(omega <sub>l</sub> t ) exp(- (t-t<sub>0</sub>)/Tau )<sup>2</sup> 
+
 * `t_start` -1       -t_start will be used as start of wave if t_start < 0 (integer, number of timesteps)
 * `t_cut` -20        -t_cut will be used as end of wave if t_cut < 0 (integer, number of timesteps)
 * `lambda_l`          10.0d0   spatial wavelength (nm?)
