@@ -59,6 +59,30 @@
 * `update_time` .false.       pas de temps adaptatif
 * `discretization` 15       nombre de point par période
 
-# champ non uniforme
-* `heavyside_1` T Efield 0.0 0.0 20.0 0.0 0.0 0.0 1 600      !field initial_value(3) end_value(3) t_start t_end
-* `shape plane` 0.0 0.0 0.0 0.0               ! shape center cutoff 
+# Excitations
+* `num_excitations` 2   total number of excitations       
+* `EMwave_1` `T` `Efield` 0.0 0.0 0.0 0.0 0.0 0.0 0 0        time function (heavyside_i, rampe_i, TPulse_i, EMwave_i) where i is the excitation index, boolean (T/F), order parameter name (Bfield, Efield, temperature), initial_value(3 or 1) end_value(3 or 1) t_start t_end. For EMwave and Tpulse only time function, T/F and order parameter are used.
+* `TPulse_2` `T` `temperature` 0.0 0.0 0.0 0.0
+* shape plane 25.0 25.0 0.0 10.0               ! spatial shape, center(x y z), cutoff distance
+
+##  Temperature pulse 
+* `T0` 1.0d0              initial temperature (K)
+* `t_start_pulse` 0       t_0, in default forme pulse will start at t_exp+t_start-3*sigma (integer, number of timesteps)
+* `alpha` 1.0d0           is this damping
+* `I_exp` 20.0d0          I_0, amplitude of pulse in eV (exponential prefactor)
+* `I_over_x` 5            I_1, in default forme this is used as coefficient for cooling phase
+* `t_exp` 16              t_M or t_exp, controls the start time of the pulse (fs), if forme exponential: pulse starts at *t_exp-3*sigma 
+* `t_frac` 19.62          t_M in default forme, cooling happens as T(t) = T0 + I_over_x / (time-t_start t_frac)^(expo) 
+* `expo` 0.47             exponent of inverse time polynomial during cooling
+*`sigma` 5                mean width of pulse (fs), also control time when pulse starts
+* `t_cut_pulse` 2500      in default forme, controls time when cooling stops when time>t_cut+start
+*` forme` exponential     forme will be default if unspecifed
+
+## EM wave
+t_start -1 (int, number of timesteps)
+t_cut -20 (int, number of timesteps)
+lambda_l 10.0d0 !temporal wavelength fs
+Tau 100.0d0 !time width of pulse will be 6*Tau centred on t0 if t_start>0 and t_cut>0, otherwise it will be t_cut-t_start
+I_0 1.0d7 !(controls amplitude of pulse)
+t_0 7.0d0 !(centre of pulse in fs)
+
