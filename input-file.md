@@ -63,7 +63,7 @@
 * `num_excitations` 2   total number of excitations       
 * `EMwave_1` `T` `Efield` 0.0 0.0 0.0 0.0 0.0 0.0 0 0        time function (heavyside_i, rampe_i, TPulse_i, EMwave_i) where i is the excitation index, boolean (T/F), order parameter name (Bfield, Efield, temperature), initial_value(3 or 1), end_value(3 or 1), t_start(fs) t_end(fs). For EMwave and Tpulse only time function, T/F and order parameter are used.
 * `TPulse_2` `T` `temperature` 0.0 0.0 0.0 0.0
-* `shape` `plane`   25.0 25.0 0.0 10.0               spatial shape (square, plane, cylinder), centre(x y z), cutoff distance
+* `shape` `plane`   25.0 25.0 0.0 10.0               spatial shape (square, plane, cylinder,gaussian), centre(x y z), cutoff distance
 
 ##  Temperature pulse 
 
