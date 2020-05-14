@@ -14,9 +14,7 @@ The background is defined as the coefficient given in the spin spiral part of th
 ## Spin spiral
 
 The general formula for creating a spin spiral is
-
-!http://mathurl.com/render.cgi?%5Czeta%28s%29%20%3D%20%5Csum_%7Bn%3D1%7D%5E%5Cinfty%20%5Cfrac%7B1%7D%7Bn%5Es%7D%0A%5Cnocache
-
+<a href="http://mathurl.com/render.cgi?%5Czeta%28s%29%20%3D%20%5Csum_%7Bn%3D1%7D%5E%5Cinfty%20%5Cfrac%7B1%7D%7Bn%5Es%7D%0A%5Cnocache"></a>
 The general formula is
 
 [fspiral]: https://chart.apis.google.com/chart?cht=tx&chl={\bold{M}(\bold{r})=\bold{R_q} \cos(\bold{qr}) + \bold{I_q} \sin(\bold{qr}) }
