@@ -6,7 +6,7 @@ Le moment magnétique à la position r est donnée par la formule M(r)=Rq.cos(q.
 * `Rq_magnetic` 0.0 0.0 1.0       Rq vector of the spin spiral
 * `Iq_magnetic` 1.0 0.0 0.0       Iq vector of the spin spiral
 
-# creating a skyrmion
+# creating a skyrmionic texture
 
 to create a skyrmion-like texture, you need to enter several parameters to describe the background, chirality, the helicity...
 The background is defined as the coefficient given in the spin spiral part of the input.
@@ -14,7 +14,14 @@ The background is defined as the coefficient given in the spin spiral part of th
 ## Spin spiral
 
 The general formula for creating a spin spiral is
-<a href="http://mathurl.com/render.cgi?%5Czeta%28s%29%20%3D%20%5Csum_%7Bn%3D1%7D%5E%5Cinfty%20%5Cfrac%7B1%7D%7Bn%5Es%7D%0A%5Cnocache"></a>
-The general formula is
 
-[fspiral]: https://chart.apis.google.com/chart?cht=tx&chl={\bold{M}(\bold{r})=\bold{R_q} \cos(\bold{qr}) + \bold{I_q} \sin(\bold{qr}) }
+## Skyrmion
+The creation of a skyrmion is the default case
+
+Q=-2
+starx_magnetic -2
+stary_magnetic -2
+
+Q=-1
+starx_magnetic -1
+stary_magnetic -1
