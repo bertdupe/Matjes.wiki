@@ -8,5 +8,15 @@ Le moment magnétique à la position r est donnée par la formule M(r)=Rq.cos(q.
 
 # creating a skyrmion
 
-to create a skyrmion-like texture, you need to enter several parameters to describe the chirality, the helicity...
+to create a skyrmion-like texture, you need to enter several parameters to describe the background, chirality, the helicity...
+The background is defined as the coefficient given in the spin spiral part of the input.
+
+## Spin spiral
+
+The general formula for creating a spin spiral is
+
+![fspiral]
+
 The general formula is
+
+[fspiral]: http://chart.apis.google.com/chart?cht=tx&chl={\bold{M}(\bold{r})=\bold{R_q} \cos(\bold{qr}) + \bold{I_q} \sin(\bold{qr}) }
