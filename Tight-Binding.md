@@ -1,0 +1,1 @@
+Little manual to run a tight-binding simulation
