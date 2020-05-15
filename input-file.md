@@ -106,12 +106,12 @@ E<sub>0</sub> = &alpha; I<sub>0</sub> in V/nm
 and
 
 
-&omega;<sub>l</sub> = 2&pi;c / &lambda;<sub>l</sub> in fs<sup>-1</sup>.
+&omega;<sub>l</sub> = 2&pi;c / &lambda;<sub>l</sub> in fs<sup>-1</sup>. c is the speed of light in a vacuum (nm/fs) and  &lambda;<sub>l</sub> is the spatial wavelength of the laser (nm).
 
-* `t_start` -1       -t_start will be used as start of wave if t_start < 0 (integer, number of timesteps)
-* `t_cut` -20        -t_cut will be used as end of wave if t_cut < 0 (integer, number of timesteps)
-* `lambda_l`          10.0d0   spatial wavelength (nm?)
-* `Tau` 100.0d0       time width of pulse will be 6*Tau (fs) centred on t_0 if t_start > 0, t_cut > 0, otherwise it will be t_cut-t_start
+* `t_start` -1       -t_start will be used as start of wave if t_start < 0 (fs)
+* `t_cut` -20        -t_cut will be used as end of wave if t_cut < 0 (fs)
+* `lambda_l`          10.0d0   spatial wavelength of the laser (nm)
+* `Tau` 100.0d0       controls damping of the gaussian enveloppe, time width of pulse will be 6*Tau (fs) centred on t_0 if t_start > 0, t_cut > 0, otherwise it will be t_cut-t_start
 * `I_0` 1.0d7        amplitude of pulse in W.cm<sup>-2</sup>, the code will convert back to V/nm
 * `t_0` 7.0d0        time centre of pulse (fs)
 
