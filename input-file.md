@@ -21,6 +21,7 @@
 * `Periodic_log` .T. .T. .F        conditions périodiques
 * `gra_fft` .F       calcul la FFT
 * `gra_log` .F       calcul les fichiers Povray et les fichiers de configurations (Mx,My,Mz)
+* `gra_Beff` .F.     outputs local effective field at the frequency gra_freq
 * `gra_freq` 100.       fréquence d'écriture des fichiers (ici tout les 100 itérations)
 * `CalTheta` .F.       calcul les fichier de configuration en fonction de theta et phi
 * `Energy_Distrib` .F.     calcul le densité de distribution de l'énergie
