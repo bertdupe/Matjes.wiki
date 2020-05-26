@@ -107,7 +107,7 @@ E<sub>0</sub> = &alpha; I<sub>0</sub> the maximum amplitude in V/nm
 and
 
 
-&omega;<sub>l</sub> = 2&pi;c / &lambda;<sub>l</sub> the temporal wavelength of the laser in fs<sup>-1</sup>. c is the speed of light in a vacuum (nm/fs) and  &lambda;<sub>l</sub> is the spatial wavelength of the laser (nm).
+&omega;<sub>l</sub> = 2&pi;c / &lambda;<sub>l</sub> the temporal frequency of the laser in fs<sup>-1</sup>. c is the speed of light in a vacuum (nm/fs) and  &lambda;<sub>l</sub> is the spatial wavelength of the laser (nm).
 
 * `t_start` -1       -t_start will be used as start of wave if t_start < 0 (fs)
 * `t_cut` -20        -t_cut will be used as end of wave if t_cut < 0 (fs)
