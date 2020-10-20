@@ -5,7 +5,7 @@
 * `Tini` 1.0d0      température initiale en Kelvin
 * `Tfin` 1.0d0      température finale en Kelvin
 
-# Exchqnge parameters (eV)
+# Exchange parameters (eV)
 * `J_1` 10.0d-3     constante d'échange premier voisin en eV
 `J_2` 1.0d-3       constante d'échange deuxième voisin
 * `ME_sym_1` 0.0d-3         couplage magnétoélectrique symétrique premier voisin (affecte l'échange) en eV.nm/V
