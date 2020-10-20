@@ -1,5 +1,5 @@
 * #le chat mange la souris     Nom de la simulation
-* `simulation` magnet-dynamics   type de simulation (magnet-dynamics , spin-dynamics, metropolis, GNEB, parallel-tempering, minimization, entropic, tight-binding)
+* `simulation` magnet-dynamics   type de simulation (magnet-dynamics , spin-dynamics, metropolis, GNEB, parallel-tempering, minimization, minimize_infdamp, entropic, tight-binding)
 * `H_ext` 0.0 0.0 0.0      Champ magnétique externe en Tesla
 * `E_ext` 0.0 0.0 0.0      Champ électrique externe en V/nm
 * `Tini` 1.0d0      température initiale en Kelvin
@@ -60,14 +60,42 @@
 * `update_time` .false.       pas de temps adaptatif
 * `discretization` 15       nombre de point par période
  
+Infinite damping minimization
+* `convergence_criteria` 1.0d-10 dimensionless convergence criteria on max torque
+
 # Monte Carlo
-n_Tsteps 21 !for loop on T: start with Tini, finish with Tfin and do n_Tsteps
-Total_MC_Steps 1000 
-T_relax 20 !number of thermalization steps
-T_auto 5 !measure steps occur every T_auto autocorrelation steps
-tracker .F. !tracks skyrmions
-ising .T. !Ising model: only up and down orientations
-print_relax .F.
+* `n_Tsteps` 21 for the loop on T: start with Tini, finish with Tfin and do n_Tsteps
+* `Total_MC_Steps` 1000 
+* `T_relax` 20 number of thermalization steps
+* `T_auto` 5 measure steps occur every T_auto autocorrelation steps
+* `tracker` .F. tracks skyrmions
+* `ising` .T. Ising model: only up and down orientations
+* `print_relax` .F.
+
+# GNEB
+* `momfile_i`  'image-GNEB_saved_1.dat'          File name for initial magn. configuration, must include .dat extension, used only for initpath  1
+* `momfile_f`  'image-GNEB_saved_11.dat'        File name for final magn. configuration, must include .dat extension, used only for initpath  1
+* `restartfile_if`  'image-GNEB_saved'	        	Name of the files of initial and final states needed to restart GNEB calculations
+* `restartfile_path`  'image-GNEB_saved'		      	Name of the files of intermediate images needed to restart GNEB calculations
+* `amp_rnd`  0.0 					coefficient that radomizes the initial configurations (0 no randomization - 1 fully random)
+* `amp_rnd_path`  0.0 				coefficient that radomizes the initial path (0 no randomization - 1 fully random)
+* `min_ftol`  1.0d-8   				tolerance for the convergence of the simulation (max dimensionless true force on the images)
+* `mintraj_step`  500       			Save configuration every 'mintraj_step' step during energy minimization
+* `vpo_dt`  0.01d0    				VPO timestep
+* `vpo_mass`  1d0    				VPO mass
+* `min_itrmax`  100000000
+* `initpath`  3    			     Path initialization method (1=geodesics and use minimization routine for i-f states, 2=read from file,3=use infinite damping method to relax i and f states (?))
+* `spring`  1.0d0 Dimensionless spring constant
+* `mep_ftol`  1.0d-5 Convergence criterion for GNEB
+* `mep_ftol_ci`  1.0d-7 Convergence criterion for CI-GNEB
+* `mep_itrmax ` 100000000 		     max number of iterations for gneb and ci-gneb
+* `meptraj_step ` 100			     print out output files every meptraj_step steps
+* `do_gneb_simple` .F. 			     do GNEB calculations
+* `do_gneb_ci` .T. 			     do (only) ci-GNEB calculations
+* `do_norm_rx` 'Y' Renormalize the reaction coordinate
+* `en_zero`  'I' 				     Ref level of zero energy. 'I' - initial state; 'F' - final state; 'N' - 0.0
+* `nim `11				     number of images
+* `sample_num` 500 			     number of points in energy interpolation
 
 
 # Excitations
