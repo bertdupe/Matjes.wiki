@@ -59,6 +59,16 @@
 * `dipdip` .true.       dipole dipole
 * `update_time` .false.       pas de temps adaptatif
 * `discretization` 15       nombre de point par période
+ 
+# Monte Carlo
+n_Tsteps 21 !for loop on T: start with Tini, finish with Tfin and do n_Tsteps
+Total_MC_Steps 1000 
+T_relax 20 !number of thermalization steps
+T_auto 5 !measure steps occur every T_auto autocorrelation steps
+tracker .F. !tracks skyrmions
+ising .T. !Ising model: only up and down orientations
+print_relax .F.
+
 
 # Excitations
 * `num_excitations` 2   total number of excitations       
