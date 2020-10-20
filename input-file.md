@@ -41,7 +41,7 @@
 `Fe 0.0 0.0 0.0 0.5`              atome name, position, magnetic moment en magnéton de Bohr
 (`Ir 0.33333333 0.666666666 -0.5 0.0`)
 
-# input for the dynamic (fs)
+# Dynamics (fs)
 * `integration` 1             (1: simple integration 2:Heun  3: SIB ) 
 * `timestep` 100.0         (pas de temps en fs)
 * `duration` 10000         (in units of dt)
