@@ -5,7 +5,7 @@
 * `Tini` 1.0d0      température initiale en Kelvin
 * `Tfin` 1.0d0      température finale en Kelvin
 
-# constantes d'échanges en eV
+# Exchqnge parameters (eV)
 * `J_1` 10.0d-3     constante d'échange premier voisin en eV
 `J_2` 1.0d-3       constante d'échange deuxième voisin
 * `ME_sym_1` 0.0d-3         couplage magnétoélectrique symétrique premier voisin (affecte l'échange) en eV.nm/V
@@ -27,7 +27,7 @@
 * `Energy_Distrib` .F.     calcul le densité de distribution de l'énergie
 * `write_ham`.true.        écriture de l'Hamiltonian
 
-# paramètre du réseau
+# Lattice parameters
 * `Nsize` 10 10 1        taille du réseau
 * `alat` 1.0 1.0 1.0        paramètre de maille
 * `lattice`            réseau en cartésien
@@ -41,7 +41,7 @@
 `Fe 0.0 0.0 0.0 0.5`              atome name, position, magnetic moment en magnéton de Bohr
 (`Ir 0.33333333 0.666666666 -0.5 0.0`)
 
-# input for the dynamic (unité fs)
+# input for the dynamic (fs)
 * `integration` 1             (1: simple integration 2:Heun  3: SIB ) 
 * `timestep` 100.0         (pas de temps en fs)
 * `duration` 10000         (in units of dt)
