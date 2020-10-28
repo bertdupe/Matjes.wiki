@@ -9,16 +9,14 @@ Current prerequisites for compiling Matjes:
 * intel math kernel library (mkl) (soon to be optional)
 * Eigen 3.3  (soon to be optional)
 
-After obtaining the source code, the config.cmake file has to be chosen as described in the following section.
+After obtaining the source code, the config.cmake file has to be chosen as described in the following [section](https://github.com/bertdupe/Matjes/wiki/Installation#configcmake-file).
 
 Afterwards, the installation process is initiated by calling the ./compile.sh script from the Matjes main directory. The shell asks to enter an additional keyword (debug, check, release) and confirm with enter, which chooses from an internal set of compiler flags (e.g. optimization level, options are set in ./cmake/compilerflags.cmake). No input chooses the release options. 
 
 Then, Matjes is compiled in the build_cmake directory and a link to the executable is set in the main directory.
 
-
-
 ## config.cmake-File
-The config.cmake file located the the main directory is used to specify installation options, such as linking directories, compiler flags, and Preprocessor flags.
+The config.cmake file located in the main directory is used to specify installation options, such as linking directories, compiler flags, and Preprocessor flags.
 
 Example config.cmake files can be obtained from ./cmake/configlist/ (removing the respective suffix from the file name).
 
