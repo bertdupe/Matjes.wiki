@@ -1,5 +1,6 @@
 * #le chat mange la souris     Nom de la simulation
 * `simulation` magnet-dynamics   type de simulation (magnet-dynamics , spin-dynamics, metropolis, GNEB, parallel-tempering, minimization, minimize_infdamp, entropic, tight-binding)
+* `convergence_criteria` 1.0d-8 dimensionless max torque component for minimize_infdamp routine
 * `H_ext` 0.0 0.0 0.0      Champ magnétique externe en Tesla
 * `E_ext` 0.0 0.0 0.0      Champ électrique externe en V/nm
 * `Tini` 1.0d0      température initiale en Kelvin
