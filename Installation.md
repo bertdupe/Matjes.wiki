@@ -1,5 +1,5 @@
 # Installation
-## Basic instalation
+## Basic installation
 
 So far the installation is only tested on few linux systems and one mac system, this site aims to help during the installation process.
 
@@ -9,11 +9,34 @@ Current prerequisites for compiling Matjes:
 * intel math kernel library (mkl) (soon to be optional)
 * Eigen 3.3  (soon to be optional)
 
-The installation process is initiated by calling the ${MATJESDIR}/compile.sh script from the Matjes main directory (${MATJESDIR}).
+After obtaining the source code, the config.cmake file has to be chosen as described in the following section.
 
-Installation options have to be provided by a config.cmake file in ${MATJESDIR}, example config.cmake files can be found in ${MATJESDIR}/cmake/configlist/.
+Afterwards, the installation process is initiated by calling the ./compile.sh script from the Matjes main directory. The shell asks to enter an additional keyword (debug, check, release) and confirm with enter, which chooses from an internal set of compiler flags (e.g. optimization level, options are set in ./cmake/compilerflags.cmake). No input chooses the release options. 
 
-Within the config.cmake compilers can be specified, compile options can be specified, and Preprocessor flags can set.
+Then, Matjes is compiled in the build_cmake directory and a link to the executable is set in the main directory.
+
+
+
+## config.cmake-File
+The config.cmake file located the the main directory is used to specify installation options, such as linking directories, compiler flags, and Preprocessor flags.
+
+Example config.cmake files can be obtained from ./cmake/configlist/ (removing the respective suffix from the file name).
+
+Additional linking and include commands for the compiler can be added using the `add_lib` or the `add_inc` cmake-variables, respectively.
+For example:
+
+`set(MKLROOT $ENV{MKLROOT})`
+
+`set(add_lib ${add_lib} "-L${MKLROOT}/lib/intel64 -Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lgomp -lpthread -lm -ldl")`
+
+`set(add_inc ${add_inc} "/home/pbuhl/programs/matjes/Matjes/Matjes" "${MKLROOT}/include" )`
+
+MKL linking instructions can be conveniently obtained from the [Intel® Math Kernel Library Link Line Advisor](https://software.intel.com/content/www/us/en/develop/articles/intel-mkl-link-line-advisor.html)
+
+
+
+
+The preprocessor flags should be added here using the `add_compile_definitions(CPP_EXAMPLE)` cmake-command.
 
 ## Preprocessor flags
 ### Hamiltonian description
@@ -25,4 +48,20 @@ The following preprocessor flag modify the Hamiltonian description in order of d
 ### Other flags
 * CPP_BRUTDIP : Related to dipolar calculations and has to be set currently, probably no impact.
 * CPP_DEBUG : Provides some additional output.
+
+## Known Problems
+### During compilation
+**Error**:
+Cannot find Eigen3Config.cmake or eigen3-config.cmake.
+
+**Solution**:
+Set Eigen3-DIR as described on the [Eigen website](https://eigen.tuxfamily.org/dox/TopicCMakeGuide.html) in case of multiple installations (using the Matjes config.cmake) and make sure you have an installation including the cmake files there. In case of Ubuntu those files were included in the eigen-dev package.
+
+### After compilation
+**Error message**:
+error while loading shared libraries: libmkl_gf_lp64.so: cannot open shared object file: No such file or directory
+
+**Solution**:
+The Matjes executable doesn't find the mkl-libraries, manually set the LD_LIBRARY_PATH to the directory including the mkl libraries (eg.`export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/intel/mkl/lib/intel64`), or try to resolve this with the mklvars.sh script provided with mkl.
+
 
