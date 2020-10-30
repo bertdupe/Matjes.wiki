@@ -1,17 +1,18 @@
 # Installation
-## Basic installation
-
-So far the installation is only tested on few linux systems and one mac system, this page aims to help during the installation process.
 
 All instructions on this page are written with regards to the **patrick-dev**-branch and may be entirely wrong for other branches.
 
+So far the installation is only tested on few linux systems and one mac system, this page aims to help during the installation process.
+
+## Basic installation
+
 Current prerequisites for compiling Matjes:
 * Fortran and C++ compiler (eg. gfortran/g++)
-* cmake
-* intel math kernel library (mkl) (soon to be optional)
+* Cmake
+* Intel math kernel library (mkl) (soon to be optional)
 * Eigen 3.3  (soon to be optional)
 
-After obtaining the source code, the config.cmake file has to be chosen as described in the following [section](https://github.com/bertdupe/Matjes/wiki/Installation#configcmake-file).
+After obtaining the source code (branch: patrick-dev), the config.cmake file has to be chosen as described in the following [section](https://github.com/bertdupe/Matjes/wiki/Installation#configcmake-file).
 
 Afterwards, the installation process is initiated by calling the ./compile.sh script from the Matjes main directory. The shell asks to enter an additional keyword (debug, check, release) and confirm with enter, which chooses from an internal set of compiler flags (e.g. optimization level, options are set in ./cmake/compilerflags.cmake). No input chooses the release options. 
 
@@ -29,14 +30,11 @@ For example:
 
 `set(add_lib ${add_lib} "-L${MKLROOT}/lib/intel64 -Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lgomp -lpthread -lm -ldl")`
 
-`set(add_inc ${add_inc} "/home/pbuhl/programs/matjes/Matjes/Matjes" "${MKLROOT}/include" )`
+`set(add_inc ${add_inc} ${MKLROOT}/include" )`
 
 MKL linking instructions can be conveniently obtained from the [Intel® Math Kernel Library Link Line Advisor](https://software.intel.com/content/www/us/en/develop/articles/intel-mkl-link-line-advisor.html)
 
-
-
-
-The preprocessor flags should be added here using the `add_compile_definitions(CPP_EXAMPLE)` cmake-command.
+The [preprocessor flags](https://github.com/bertdupe/Matjes/wiki/Installation/_edit#preprocessor-flags) should be added here using the `add_compile_definitions(CPP_EXAMPLE)` cmake-command.
 
 ## Preprocessor flags
 ### Hamiltonian description
