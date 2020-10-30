@@ -1,7 +1,9 @@
 # Installation
 ## Basic installation
 
-So far the installation is only tested on few linux systems and one mac system, this site aims to help during the installation process.
+So far the installation is only tested on few linux systems and one mac system, this page aims to help during the installation process.
+
+All instructions on this side are written with regards to the **patrick-dev**-branch and may be entirely wrong for other branches.
 
 Current prerequisites for compiling Matjes:
 * Fortran and C++ compiler (eg. gfortran/g++)
@@ -40,7 +42,7 @@ The preprocessor flags should be added here using the `add_compile_definitions(C
 ### Hamiltonian description
 The following preprocessor flag modify the Hamiltonian description in order of decreasing priority:
 * CPP_MKL_SPBLAS : Using the sparse matrix implementation of the [Intel Inspector-executor Sparse BLAS Routines](https://software.intel.com/content/www/us/en/develop/documentation/mkl-developer-reference-fortran/top/blas-and-sparse-blas-routines/inspector-executor-sparse-blas-routines.html).
-* CPP_EIGEN_H : Describes the Hamiltonian using the [Eigen library](http://eigen.tuxfamily.org) (So far only working with dynamics).
+* CPP_EIGEN_H : Describes the Hamiltonian using the [Eigen library](http://eigen.tuxfamily.org).
 * CPP_DENSE : Saves the Hamiltonian in dense format (ONLY FOR TESTING or very small systems, very slow and extremely memory intensive).
 
 ### Other flags
