@@ -38,12 +38,13 @@ The preprocessor flags should be added here using the `add_compile_definitions(C
 
 ## Preprocessor flags
 ### Hamiltonian description
-The following preprocessor flag modify the Hamiltonian description in order of decreasing priority
-* CPP_MKL_SPBLAS : Using the sparse matrix implementation of the [Intel Inspector-executor Sparse BLAS Routines](https://software.intel.com/content/www/us/en/develop/documentation/mkl-developer-reference-fortran/top/blas-and-sparse-blas-routines/inspector-executor-sparse-blas-routines.html)
-* CPP_DENSE : Saves the Hamiltonian in dense format (ONLY FOR TESTING or very small systems, very slow and extremely memory intensive)
+The following preprocessor flag modify the Hamiltonian description in order of decreasing priority:
+* CPP_MKL_SPBLAS : Using the sparse matrix implementation of the [Intel Inspector-executor Sparse BLAS Routines](https://software.intel.com/content/www/us/en/develop/documentation/mkl-developer-reference-fortran/top/blas-and-sparse-blas-routines/inspector-executor-sparse-blas-routines.html).
+* CPP_EIGEN_H : Describes the Hamiltonian using the [Eigen library](http://eigen.tuxfamily.org) (So far only working with dynamics).
+* CPP_DENSE : Saves the Hamiltonian in dense format (ONLY FOR TESTING or very small systems, very slow and extremely memory intensive).
 
 ### Other flags
-* CPP_BLAS : Uses BLAS routines to speed up a few operations
+* CPP_BLAS : Uses BLAS routines to speed up a few operations.
 * CPP_BRUTDIP : Related to dipolar calculations and has to be set currently, probably no impact.
 * CPP_DEBUG : Provides some additional output.
 
