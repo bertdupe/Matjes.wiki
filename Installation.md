@@ -3,7 +3,7 @@
 
 So far the installation is only tested on few linux systems and one mac system, this page aims to help during the installation process.
 
-All instructions on this side are written with regards to the **patrick-dev**-branch and may be entirely wrong for other branches.
+All instructions on this page are written with regards to the **patrick-dev**-branch and may be entirely wrong for other branches.
 
 Current prerequisites for compiling Matjes:
 * Fortran and C++ compiler (eg. gfortran/g++)
