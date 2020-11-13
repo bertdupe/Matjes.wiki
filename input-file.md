@@ -16,10 +16,11 @@
 * `K_1` 0.0        interaction 4-spin
 * `DMI_1`   0.0d-3        DMI premier voisin
 `DMI_2`   0.0d-3        DMI deuxième voisin
+* `enable_zeeman`   .T. logical variable which enables the zeeman-exchange irrespective of `H_ext` 
 
 # input/ouput
 * `gra_topo` .F       trace la distribution de charge topologique
-* `Periodic_log` .T. .T. .F        conditions périodiques
+* `Periodic_log` .T. .T. .F.        conditions périodiques
 * `gra_fft` .F       calcul la FFT
 * `gra_log` .F       calcul les fichiers Povray et les fichiers de configurations (Mx,My,Mz)
 * `gra_Beff` .F.     outputs local effective field at the frequency gra_freq
