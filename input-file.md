@@ -59,7 +59,7 @@
 * `Ffield` .F.        calcul la densité de distribution de la force
 * `STMtemp` .F.         calcul la température créée par la pointe
 * `Efreq` 10         fréquence d'écriture en dynamique (toute les 10 itérations)
-* `print_Econt` .F.     write out the energy decomposition on different Hamiltonian terms during dynamic steps (depends of `Efreq` and `energy_detail`)
+* `print_Econt` .F.     write out the energy decomposition on different Hamiltonian terms during dynamic steps (depends on `Efreq` and `energy_detail`)
 * `dipdip` .true.       dipole dipole
 * `update_time` .false.       pas de temps adaptatif
 * `discretization` 15       nombre de point par période
