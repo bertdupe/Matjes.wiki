@@ -27,6 +27,7 @@
 * `gra_freq` 100.       fréquence d'écriture des fichiers (ici tout les 100 itérations)
 * `CalTheta` .F.       calcul les fichier de configuration en fonction de theta et phi
 * `Energy_Distrib` .F.     calcul le densité de distribution de l'énergie
+* `energy_detail` .F.     keeps more detail about the origin of the Hamiltonian energy output (e.g. for Energy_Distrib)
 * `write_ham`.true.        écriture de l'Hamiltonian
 
 # Lattice parameters
