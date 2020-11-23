@@ -23,11 +23,10 @@ Furthermore, there is the legacy input variable `initpath` which sets the previo
 * `mintraj_step`  500       			#Save configuration every 'mintraj_step' step during energy minimization
 * `vpo_dt`  0.01d0    				#VPO timestep
 * `vpo_mass`  1d0    				#VPO mass
-* `min_itrmax`  100000000   #max number of iterations for minimization? should be able to turn off
 * `spring`  1.0d0 #spring constant
 * `mep_ftol`  1.0d-5 #tolerance on gneb force
 * `mep_ftol_ci`  1.0d-8 #tolerance on ci-gneb force
-* `mep_itrmax`  100000000 				#max number of iterations for ci-gneb and gneb? should be able to turn off
+* `mep_itrmax`   default very large	        #max number of iterations for ci-gneb and gneb, respectively
 *` meptraj_step`  10 				#print out output files every meptraj_step steps
 * `do_gneb_simple` .F. 				#do GNEB calculations
 *` do_gneb_ci` .T. 				#do ci-GNEB calculations (only ci-gneb if gneb is F)
