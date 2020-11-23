@@ -101,6 +101,12 @@ Infinite damping minimization
 * `nim `11				     number of images
 * `sample_num` 500 			     number of points in energy interpolation
 
+# Minimization
+* `steps` very large number                #maxmimal number of steps to try to satisfy convergence criterium  
+* `masse` 1.0d0                            #mass used in minimize  
+* `timestep` 0.1d0                         #timestep used in minimize  
+* `min_Efreq` 100                          #frequency of writing out energy and torque information  
+* `convergence_criteria` 1.0d-6            #torque convergence criteria  
 
 # Excitations
 * `num_excitations` 2   total number of excitations       
