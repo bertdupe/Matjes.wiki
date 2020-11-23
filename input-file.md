@@ -18,7 +18,7 @@
 `DMI_2`   0.0d-3        DMI deuxième voisin
 * `enable_zeeman`   .T. logical variable which enables the zeeman-exchange irrespective of `H_ext` 
 
-# input/ouput
+# input/output
 * `gra_topo` .F       trace la distribution de charge topologique
 * `Periodic_log` .T. .T. .F.        conditions périodiques
 * `gra_fft` .F       calcul la FFT
