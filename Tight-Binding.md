@@ -50,6 +50,8 @@ For example:
 
 would define a delta of 0.3+0.4i on the second orbital of the first atom type. 
 
+Further information on the definition of delta can be found [here](https://github.com/bertdupe/Matjes/wiki/Superconducting-tight-binding)
+
 ### Self-consistent s-type superconductivity
 
 Additionally the attractive potential causing a s-type on-site superconducting delta can be defined by the keyword `TB_scfdelta`. 
