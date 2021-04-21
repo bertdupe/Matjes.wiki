@@ -21,9 +21,8 @@ real magnitude of the Hopping amplitude.
 
 For example:
 
-`TB_hopping`
-
-`1 2  3 4  0 0  1  5.6`
+    TB_hopping
+    1 2  3 4  0 0  1  5.6
 
 defines a hopping amplitude of magnitude of 5.6 between atom type 1 orbital 3 and atoms type 2 orbital 4 for both spin up and spin down for all atoms where the considered atoms types have minimal distance compared to the entire lattice.
 
@@ -34,9 +33,8 @@ It requires 2 integers and one real number which are the atom type (1), the orbi
  
 For example:
 
-`TB_Jsd`
-
-`1 2 3.4`
+    TB_Jsd
+    1 2 3.4
 
 adds a Jsd-coupling for atom-type 1, orbital 2 with magnitude 3.4.
 
@@ -47,9 +45,8 @@ While the input format would allow for more general input, so far only onsite te
 
 For example:
 
-`TB_delta`
-
-`1 1 2 2 0 0.3 0.4`
+    TB_delta
+    1 1 2 2 0 0.3 0.4
 
 would define a delta of 0.3+0.4i on the second orbital of the first atom type. 
 
@@ -66,9 +63,8 @@ The input line consists of 5 integers and 2 reals which are the atom index (1, *
 
 For example
 
-`TB_defect`
-
-`1 2 6.0d0 0.0d0 3 4 5`
+    TB_defect
+    1 2 6.0d0 0.0d0 3 4 5
 
 adds a single, non-magnetic potential of 6.0eV on the second orbital of the first atom in the super-cell at site 3,4,5.
 
