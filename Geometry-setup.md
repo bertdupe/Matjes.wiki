@@ -10,13 +10,10 @@ The keyword `lattice` has to be followed, starting in the next line, by 3 3-vect
 
 For example:
 
-lattice
-
- 0.5 0.86602540378 0.0
-
--0.5 0.86602540378 0.0
-
- 0.0 0.0 1.0
+    lattice
+     0.5 0.86602540378 0.0
+    -0.5 0.86602540378 0.0
+     0.0 0.0 1.0
 
 creates a hexagonal lattice with 60°-angle.
 
@@ -42,11 +39,9 @@ For each atom-type first a character has to be set, serving as an identifier in 
 
 Hence,
 
-atomtypes  2
-
-Fe  2.3 0.0 0.0 F
-
-Ag  0.0 1.0 1.0 T
+    atomtypes  2
+    Fe  2.3 0.0 0.0 F
+    Ag  0.0 1.0 1.0 T
 
 specifies 2 atom-types, , the first called `Fe` with a magnetic moment of 2.3 bohr magneton and a second called Ag with an effective charge of 1, effective mass of 1 and consideration in phonon calculations.
 
@@ -55,8 +50,6 @@ In order to specify the which atoms sit at which position, the `atoms` keyword i
 
 For example:
 
-atoms 2
-
-Fe   0.0 0.0 0.0
-
-Ag   0.5 0.5 0.0
+    atoms 2
+    Fe   0.0 0.0 0.0
+    Ag   0.5 0.5 0.0
