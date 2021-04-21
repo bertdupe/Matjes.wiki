@@ -3,27 +3,27 @@ This page contains most of the input necessary for control of the tight-binding 
 ## Control of functionalities
 ### real-space
 
-`do_TB_r`  use real-space TB-module (logical)
+`do_TB_r`  use real-space TB-module (logical, default: F)
 
-`do_spec_r`  print out the energy spectrum (logical)
+`do_spec_r`  print out the energy spectrum (logical, default: F)
 
-`do_dos_r`  calculate density of states (logical)
+`do_dos_r`  calculate density of states (logical, default: F)
 
-`do_fermi_r`  calculate Fermi energy  (logical)
+`do_fermi_r`  calculate Fermi energy  (logical, default: F)
 
-`do_occ_r`  print occupation distribution at the Fermi energy (logical)
+`do_occ_r`  print occupation distribution at the Fermi energy (logical, default: F)
 
-`do_occ_mult_r`  print occupation distribution at several energies (logical)
+`do_occ_mult_r`  print occupation distribution at several energies (logical, default: F)
 
 ### reciprocal-space
 
-`do_TB_k`  use reciprocal-space TB-module (logical)
+`do_TB_k`  use reciprocal-space TB-module (logical, default: F)
 
-`do_dos_k`  calculate density of states (logical)
+`do_dos_k`  calculate density of states (logical, default: F)
 
-`do_fermi_dos_k`  calculate Fermi energy projections (logical)
+`do_fermi_dos_k`  calculate Fermi energy projections (logical, default: F)
 
-`do_highs_k`  calculate bandstructure (logical)
+`do_highs_k`  calculate bandstructure (logical, default: F)
 
 ## Hamiltonian setup
 ### Hamiltonian input
@@ -44,6 +44,13 @@ A description of the necessary input for the different terms can be found [here]
 `wann_up_ham` wannier Hamiltonian for up-states only (string)
 
 `wann_dn_ham` wannier Hamiltonian for down-states only (string)
+
+### IO options
+In the case of the real-space calculation it can make sense to store the eigenvalues and eigenvectors.
+
+`TB_write_solution_r` write calculated diagonalization (logical, default: F)
+
+`TB_read_solution_r` read previously calculated diagonalization (logical, default: T)
 
 ### Diagonalization options
 `TB_sparse` Decides if sparse or dense diagonalization routines are used (logical, default false)
@@ -74,4 +81,39 @@ A description of the necessary input for the different terms can be found [here]
 
 `TB_scf_diffconv` convergence criterion for self-consistent loop (real default: 1.0d-6)
 
+
+## Band-structure
+`N_highsym` number of high-symmetry points (integer, default 0)
+
+`k_highs_pts` position of high-symmetry k-points in units of the reciprocal lattice  (3*N_highsym reals)
+
+`k_highs_frac` divisor to apply to high symmetry k-point (eg. 3)   (N_highsym integer, default:1)
+
+`k_highs_dist` aimed distance between neighboring k-points in units of reciprocal lattice (real, default: 0.01)
+
+## Density of states
+
+`dos_E_ext` energy window boundaries (2 reals, default: -1.0 1.0)
+
+`dos_dE` energy resolution stepsize (real, default: 0.01)
+
+`dos_sigma` gauss smearing parameter for dos (real, default: 0.01)
+
+`dos_kgrid` kgrid size for dos integration (3 integers, default: 1 1 1)
+
+`dos_print_kint` print index of currently calculating k-point (logical, default: F)
+
+
+
+`dos_kmesh_file`
+
+`TB_loc_dos`
+
+`TB_orb_dos`
+
+`N_fermi_orb`
+
+`fermi_orb`
+
+`fermi_proj_all`
 
