@@ -70,6 +70,14 @@ For example
 
 adds a single, non-magnetic potential of 6.0eV on the second orbital of the first atom in the super-cell at site 3,4,5.
 
+### Wannier-based Hamiltonian
+The keywords `wann_ham`, `wann_up_ham`, and `wann_dn_ham` allow to specify wannier90 *_tb.dat files whose Hamiltonian are read in for the entire system, the up-spins, or the down-spins, respectively. 
+
+After the keyword a string with a full name of the respective file has to be defined. For example:
+
+     wann_ham WF1_tb.dat
+
+If `wann_ham` is set, the alternatives are not checked. The basis of the wannier Hamiltonian is expected to be sorted the same as the Matjes orbitals and localized at the Matjes atom positions, hence the number of orbitals per atom-type and the order of the atoms has to be equivalent.
 
 # Tight-binding functionalities
 
