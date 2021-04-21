@@ -24,3 +24,22 @@ This page contains most of the input necessary for control of the tight-binding 
 `do_fermi_dos_k`  calculate Fermi energy projections (logical)
 
 `do_highs_k`  calculate bandstructure (logical)
+
+## Hamiltonian setup
+### Hamiltonian input
+A description of the necessary input for the different terms can be found [here](https://github.com/bertdupe/Matjes/wiki/Tight-Binding#hamiltonian-setup).
+
+`TB_hopping`  hopping parameters
+
+`TB_delta`  s-type delta
+
+`TB_scfdelta` self-consistent s-type delta
+
+`TB_Jsd` Jsd coupling
+
+`wann_ham` wannier Hamiltonian
+
+`wann_up_ham` wannier Hamiltonian for up-states only
+
+`wann_dn_ham` wannier Hamiltonian for down-states only
+
