@@ -13,5 +13,68 @@ This section describes the different Hamiltonian terms implemented for tight-bin
 
 
 ### Hopping Hamiltonian
-The keyword `TB_hopping` allows to insert 
+
+The keyword `TB_hopping` allows to define a Hopping Hamiltonian in the space of the atom types. 
+
+Each input line following the keyword consists of 7 integers, followed by a real number. These numbers encode the connected atom types (1,2), the orbitals the connected atoms (3,4), the spins (5,6) (0: spin up and down, 1: spin up, 2:spin down), the distance (7) (0: onsite, 1: first neighbor, ...), and finally the 
+real magnitude of the Hopping amplitude.
+
+For example:
+
+`TB_hopping`
+
+`1 2  3 4  0 0  1  5.6`
+
+defines a hopping amplitude of magnitude of 5.6 between atom type 1 orbital 3 and atoms type 2 orbital 4 for both spin up and spin down for all atoms where the considered atoms types have minimal distance compared to the entire lattice.
+
+### Jsd-coupling
+The keyword `TB_Jsd` allows to define a Jsd coupling for the atom types that both have tight-binding orbitals and non-vanishing magnetic moment.
+
+It requires 2 integers and one real number which are the atom type (1), the orbital (2), and the real magnitude.
+ 
+For example:
+
+`TB_Jsd`
+
+`1 2 3.4`
+
+adds a Jsd-coupling for atom-type 1, orbital 2 with magnitude 3.4.
+
+### S-type superconductivity
+The keyword `TB_delta` allows to define an s-type superconducting delta-term.
+
+While the input format would allow for more general input, so far only onsite terms are implemented, hence the atom types always have to be the same and the distance has to be 0. The input line requires 5 integers and one complex vlue, the atom types (1,2), the orbitals (3:4), the distance (5) (should always be 0), and the complex value of delta. 
+
+For example:
+
+`TB_delta`
+
+`1 1 2 2 0 0.3 0.4`
+
+would define a delta of 0.3+0.4i on the second orbital of the first atom type. 
+
+### Self-consistent s-type superconductivity
+
+Additionally the attractive potential causing a s-type on-site superconducting delta can be defined by the keyword `TB_scfdelta`. 
+
+The required input is 3 integers and a real value, which are the atom type (1), the connected orbitals (2,3), and the value of the attractive potential. To yield meaningful deltas several iteration have to be done controlled by further input variables, which will be described elsewhere.
+
+### Defects
+The keyword `TB_defect` allows to insert magnetic or non-magnetic defects as a potential on certain sites within the supercell.
+
+The input line consists of 5 integers and 2 reals which are the atom index (1, **not** atom-type), the orbital (2), the nonmagnetic (3) and magnetic (4) potential, and the position in the supercell (5,6,7), and . The positions indices should be within [1,Nx],[1,Ny],[1,Nz] where Nx, Ny, Nz are the supercell repetitions of the lattice defined though `Nsize`. The non-magnetic potential adds a simple onsite term on the spin-up and the spin-down part, while the magnetic part acts as an S.sigma term where S is the magnetic moment direction and sigma is the spin-operator in the tight-binding base. 
+
+For example
+
+`TB_defect`
+
+`1 2 6.0d0 0.0d0 3 4 5`
+
+adds a single, non-magnetic potential of 6.0eV on the second orbital of the first atom in the super-cell at site 3,4,5.
+
+
+
+
+
+
 
