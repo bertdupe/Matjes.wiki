@@ -1,3 +1,5 @@
+The tight-binding input parameters can be found [here](https://github.com/bertdupe/Matjes/wiki/Tight-binding-input)
+
 * #le chat mange la souris     Nom de la simulation
 * `simulation` magnet-dynamics   type de simulation (magnet-dynamics , spin-dynamics, metropolis, GNEB, parallel-tempering, minimization, minimize_infdamp, entropic, tight-binding)
 * `convergence_criteria` 1.0d-8 dimensionless max torque component for minimize_infdamp routine
