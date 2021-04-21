@@ -129,6 +129,15 @@ In the case of the real-space calculation it can make sense to store the eigenva
 
 `occ_mult_kt` occupation energy smearing (real, default:-1.0)
 
+# Fermi energy
+Rather obsolete input to set/calculate the Fermi energy in real-space setup
+
+`N_electrons` number of electrons (reals, default: -1.0)
+
+`fermi_kt` fermi energy calculation smearing (real, default: 0.001)
+
+`TB_EF` input Fermi energy, rather obsolete only used for occupation distribution (do_occ_r) (real, default: 0.0)
+
 
 
 
