@@ -70,6 +70,15 @@ For example
 
 adds a single, non-magnetic potential of 6.0eV on the second orbital of the first atom in the super-cell at site 3,4,5.
 
+### Fermi-level adjustment
+
+The keyword `TB_Efermi` allows to add a diagonal term on all orbitals with the negative of its input which effectively shifts the Fermi level from zero to the specified entry. For example
+
+     TB_Efermi 1.0d0
+
+moves all energies down by 1eV. This is particularly convenient to quickly change the Fermi level in case of superconducting calculations.
+
+
 ### Wannier-based Hamiltonian
 The keywords `wann_ham`, `wann_up_ham`, and `wann_dn_ham` allow to specify wannier90 *_tb.dat files whose Hamiltonian are read in for the entire system, the up-spins, or the down-spins, respectively. 
 
