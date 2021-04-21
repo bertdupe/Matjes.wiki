@@ -47,7 +47,7 @@ A description of the necessary input for the different terms can be found [here]
 
 `wann_dn_ham` wannier Hamiltonian for down-states only (string)
 
-### IO options
+### IO-options
 In the case of the real-space calculation it can make sense to store the eigenvalues and eigenvectors.
 
 `TB_write_solution_r` write calculated diagonalization (logical, default: F)
