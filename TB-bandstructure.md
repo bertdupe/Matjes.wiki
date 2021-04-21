@@ -14,8 +14,8 @@ Considering the very simple example of a single atom with one orbital in a cubic
     N_highsym 4
     k_highs_pts
     0.0 0.0 0.0 #high symmetry point 1 (Gamma)
-    0.5 0.0 0.0 #high symmetry point 2 (M)
-    0.5 0.5 0.0 #high symmetry point 3 (K)
+    0.5 0.0 0.0 #high symmetry point 2 (X)
+    0.5 0.5 0.0 #high symmetry point 3 (M)
     0.0 0.0 0.0 #high symmetry point 4 (Gamma)
     k_highs_dist 0.003 #distance between points
 
@@ -58,12 +58,12 @@ This example with a slightly more complicated Hamiltonian includes on-site s-typ
     1 1  1 1  0  1.d-1 0.0d0
     1 1  2 2  0  5.d-2 0.0d0
 
-    N_highsym 4 #nb of high symmetry points
+    N_highsym 4
     k_highs_pts
-    0.0 0.0 0.0 #high symmetry point 1 (Gamma)
-    0.5 0.0 0.0 #high symmetry point 2 (X)
-    0.5 0.5 0.0 #high symmetry point 2 (X)
-    0.0 0.0 0.0 #high symmetry point 1 (Gamma)
+    0.0 0.0 0.0 
+    0.5 0.0 0.0 
+    0.5 0.5 0.0 
+    0.0 0.0 0.0 
     k_highs_dist 0.003 #distance between points
 
     # parameters of the lattice
