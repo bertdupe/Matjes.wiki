@@ -73,7 +73,15 @@ For example
 adds a single, non-magnetic potential of 6.0eV on the second orbital of the first atom in the super-cell at site 3,4,5.
 
 
+# Tight-binding functionalities
 
+The tight-binding functionalities are divided into 2 parts, the real-space and the reciprocal-space part. Each part has to be activated with the respective keyword `do_TB_r` or `do_TB_k`. 
+
+The real-space part allows to write the spectrum `do_spec_r`, calculate the Fermi energy `do_fermi_r`, obtains the density of states `do_dos_r`, calculate the occupation distribution (localization of occupied eigenstates in TB-basis) for a single energy `do_occ_r` or for several with `do_occ_mult_r`.
+
+The reciprocal-space part consists of the density of states `do_dos_k`, calculation of projections at the fermi energy `do_fermi_dos_k`, and calculation of the band-structure `do_highs_k`. 
+
+All Fermi energy terms are only implemented without superconductivity.
 
 
 
