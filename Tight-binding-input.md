@@ -103,17 +103,34 @@ In the case of the real-space calculation it can make sense to store the eigenva
 
 `dos_print_kint` print index of currently calculating k-point (logical, default: F)
 
+`dos_kmesh_file` alternative possibility to insert kmesh data through a file (string)
+
+### local DOS 
+
+`TB_loc_dos` number of site for which the local dos is plotted (integer), followed by lines with further input
+
+### orbital DOS 
+
+`TB_orb_dos` number of orbitals for which the orbital dos is plotted (integer), followed by lines with further input
+
+### Fermi energy distribution 
+
+`N_fermi_orb` Number of orbital indices of projections for fermi-surfaces (integer)
+
+`fermi_orb` orbital indices of projections for fermi-surfaces
+
+`fermi_proj_all` plot the Fermi distributions for all orbitals (logical, default: F)
+
+# Multiple occupation distribution
+
+`occ_mult_E_ext` minimal and maximal energy considered (2 reals, default: 0.0 0.0)
+
+`occ_mult_dE` energy step size (real, default: -1.0)
+
+`occ_mult_kt` occupation energy smearing (real, default:-1.0)
 
 
-`dos_kmesh_file`
 
-`TB_loc_dos`
 
-`TB_orb_dos`
 
-`N_fermi_orb`
-
-`fermi_orb`
-
-`fermi_proj_all`
 
