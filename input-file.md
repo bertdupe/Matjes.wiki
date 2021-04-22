@@ -9,6 +9,7 @@ The tight-binding input parameters can be found [here](https://github.com/bertdu
 * `Tfin` 1.0d0      température finale en Kelvin
 
 # Exchange parameters (eV)
+The input parameters to define the magnetic Hamiltonian described [here](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian), the following input is obsolete and only implemented in older versions.
 * `J_1` 10.0d-3     constante d'échange premier voisin en eV
 `J_2` 1.0d-3       constante d'échange deuxième voisin
 * `ME_sym_1` 0.0d-3         couplage magnétoélectrique symétrique premier voisin (affecte l'échange) en eV.nm/V
