@@ -1,5 +1,11 @@
 This page contains most of the input necessary for control of the tight-binding part of the code.
 
+I order to call the tight-binding part of matjes, the:
+
+    simulation tight-binding
+
+keyword has to be specified.
+
 ## Control of functionalities
 It is necessary to manually enable all parts of the tight-binding part functionality and especially whether the real and/or reciprocal part will be used (`do_TB_r`, `do_Tb_k`).
 
