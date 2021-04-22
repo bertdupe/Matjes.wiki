@@ -1,0 +1,71 @@
+This page includes all the interactions which are used when evaluating the magnetic 
+
+Most interactions are inserted though a keyword, which is followed by a set of lines which include the different entries for that particular interaction. No empty lines or comment lines shall appear between the lines which would be treated as signature of the end of entries, however comments at the end of each line are possible. Each interaction keyword shall only appear once. 
+
+## Heisenberg exchange
+
+The Heisenberg exchange can be switched on through the keyword `magnetic_J`. This interaction the atom types of the connected atoms, the distance between them, and the real value. 
+
+For example,
+
+    magnetic_J
+    1 1 1  1.0d-3
+    1 2 2  0.1d-3
+
+defines a Heisenberg exchange of magnitude 1.0meV between all atoms of atom-type 1 which have the minimal (1), distance between themselves and an interaction between the second neighbors of atom-types 1 and 2 with magnitude 0.1meV.
+
+## Dzyaloshinskii–Moriya interaction
+
+The Dzyaloshinskii–Moriya interaction (DMI) is controlled by the `magnetic_D` keyword. Compared to the Heisenberg exchange it requires an additional atom type input which defines the non-magnetic "source" atom-type. With respect to the center position between the two magnetic atoms the first occurrence of the non-magnetic atom-type is searched which then defines the orientation of the DMI-vectors. Those orientations are provided in the printed output. 
+
+For example,
+
+    magnetic_D
+    1 1 2 1  1.0d-3
+
+defines a DMI interaction between the nearest-neighbors of atom-type 1 with magnitude 1meV and with an orientation defined by the nearest set of atom-type 2 atoms. 
+
+## Magnetic anisotropy
+
+The magnetic anisotropy is defined as following:
+ 
+    magnetic_anisotropy
+    1  0.0  0.0  0.4d0
+
+where the first integer defines the atom-type on which the anisotropy acts and the following 3 reals define the magnitude in the respective direction.
+
+## Zeeman energy
+
+The Zeeman energy will automatically be taken into account if the external magnetic field `H_ext` is non-zero. Alternatively, it can be manually switched on through the logical keyword `enable_zeeman T` which might be necessary in case of time-dependent external magnetic field changes.
+
+## 4-spin interaction
+
+The 4-spin interaction can be considered in case of a lattice where the nearest patches of 4 atom sites of a given atom-type have equal edge sizes (ie. square and hexagonal lattices). It is switched on through:
+
+    M_4spin
+    1 1.0d-3
+
+where, the first integer defines the atom-type and the second term defines the magnitude.
+
+## Biquadratic-exchange
+The input of the biquadratic exchange is equivalent to the Heisenberg exchange with for example:
+
+    M_biq
+    1 1 1 0.2d-3
+
+, which creates an interaction of the first neighbors of atom-type 1 of magnitude 0.2meV.
+
+## Magneto-electric coupling
+
+Both the symmetric and the anti-symmetric terms of the magneto-electric coupling are defined similar as the Heisenberg exchange. In case of the antisymmetric term a choice of a non-magnetic "source" is not necessary since the direction of the interaction is given by the external electric field direction. 
+
+The inputs are:
+
+    ME_sym
+    1 1 1 2.0-3
+    ME_antisym
+    1 1 1 1.0d-3
+
+Notice than an external electric field has to be defined which can either be set through `extE` or `enable_E T`. Since both terms are implemented as rank3 tensor, it is possible to change the electric field throughout the simulation.
+
+
