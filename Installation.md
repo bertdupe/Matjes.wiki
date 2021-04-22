@@ -42,7 +42,6 @@ The following preprocessor flag modify the Hamiltonian description in order of d
 
 ### Other flags
 * CPP_BLAS : Uses BLAS routines to speed up a few operations.
-* CPP_BRUTDIP : Related to dipolar calculations and has to be set currently, probably no impact.
 * CPP_DEBUG : Provides some additional output.
 
 ## Known Problems
