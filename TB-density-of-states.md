@@ -112,4 +112,4 @@ Both the r-space and k-space DOS calculations are also available when including 
     atoms 1
     at1 0.0 0.0 0.0
 
-Especially for supercells it is sensible to use a diagonalization scheme which only calculates the eigenvalues in a certain range of energies such as zheevr or the sparse diagonalization.
+Especially for supercells it is sensible to use a diagonalization scheme which only calculates the eigenvalues in a certain range of energies such as zheevr or the sparse diagonalization. It is especially helpful to only calculate the positive energy branch since the negative energies are deduced using the partice-hole relation. 
