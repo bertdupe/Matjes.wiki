@@ -1,7 +1,5 @@
 # Installation
 
-All instructions on this page are written with regards to the **patrick-dev**-branch and may be entirely wrong for other branches.
-
 So far the installation is only tested on few linux systems and one mac system, this page aims to help during the installation process.
 
 ## Basic installation
