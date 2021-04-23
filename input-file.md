@@ -9,7 +9,7 @@ The tight-binding input parameters can be found [here](https://github.com/bertdu
 * `Tfin` 1.0d0      température finale en Kelvin
 
 # Exchange parameters (eV)
-The input parameters to define the magnetic Hamiltonian described [here](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian), the following input is obsolete and only implemented in older versions.
+The input parameters to define the magnetic Hamiltonian described [here](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian) (updated)
 
 * `M_biq`
 `1 1 1 -0.2d-3` #between atoms 1 and 1, shell 1, amplitude in eV
