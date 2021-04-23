@@ -25,23 +25,23 @@ The input parameters to define the magnetic Hamiltonian described [here](https:/
 * `TJ_` #Sommerfeld correction to exchange from 2d electon gas at low T, not sure about input
 
 
-*`ME_sym`
+* `ME_sym`
 `1 1 1 0.0` #between atoms 1 and 1, shell 1, amplitude in eV
 
-*`ME_antisym`
+* `ME_antisym`
 `1 1 1 1.0d-3` #between atoms 1 and 1, shell 1, amplitude in eV
 
-*`magnetic_anisotropy`
+* `magnetic_anisotropy`
 `1  0.0  0.0 -0.8d-3` #atom type 1, eanx,eany,eanz in eV
 
-*`magnetic_D` #between atoms 1 and 1, mediated by 2, shell 1, amplitude in eV
+* `magnetic_D` #between atoms 1 and 1, mediated by 2, shell 1, amplitude in eV
 `1 1 2 1 1.8d-3`
 
-*`atomtypes 2`
+* `atomtypes 2`
 `Fe  2.7 0.0 0.0 F` #mu_s in mu_B, z*, m, phonons T/F
 `Ir  0.0 0.0 0.0 F`
 
-*`atoms 2`
+* `atoms 2`
 `Fe 0.0  0.0   0.0` #element, x y z in lattice vectors
 `Ir 0.5 0.5 -0.7`
 
