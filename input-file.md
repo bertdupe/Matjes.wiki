@@ -11,38 +11,38 @@ The tight-binding input parameters can be found [here](https://github.com/bertdu
 # Exchange parameters (eV)
 The input parameters to define the magnetic Hamiltonian described [here](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian) (updated)
 
-* `M_biq`
+* `M_biq`  #biquadratic <p>
 `1 1 1 -0.2d-3` #between atoms 1 and 1, shell 1, amplitude in eV
 
-* `M_4spin`
-`1 -1.05d-3` #atom type 1, amplitude in eV
+* `M_4spin` #4spin interaction <p>
+`1 -1.05d-3`  #atom type 1, amplitude in eV
 
-* `magnetic_J`
-`1 1 1 5.7d-3`     #between atoms 1 and 1, shell 1, amplitude in eV
+* `magnetic_J` #isotropic exchange  <p>
+`1 1 1 5.7d-3`     #between atoms 1 and 1, shell 1, amplitude in eV  <p>
 `1 1 2 -0.84d-3`     #between atoms 1 and 1, shell 2, amplitude in eV,etc
 
 
 * `TJ_` #Sommerfeld correction to exchange from 2d electon gas at low T, not sure about input
 
 
-* `ME_sym`
+* `ME_sym` #symmetric magnetoelectric coupling <p>
 `1 1 1 0.0` #between atoms 1 and 1, shell 1, amplitude in eV
 
-* `ME_antisym`
+* `ME_antisym` #antisymmetric magnetoelectric coupling <p> 
 `1 1 1 1.0d-3` #between atoms 1 and 1, shell 1, amplitude in eV
 
-* `magnetic_anisotropy`
+* `magnetic_anisotropy` #anisotropy <p>
 `1  0.0  0.0 -0.8d-3` #atom type 1, eanx,eany,eanz in eV
 
-* `magnetic_D` #between atoms 1 and 1, mediated by 2, shell 1, amplitude in eV
-`1 1 2 1 1.8d-3`
+* `magnetic_D` #DMI  <p>
+`1 1 2 1 1.8d-3` #between atoms 1 and 1, mediated by 2, shell 1, amplitude in eV
 
-* `atomtypes 2`
-`Fe  2.7 0.0 0.0 F` #mu_s in mu_B, z*, m, phonons T/F
+* `atomtypes 2`  <p>
+`Fe  2.7 0.0 0.0 F` #mu_s in mu_B, z*, m, phonons T/F  <p>
 `Ir  0.0 0.0 0.0 F`
 
-* `atoms 2`
-`Fe 0.0  0.0   0.0` #element, x y z in lattice vectors
+* `atoms 2`  <p>
+`Fe 0.0  0.0   0.0` #element, x y z in lattice vectors  <p>
 `Ir 0.5 0.5 -0.7`
 
 * `enable_zeeman`   .T. logical variable which enables the zeeman-exchange irrespective of `H_ext` 
