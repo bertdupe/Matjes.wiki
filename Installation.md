@@ -23,9 +23,10 @@ Example config.cmake files can be obtained from ./cmake/configlist/ (removing th
 
 Additional linking and include commands for the compiler can be added using the `add_lib` or the `add_inc` cmake-variables, respectively.
 For example:
-* `set(MKLROOT $ENV{MKLROOT})`
-* `set(add_lib ${add_lib} "-L${MKLROOT}/lib/intel64 -Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lgomp -lpthread -lm -ldl")`
-* `set(add_inc ${add_inc} ${MKLROOT}/include" )`
+
+    set(MKLROOT $ENV{MKLROOT}) 
+    set(add_lib ${add_lib} "-L${MKLROOT}/lib/intel64 -Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lgomp -lpthread -lm -ldl") 
+    include_directories( ${MKLROOT}/include )
 
 MKL linking instructions can be conveniently obtained from the [Intel® Math Kernel Library Link Line Advisor](https://software.intel.com/content/www/us/en/develop/articles/intel-mkl-link-line-advisor.html)
 
