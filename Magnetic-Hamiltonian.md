@@ -69,4 +69,16 @@ The inputs are:
 
 Notice than an external electric field has to be defined which can either be set through `extE` or `enable_E T`. Since both terms are implemented as rank3 tensor, it is possible to change the electric field throughout the simulation.
 
+## Dipolar interaction
 
+The dipolar interaction can be calculated using either the conventional Hamiltonian setup or the more efficient discrete fourier-transformation implementation which requires FFTW3 (CPP_FFTW3). It is highly advised to use the fft implementation which will be much faster even for medium-sized computational grids. In case of periodic boundary conditions the number of considered periodic cells has to be specified through `mag_dip_period_cut`, in case of open boundaries the respective value is ignored. 
+
+The inputs are:
+
+    mag_dip_fft T
+    mag_dip_direct F
+    mag_dip_period_cut 30 30  1
+
+, where `mag_dip_fft` signifies the FFTW implementation while `mag_dip_direct` is the slow conventional implementation. 
+
+`mag_dip_direct` naturally results in very dense Hamiltonians, which should only be used for testing purposes in small systems, where, due to the dense nature, is advantageous to use the dense Hamiltonian implementation [CPP_DENSE](https://github.com/bertdupe/Matjes/wiki/Installation#hamiltonian-description).
