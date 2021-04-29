@@ -39,7 +39,7 @@ The following preprocessor flag modify the Hamiltonian description in order of d
 * CPP_DENSE : Saves the Hamiltonian in dense format (ONLY FOR TESTING or very small systems, very slow and extremely memory intensive).
 
 ### Other flags
-* CPP_FFTW3 : Signifies the FFTW3 library is there which is necessary for fft magnetic-dipolar Hamiltonian.
+* CPP_FFTW3 : Signifies the [FFTW3 library](http://www.fftw.org) is installed which is necessary for the discrete fourier implementation of the magnetic-dipolar Hamiltonian.
 * CPP_BLAS : Uses BLAS routines to speed up a few operations.
 * CPP_DEBUG : Provides some additional output.
 
