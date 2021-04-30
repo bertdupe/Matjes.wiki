@@ -75,10 +75,10 @@ The dipolar interaction can be calculated using either the conventional Hamilton
 
 The inputs are:
 
+    mag_dip_use T
     mag_dip_fft T
-    mag_dip_direct F
     mag_dip_period_cut 30 30  1
 
-, where `mag_dip_fft` signifies the FFTW implementation while `mag_dip_direct` is the slow conventional implementation. 
+, where `mag_dip_use` signifies that the DDI interaction is calculated. The FFTW implementation is used when `mag_dip_fft` is True (default), otherwise the slower/dense implementation in the normal space is used. 
 
-`mag_dip_direct` naturally results in very dense Hamiltonians, which should only be used for testing purposes in small systems, where, due to the dense nature, is advantageous to use the dense Hamiltonian implementation [CPP_DENSE](https://github.com/bertdupe/Matjes/wiki/Installation#hamiltonian-description).
+`mag_dip_fft F` naturally results in very dense Hamiltonians, which should only be used for testing purposes in small systems, where, due to the dense nature, is advantageous to use the dense Hamiltonian implementation [CPP_DENSE](https://github.com/bertdupe/Matjes/wiki/Installation#hamiltonian-description).
