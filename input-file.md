@@ -103,7 +103,7 @@ Infinite damping minimization
 * `tracker` .F. tracks skyrmions
 * `ising` .T. Ising model: only up and down orientations
 * `print_relax` .F.
-
+* `do_fluct .T.` #for fluctuations: computes <Mj+Mi->, etc
 # GNEB
 
 ### Input parameters choosing the intitial magnetic configuration
