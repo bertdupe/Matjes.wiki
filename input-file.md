@@ -21,9 +21,8 @@ The input parameters to define the magnetic Hamiltonian described [here](https:/
 `1 1 1 5.7d-3`     #between atoms 1 and 1, shell 1, amplitude in eV  <p>
 `1 1 2 -0.84d-3`     #between atoms 1 and 1, shell 2, amplitude in eV,etc
 
-
-* `TJ_` #Sommerfeld correction to exchange from 2d electon gas at low T, not sure about input
-
+* `MT_J` #alpha*T^2*mi.mj <p>
+`1 1 1  1.0d-3`
 
 * `ME_sym` #symmetric magnetoelectric coupling <p>
 `1 1 1 0.0` #between atoms 1 and 1, shell 1, amplitude in eV
