@@ -1,11 +1,13 @@
 This page includes all the interactions which can be used when evaluating the magnetic Hamiltonian:
-* Heisenberg exchange
-* Dzyaloshinskii–Moriya interaction
-* Magnetic anisotropy
-* Dipolar interaction
-* Zeeman energy
-* Magneto-electric coupling
-* Magneto-temperature coupling
+* [Heisenberg exchange](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#heisenberg-exchange)
+* [Dzyaloshinskii–Moriya interaction](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#dzyaloshinskii–moriya-interaction)
+* [Magnetic anisotropy](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#magnetic-anisotropy)
+* [Dipolar interaction](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#dipolar-interaction)
+* [Zeeman energy](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#zeeman-energy)
+* [Biquadratic-exchange](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#biquadratic-exchange)
+* [4-spin interaction](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#4-spin-interaction)
+* [Magneto-electric coupling](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#magneto-electric-coupling)
+* [Magneto-temperature coupling](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#magneto-temperature-coupling)
 
 Most interactions are inserted though a keyword, which is followed by a set of lines which include the different entries for that particular interaction. No empty lines or comment lines shall appear between the lines which would be treated as signature of the end of entries, however comments at the end of each line are possible. Each interaction keyword shall only appear once. 
 
