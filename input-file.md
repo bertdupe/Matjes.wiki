@@ -72,6 +72,16 @@ The input parameters to define the magnetic Hamiltonian described [here](https:/
 `Fe 0.0 0.0 0.0 0.5`              atome name, position, magnetic moment en magnéton de Bohr
 (`Ir 0.33333333 0.666666666 -0.5 0.0`)
 
+It is possible to manually enable the initialization of the different order parameters through:
+
+    enable_H F   #set T to enable magnetic field order parameter
+    enable_E F   #set T to enable electric field order parameter
+    enable_T F   #set T to enable temperature order parameter
+    enable_M F   #set T to enable magnetic moment order parameter
+    enable_u F   #set T to enable displacement order parameter
+
+This might be necessary in case of time-dependent external fields.
+
 # Dynamics (fs)
 * `integration` 1             (1: simple integration 2:Heun  3: SIB ) 
 * `timestep` 100.0         (pas de temps en fs)
