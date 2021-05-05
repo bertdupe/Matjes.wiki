@@ -147,6 +147,8 @@ Infinite damping minimization
 * `ising` .T. Ising model: only up and down orientations
 * `print_relax` .F.
 * `do_fluct .T.` #for fluctuations: computes <Mj+Mi->, etc
+* `fluct_direction 1.0 0.0 0.0` #propagation direction of fluctuations to consider
+
 # GNEB
 
 ### Input parameters choosing the intitial magnetic configuration
