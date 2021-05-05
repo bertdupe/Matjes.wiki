@@ -59,18 +59,26 @@ The input parameters to define the magnetic Hamiltonian described [here](https:/
 * `write_ham`.true.        écriture de l'Hamiltonian
 
 # Lattice parameters
-* `Nsize` 10 10 1        taille du réseau
-* `alat` 1.0 1.0 1.0        paramètre de maille
-* `lattice`            réseau en cartésien
-`1.0 0.0 0.0`
-`0.0 1.0 0.0`
-`0.0 0.0 1.0`
-#0.5 -0.86602540378 0.0
-#0.5 0.86602540378 0.0
-#0.0 0.0 1.0
-* `motif` 1 atoms           motif de la cellule unité en coordonné interne (x*R(:,1)+y*R(:,2)+z*R(:,3))
-`Fe 0.0 0.0 0.0 0.5`              atome name, position, magnetic moment en magnéton de Bohr
-(`Ir 0.33333333 0.666666666 -0.5 0.0`)
+
+The input neccessary to setup the lattice geometry is described [here](https://github.com/bertdupe/Matjes/wiki/Geometry-setup).
+
+The keywords are:
+
+    Nsize 10 10 1  #repetition of supercell
+    alat 1.0 1.0 1.0  #lattice scale in nm
+
+    lattice    #lattice vectors
+    0.5 -0.86602540378 0.0
+    0.5 0.86602540378 0.0
+    0.0 0.0 1.0
+
+    atomtypes  2  #number of atom-types
+    Fe  2.3 0.0 0.0 F 1   #atom type: (name, mag. moment, mass, charge, displacement, number TB-orb.
+    Ag  0.0 1.0 1.0 T 2
+
+    atoms 2    #number of atoms
+    Fe   0.0 0.0 0.0     # (atom-type + positions)
+    Ag   0.5 0.5 0.0
 
 It is possible to manually enable the initialization of the different order parameters through:
 
