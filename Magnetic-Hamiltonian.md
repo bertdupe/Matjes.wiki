@@ -1,4 +1,11 @@
-This page includes all the interactions which are used when evaluating the magnetic 
+This page includes all the interactions which can be used when evaluating the magnetic Hamiltonian:
+* Heisenberg exchange
+* Dzyaloshinskii–Moriya interaction
+* Magnetic anisotropy
+* Dipolar interaction
+* Zeeman energy
+* Magneto-electric coupling
+* Magneto-temperature coupling
 
 Most interactions are inserted though a keyword, which is followed by a set of lines which include the different entries for that particular interaction. No empty lines or comment lines shall appear between the lines which would be treated as signature of the end of entries, however comments at the end of each line are possible. Each interaction keyword shall only appear once. 
 
@@ -12,7 +19,11 @@ For example,
     1 1 1  1.0d-3
     1 2 2  0.1d-3
 
-defines a Heisenberg exchange of magnitude 1.0meV between all atoms of atom-type 1 which have the minimal (1), distance between themselves and an interaction between the second neighbors of atom-types 1 and 2 with magnitude 0.1meV.
+    magnetic_J_fft F
+
+defines a Heisenberg exchange of magnitude 1.0meV between all atoms of atom-type 1 which have the minimal (1), distance between themselves and an interaction between the second neighbors of atom-types 1 and 2 with magnitude 0.1meV. 
+
+The keyword `magnetic_J_fft` (default false) allows to describe the exchange interaction in Fourier space which saved computational time if the dipolar magnetic interaction is also calculated in Fourier space.
 
 ## Dzyaloshinskii–Moriya interaction
 
@@ -25,6 +36,8 @@ For example,
 
 defines a DMI interaction between the nearest-neighbors of atom-type 1 with magnitude 1meV and with an orientation defined by the nearest set of atom-type 2 atoms. 
 
+The keyword `magnetic_D_fft` (default false) allows to describe the DMI in Fourier space which saved computational time if the dipolar magnetic interaction is also calculated in Fourier space.
+
 ## Magnetic anisotropy
 
 The magnetic anisotropy is defined as following:
@@ -33,6 +46,25 @@ The magnetic anisotropy is defined as following:
     1  0.0  0.0  0.4d0
 
 where the first integer defines the atom-type on which the anisotropy acts and the following 3 reals define the magnitude in the respective direction.
+
+
+The keyword `magnetic_anisotropy_fft` (default false) allows to describe the anisotropy in Fourier space which saved computational time if the dipolar magnetic interaction is also calculated in Fourier space.
+
+
+## Dipolar interaction
+
+The dipolar interaction can be calculated using either the conventional Hamiltonian setup or the more efficient discrete fourier-transformation implementation which requires FFTW3 ([CPP_FFTW3](https://github.com/bertdupe/Matjes/wiki/Installation#other-flags)). It is highly advised to use the fft implementation which will be much faster even for medium-sized computational grids. In case of periodic boundary conditions the number of considered periodic cells has to be specified through `mag_dip_period_cut`, in case of open boundaries the respective value is ignored. 
+
+The inputs are:
+
+    mag_dip_use T
+    mag_dip_fft T
+    mag_dip_period_cut 30 30  1
+
+, where `mag_dip_use` signifies that the DDI interaction is calculated. The FFTW implementation is used when `mag_dip_fft` is True (default), otherwise the slower/dense implementation in the normal space is used. 
+
+`mag_dip_fft F` naturally results in very dense Hamiltonians, which should only be used for testing purposes in small systems, where, due to the dense nature, is advantageous to use the dense Hamiltonian implementation [CPP_DENSE](https://github.com/bertdupe/Matjes/wiki/Installation#hamiltonian-description).
+
 
 ## Zeeman energy
 
@@ -69,16 +101,14 @@ The inputs are:
 
 Notice than an external electric field has to be defined which can either be set through `extE` or `enable_E T`. Since both terms are implemented as rank3 tensor, it is possible to change the electric field throughout the simulation.
 
-## Dipolar interaction
 
-The dipolar interaction can be calculated using either the conventional Hamiltonian setup or the more efficient discrete fourier-transformation implementation which requires FFTW3 ([CPP_FFTW3](https://github.com/bertdupe/Matjes/wiki/Installation#other-flags)). It is highly advised to use the fft implementation which will be much faster even for medium-sized computational grids. In case of periodic boundary conditions the number of considered periodic cells has to be specified through `mag_dip_period_cut`, in case of open boundaries the respective value is ignored. 
+## Magneto-temperature coupling
 
-The inputs are:
+A temperature coupling term is implemented in analogy to the magnetic exchange interaction. The temperature is considered on the second of the interacting sites, the reverse neighbor symmetrizes the interaction.
 
-    mag_dip_use T
-    mag_dip_fft T
-    mag_dip_period_cut 30 30  1
+The input is analogous to the Heisenberg exchange input:
 
-, where `mag_dip_use` signifies that the DDI interaction is calculated. The FFTW implementation is used when `mag_dip_fft` is True (default), otherwise the slower/dense implementation in the normal space is used. 
+    MT_J
+    1 1 1 0.2
 
-`mag_dip_fft F` naturally results in very dense Hamiltonians, which should only be used for testing purposes in small systems, where, due to the dense nature, is advantageous to use the dense Hamiltonian implementation [CPP_DENSE](https://github.com/bertdupe/Matjes/wiki/Installation#hamiltonian-description).
+Notice than a temperature field has to be defined which can either be set through `Tini` or `enable_T T`. Since the term is implemented as rank4 tensor, it is possible to change the temperature throughout the simulation.
