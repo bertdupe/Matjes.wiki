@@ -34,10 +34,12 @@ The [preprocessor flags](https://github.com/bertdupe/Matjes/wiki/Installation/_e
 
 ## Preprocessor flags
 ### Hamiltonian description
-The following preprocessor flag modify the Hamiltonian description in order of decreasing priority:
+The following preprocessor flag allow different Hamiltonian implementations in normal space:
+
 * CPP_MKL_SPBLAS : Using the sparse matrix implementation of the [Intel Inspector-executor Sparse BLAS Routines](https://software.intel.com/content/www/us/en/develop/documentation/mkl-developer-reference-fortran/top/blas-and-sparse-blas-routines/inspector-executor-sparse-blas-routines.html).
 * CPP_EIGEN_H : Describes the Hamiltonian using the [Eigen library](http://eigen.tuxfamily.org).
-* CPP_DENSE : Saves the Hamiltonian in dense format (ONLY FOR TESTING or very small systems, very slow and extremely memory intensive).
+
+The default value of the implementation (chosen through `Hamiltonian_mode`) is defined by these flags in decreasing priority order.
 
 ### Other flags
 * CPP_FFTW3 : Signifies the [FFTW3 library](http://www.fftw.org) is installed which is necessary for the discrete fourier implementation of the magnetic-dipolar Hamiltonian.
