@@ -35,15 +35,15 @@ The atoms in the unit cell are described by the `atomtypes` and the `atoms`-keyw
 
 ### Atom-type
 The atom-types are defined through the keyword `atomtypes`, followed in-line by an integer specifying the number of atom-types.
-For each atom-type first a character has to be set, serving as an identifier in the Atom setup, then 3 real number, corresponding to magnetic moment, effective charge, and effective mass, followed by a logical which specifies if this atom-type is considered with respect to phonon calculations.
+For each atom-type first a character has to be set, serving as an identifier in the Atom setup, then 3 real number, corresponding to magnetic moment, effective charge, and effective mass, followed by a logical which specifies if this atom-type is considered with respect to phonon calculations. Lastly, the number of tight-binding orbitals excluding magnetic- and particle-hole-degeneracy is specified.
 
 Hence,
 
     atomtypes  2
-    Fe  2.3 0.0 0.0 F
-    Ag  0.0 1.0 1.0 T
+    Fe  2.3 0.0 0.0 F 1
+    Ag  0.0 1.0 1.0 T 2
 
-specifies 2 atom-types, , the first called `Fe` with a magnetic moment of 2.3 bohr magneton and a second called Ag with an effective charge of 1, effective mass of 1 and consideration in phonon calculations.
+specifies 2 atom-types, , the first called `Fe` with a magnetic moment of 2.3 bohr magneton and one tight-binding orbital, the second called Ag with an effective charge of 1, effective mass of 1, consideration in phonon calculations, and 2 tight-binding orbitals.
 
 ### Atom-positions
 In order to specify the which atoms sit at which position, the `atoms` keyword is used. It has to be followed immediately by the number of atoms in the unit-cell. The following lines are expected to supply the atom-type identifier as character, followed by 3 real numbers which define the position in the unit-cell in basis of the lattice parameters.
