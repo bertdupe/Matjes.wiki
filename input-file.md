@@ -8,43 +8,68 @@ The tight-binding input parameters can be found [here](https://github.com/bertdu
 * `Tini` 1.0d0      température initiale en Kelvin
 * `Tfin` 1.0d0      température finale en Kelvin
 
-# Exchange parameters (eV)
-The input parameters to define the magnetic Hamiltonian described [here](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian) (updated)
+# Hamiltonian setup
+### Hamiltonian implementation
 
-* `M_biq`  #biquadratic <p>
-`1 1 1 -0.2d-3` #between atoms 1 and 1, shell 1, amplitude in eV
+One can choose between the different implementations of the Hamiltonian and the fourier-based Hamiltonian with the keywords `Hamiltonian_mode` and `Hamiltonian_fft_mode`. 
+For the Hamiltonian in normal space 5 distinct modes exist:
+1. Sparse MKL csr matrix storage
+2. Eigen sparse matrix storage with additional saving of the transpose for faster evaluation
+3. Eigen sparse matrix storage
+4. Dense matrix using BLAS
+5. Dense matrix using intrinsic functions
 
-* `M_4spin` #4spin interaction <p>
-`1 -1.05d-3`  #atom type 1, amplitude in eV
+The dense case should always work irrespective of external libraries, but a sparse storage scheme is much faster and thus should always be used for production. The Sparse MKL implementation is preferable in the case of evaluations of the entire system (spin-dynamics), while the Eigen case works also for evaluation of energies caused by single size as necessary in case of Monte-Carlo based calculations.
 
-* `magnetic_J` #isotropic exchange  <p>
-`1 1 1 5.7d-3`     #between atoms 1 and 1, shell 1, amplitude in eV  <p>
-`1 1 2 -0.84d-3`     #between atoms 1 and 1, shell 2, amplitude in eV,etc
+The default values is always set depending on the [environment variables](https://github.com/bertdupe/Matjes/wiki/Installation#hamiltonian-description).
 
-* `MT_J` #alpha T^2 mi.mj <p>
-`1 1 1  1.0d-3`
+For the Hamiltonian in fourier space 2 modes exist:
+1. FFTW3
+2. cuFFT cuda implementation
 
-* `ME_sym` #symmetric magnetoelectric coupling <p>
-`1 1 1 0.0` #between atoms 1 and 1, shell 1, amplitude in eV
+There is no implementation which works without an external library, however this only is tested if a fourier-space Hamiltonian is actually used. If no fourier-space Hamiltonian is considered, this flag can be ignored.
 
-* `ME_antisym` #antisymmetric magnetoelectric coupling <p> 
-`1 1 1 1.0d-3` #between atoms 1 and 1, shell 1, amplitude in eV
+Hence, using the default input should be totally fine, however this input:
 
-* `magnetic_anisotropy` #anisotropy <p>
-`1  0.0  0.0 -0.8d-3` #atom type 1, eanx,eany,eanz in eV
+    Hamiltonian_mode 2
+    Hamiltonian_fft_mode 1
 
-* `magnetic_D` #DMI  <p>
-`1 1 2 1 1.8d-3` #between atoms 1 and 1, mediated by 2, shell 1, amplitude in eV
+would enforce the Eigen sparse matrix storage with additional saving of the transpose for the normal space Hamiltonian and the FFTW implementation for the fourier=space Hamiltonian.
 
-* `atomtypes 2`  <p>
-`Fe  2.7 0.0 0.0 F` #mu_s in mu_B, z*, m, phonons T/F  <p>
-`Ir  0.0 0.0 0.0 F`
 
-* `atoms 2`  <p>
-`Fe 0.0  0.0   0.0` #element, x y z in lattice vectors  <p>
-`Ir 0.5 0.5 -0.7`
+### Hamiltonian choice
 
-* `enable_zeeman`   .T. logical variable which enables the zeeman-exchange irrespective of `H_ext` 
+The input parameters to define the magnetic Hamiltonian described in more detail [here](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian).
+
+The following gives an overview of the inputs:
+
+    M_biq  #biquadratic
+    1 1 1 -0.2d-3 #between atoms 1 and 1, shell 1, amplitude in eV
+
+    M_4spin #4spin interaction
+    1 -1.05d-3  #atom type 1, amplitude in eV
+
+    magnetic_J #isotropic exchange
+    1 1 1 5.7d-3     #between atoms 1 and 1, shell 1, amplitude in eV  <p>
+    1 1 2 -0.84d-3     #between atoms 1 and 1, shell 2, amplitude in eV,etc
+
+    MT_J #alpha T^2 mi.mj
+    1 1 1  1.0d-3
+
+    ME_sym #symmetric magnetoelectric coupling
+    1 1 1 0.0 #between atoms 1 and 1, shell 1, amplitude in eV
+
+    ME_antisym #antisymmetric magnetoelectric coupling
+    1 1 1 1.0d-3 #between atoms 1 and 1, shell 1, amplitude in eV
+
+    magnetic_anisotropy #anisotropy
+    0.0  0.0 -0.8d-3 #atom type 1, eanx,eany,eanz in eV
+
+    magnetic_D #DMI 
+    1 1 2 1 1.8d-3 #between atoms 1 and 1, mediated by 2, shell 1, amplitude in eV
+
+    enable_zeeman T  #logical variable which enables the zeeman-exchange irrespective of `H_ext` 
+
 
 # input/output
 * `gra_topo` .F       trace la distribution de charge topologique
