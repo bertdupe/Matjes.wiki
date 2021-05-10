@@ -44,7 +44,10 @@ The default value of the implementation (chosen through `Hamiltonian_mode`) is d
 ### Other flags
 * CPP_FFTW3 : Signifies the [FFTW3 library](http://www.fftw.org) is installed which is necessary for the discrete fourier implementation of the magnetic-dipolar Hamiltonian.
 * CPP_BLAS : Uses BLAS routines to speed up a few operations.
+* CPP_CUDA : Enables the evaluation of the FFT Hamiltonian on the graphic-card.
 * CPP_DEBUG : Provides some additional output.
+* CPP_MRG : Uses the Mersenne Twister algorithm for generating pseudo-random sequences (Same Random number every time, problem with integer boundary appears after many interations).
+* CPP_MPI : Enables some MPI-parallelization (should be expanded and described elsewhere in more detail).
 
 ## Known Problems
 ### During compilation
