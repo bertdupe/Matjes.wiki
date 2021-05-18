@@ -8,7 +8,12 @@ Current prerequisites for compiling Matjes:
 * Fortran and C++ compiler (eg. gfortran/g++)
 * Cmake
 * Intel math kernel library (mkl) (soon to be optional)
-* Eigen 3.3  (soon to be optional)
+
+Additional libraries which can speed up evaluations or enable further functionalities:
+* Eigen 3.3
+* FFTW3
+* CUDA
+* MPI
 
 After obtaining the source code (branch: patrick-dev), the config.cmake file has to be chosen as described in the following [section](https://github.com/bertdupe/Matjes/wiki/Installation#configcmake-file).
 
@@ -21,24 +26,22 @@ The config.cmake file located in the main directory is used to specify installat
 
 Example config.cmake files can be obtained from ./cmake/configlist/ (removing the respective suffix from the file name).
 
-Additional linking and include commands for the compiler can be added using the `add_lib` or the `add_inc` cmake-variables, respectively.
+Additional linking and include commands for the compiler can be added using the `add_lib` cmake-variables, respectively.
 For example:
 
-    set(MKLROOT $ENV{MKLROOT}) 
-    set(add_lib ${add_lib} "-L${MKLROOT}/lib/intel64 -Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lgomp -lpthread -lm -ldl") 
-    include_directories( ${MKLROOT}/include )
+    set(add_lib ${add_lib} "-L$$NV{MKLROOT}/lib/intel64 -Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lgomp -lpthread -lm -ldl") 
+    include_directories( $ENV{MKLROOT}}/include )
 
 MKL linking instructions can be conveniently obtained from the [Intel® Math Kernel Library Link Line Advisor](https://software.intel.com/content/www/us/en/develop/articles/intel-mkl-link-line-advisor.html)
 
 The [preprocessor flags](https://github.com/bertdupe/Matjes/wiki/Installation/_edit#preprocessor-flags) should be added here using the `add_compile_definitions(CPP_EXAMPLE)` cmake-command.
 
 CPP_CUDA, CPP_EIGEN, and CPP_MKL_SPBLAS are set automatically, depending whether the required executable or library is found. 
-
 It is possible to enforce the usage of the respective option though 
 
-    set(USE_CUDA TRUE)
-    set(USE_EIGEN TRUE)
-    set(USE_MKL TRUE)
+    set(USE_CUDA TRUE)   #ENFORCE/DISABLE usage of Cuda
+    set(USE_EIGEN TRUE)  #ENFORCE/DISABLE usage of Eigen
+    set(USE_MKL TRUE)    #ENFORCE/DISABLE usage of MKL
 
 or respectively disable it with `FALSE`. 
 
