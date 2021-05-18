@@ -32,19 +32,69 @@ MKL linking instructions can be conveniently obtained from the [Intel® Math Ker
 
 The [preprocessor flags](https://github.com/bertdupe/Matjes/wiki/Installation/_edit#preprocessor-flags) should be added here using the `add_compile_definitions(CPP_EXAMPLE)` cmake-command.
 
+CPP_CUDA, CPP_EIGEN, and CPP_MKL_SPBLAS are set automatically, depending whether the required executable or library is found. 
+
+It is possible to enforce the usage of the respective option though 
+
+    set(USE_CUDA TRUE)
+    set(USE_EIGEN TRUE)
+    set(USE_MKL TRUE)
+
+or respectively disable it with `FALSE`. 
+
+The MKL-library is located using the environment variable MKLROOT, which has to be set to the top mkl directory which includes `include` and `lib`. The include and link directories are set as `MKLROOT/include` and `${MKLROOT}/lib/intel64`, if this is incorrect it should be possible to add the correct directories directly in the config.cmake file.
+
+The Eigen-library is located using the cmake find_package function.
+
+The CUDA choice requires the environment $CUDA_PATH to be set, otherwise the cmake enable_language feature is used.
+
+Additional helpful cmake-variables are:
+
+    set(CMAKE_CUDA_ARCHITECTURES 75)
+    set(MKL_linker "-Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lgomp -lpthread -lm -ldl")
+
+which are set here with the default values.
+
+### Example config.cmake
+
+    #manually set compiler
+    #set(CMAKE_CXX_COMPILER "g++")
+    #set(CMAKE_Fortran_COMPILER "gfortran")
+    set(CMAKE_CXX_COMPILER "mpicxx")
+    set(CMAKE_Fortran_COMPILER "mpif90")
+
+    #set faster release flags
+    set(CMAKE_Fortran_FLAGS_RELEASE "-O3 -fno-protect-parens -ffast-math -fopenmp")
+    set(CMAKE_CXX_FLAGS_RELEASE "-Ofast -march=native -mtune=intel")
+
+    include_directories( /usr/include ) #FFTW directory include
+
+    set(USE_CUDA TRUE)
+    set(USE_EIGEN TRUE)
+    set(USE_MKL TRUE)
+
+    set(MKL_linker "-Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lgomp -lpthread -lm -ldl")
+    set(CMAKE_CUDA_ARCHITECTURES 75)
+
+    #MANUALLY SET PREPROCESSOR FLAGS
+    add_compile_definitions(CPP_FFTW3)
+    add_compile_definitions(CPP_MPI)
+    add_compile_definitions(CPP_MRG)
+    add_compile_definitions(CPP_BLAS)
+    #add_compile_definitions(CPP_DEBUG)
+
+
 ## Preprocessor flags
 ### Hamiltonian description
-The following preprocessor flag allow different Hamiltonian implementations in normal space:
+The following preprocessor flag are automatically set and allow different Hamiltonian implementations in normal space:
 
 * CPP_MKL_SPBLAS : Using the sparse matrix implementation of the [Intel Inspector-executor Sparse BLAS Routines](https://software.intel.com/content/www/us/en/develop/documentation/mkl-developer-reference-fortran/top/blas-and-sparse-blas-routines/inspector-executor-sparse-blas-routines.html).
-* CPP_EIGEN_H : Describes the Hamiltonian using the [Eigen library](http://eigen.tuxfamily.org).
-
-The default value of the implementation (chosen through `Hamiltonian_mode`) is defined by these flags in decreasing priority order.
+* CPP_EIGEN : Describes the Hamiltonian using the [Eigen library](http://eigen.tuxfamily.org).
+* CPP_CUDA : Enables the evaluation the Hamiltonian (and also the FFT Hamiltonian) on the graphic-card.
 
 ### Other flags
 * CPP_FFTW3 : Signifies the [FFTW3 library](http://www.fftw.org) is installed which is necessary for the discrete fourier implementation of the magnetic-dipolar Hamiltonian.
 * CPP_BLAS : Uses BLAS routines to speed up a few operations.
-* CPP_CUDA : Enables the evaluation of the FFT Hamiltonian on the graphic-card.
 * CPP_DEBUG : Provides some additional output.
 * CPP_MRG : Uses the Mersenne Twister algorithm for generating pseudo-random sequences (Same Random number every time, problem with integer boundary appears after many interations).
 * CPP_MPI : Enables some MPI-parallelization (should be expanded and described elsewhere in more detail).
