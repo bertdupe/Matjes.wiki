@@ -18,6 +18,7 @@ For the Hamiltonian in normal space 5 distinct modes exist:
 3. Eigen sparse matrix storage
 4. Dense matrix using BLAS
 5. Dense matrix using intrinsic functions
+6. Cuda (only for full evaluation)
 
 The dense case should always work irrespective of external libraries, but a sparse storage scheme is much faster and thus should always be used for production. The Sparse MKL implementation is preferable in the case of evaluations of the entire system (spin-dynamics), while the Eigen case works also for evaluation of energies caused by single size as necessary in case of Monte-Carlo based calculations.
 
