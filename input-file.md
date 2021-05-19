@@ -1,3 +1,13 @@
+This page contains the input parameters as set in the `input` file.
+
+It is split up into the following sections:
+
+* [Simulation type](https://github.com/bertdupe/Matjes/wiki/input-file#simulation-type)
+* [Hamiltonian setup](https://github.com/bertdupe/Matjes/wiki/input-file#hamiltonian-setup)
+* [Lattice setup](https://github.com/bertdupe/Matjes/wiki/input-file#lattice-setup)
+* [Simulation mode specifications](https://github.com/bertdupe/Matjes/wiki/input-file#simulation-mode-specifications)
+* [Control of the modes](https://github.com/bertdupe/Matjes/wiki/input-file#control-of-the-modes)
+
 # Simulation type
 
 The type of the simulation can be chosen using the keyword `simulation`.
@@ -78,6 +88,7 @@ The following gives an overview of the inputs:
 
     enable_zeeman T  #logical variable which enables the zeeman-exchange irrespective of `H_ext` 
 
+The Hamiltonian inputs for the tight-binding part are described in more detail [here](https://github.com/bertdupe/Matjes/wiki/Tight-Binding#hamiltonian-setup).
 
 # input/output
 * `gra_topo` .F       trace la distribution de charge topologique
