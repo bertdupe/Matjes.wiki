@@ -1,19 +1,21 @@
 # Installation
 
-So far the installation is only tested on few linux systems and one mac system, this page aims to help during the installation process.
+So far the installation is only tested on few Linux systems and one mac system, this page aims to help during the installation process.
 
 ## Basic installation
 
 Current prerequisites for compiling Matjes:
 * Fortran and C++ compiler (eg. gfortran/g++)
 * Cmake
-* Intel math kernel library (mkl) (soon to be optional)
-
+ 
 Additional libraries which can speed up evaluations or enable further functionalities:
 * Eigen 3.3
 * FFTW3
 * CUDA
 * MPI
+* MKL (Intel math kernel library) (For Inspector-executor Sparse BLAS and FEAST diagonalization)
+* LAPACK
+* BLAS
 
 After obtaining the source code (branch: patrick-dev), the config.cmake file has to be chosen as described in the following [section](https://github.com/bertdupe/Matjes/wiki/Installation#configcmake-file).
 
@@ -36,12 +38,14 @@ MKL linking instructions can be conveniently obtained from the [Intel® Math Ker
 
 The [preprocessor flags](https://github.com/bertdupe/Matjes/wiki/Installation/_edit#preprocessor-flags) should be added here using the `add_compile_definitions(CPP_EXAMPLE)` cmake-command.
 
-CPP_CUDA, CPP_EIGEN, and CPP_MKL_SPBLAS are set automatically, depending whether the required executable or library is found. 
+CPP_CUDA, CPP_EIGEN, CPP_LAPACK, CPP_BLAS, and CPP_MKL are set automatically, depending whether the required executable or library is found. 
 It is possible to enforce the usage of the respective option though 
 
     set(USE_CUDA TRUE)   #ENFORCE/DISABLE usage of Cuda
     set(USE_EIGEN TRUE)  #ENFORCE/DISABLE usage of Eigen
     set(USE_MKL TRUE)    #ENFORCE/DISABLE usage of MKL
+    set(USE_LAPACK TRUE) #ENFORCE/DISABLE usage of LAPACK
+    set(USE_BLAS TRUE)   #ENFORCE/DISABLE usage of BLAS
 
 or respectively disable it with `FALSE`. 
 
@@ -72,9 +76,9 @@ which are set here with the default values.
 
     include_directories( /usr/include ) #FFTW directory include
 
-    set(USE_CUDA TRUE)
-    set(USE_EIGEN TRUE)
-    set(USE_MKL TRUE)
+    set(USE_CUDA TRUE)     #Enforce usage of CUDA
+    set(USE_EIGEN TRUE)    #Enforce usage of Eigen
+    set(USE_MKL TRUE)      #Enforce usage of MKL
 
     set(MKL_linker "-Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lgomp -lpthread -lm -ldl")
     set(CMAKE_CUDA_ARCHITECTURES 75)
@@ -83,7 +87,6 @@ which are set here with the default values.
     add_compile_definitions(CPP_FFTW3)
     add_compile_definitions(CPP_MPI)
     add_compile_definitions(CPP_MRG)
-    add_compile_definitions(CPP_BLAS)
     #add_compile_definitions(CPP_DEBUG)
 
 
@@ -91,13 +94,14 @@ which are set here with the default values.
 ### Hamiltonian description
 The following preprocessor flag are automatically set and allow different Hamiltonian implementations in normal space:
 
-* CPP_MKL_SPBLAS : Using the sparse matrix implementation of the [Intel Inspector-executor Sparse BLAS Routines](https://software.intel.com/content/www/us/en/develop/documentation/mkl-developer-reference-fortran/top/blas-and-sparse-blas-routines/inspector-executor-sparse-blas-routines.html).
+* CPP_MKL : Using the sparse matrix implementation of the [Intel Inspector-executor Sparse BLAS Routines](https://software.intel.com/content/www/us/en/develop/documentation/mkl-developer-reference-fortran/top/blas-and-sparse-blas-routines/inspector-executor-sparse-blas-routines.html).
 * CPP_EIGEN : Describes the Hamiltonian using the [Eigen library](http://eigen.tuxfamily.org).
 * CPP_CUDA : Enables the evaluation the Hamiltonian (and also the FFT Hamiltonian) on the graphic-card.
 
 ### Other flags
 * CPP_FFTW3 : Signifies the [FFTW3 library](http://www.fftw.org) is installed which is necessary for the discrete fourier implementation of the magnetic-dipolar Hamiltonian.
-* CPP_BLAS : Uses BLAS routines to speed up a few operations.
+* CPP_BLAS : Uses BLAS routines to speed up a few operations and dense matrix vector product.
+* CPP_LAPACK : Necessary for most dense diagonalization routines.
 * CPP_DEBUG : Provides some additional output.
 * CPP_MRG : Uses the Mersenne Twister algorithm for generating pseudo-random sequences (Same Random number every time, problem with integer boundary appears after many interations).
 * CPP_MPI : Enables some MPI-parallelization (should be expanded and described elsewhere in more detail).
@@ -116,5 +120,3 @@ error while loading shared libraries: libmkl_gf_lp64.so: cannot open shared obje
 
 **Solution**:
 The Matjes executable doesn't find the mkl-libraries, manually set the LD_LIBRARY_PATH to the directory including the mkl libraries (eg.`export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/intel/mkl/lib/intel64`), or try to resolve this with the mklvars.sh script provided with mkl.
-
-
