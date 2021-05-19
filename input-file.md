@@ -90,18 +90,6 @@ The following gives an overview of the inputs:
 
 The Hamiltonian inputs for the tight-binding part are described in more detail [here](https://github.com/bertdupe/Matjes/wiki/Tight-Binding#hamiltonian-setup).
 
-# input/output
-* `gra_topo` .F       trace la distribution de charge topologique
-* `Periodic_log` .T. .T. .F.        conditions périodiques
-* `gra_fft` .F       calcul la FFT
-* `gra_log` .F       calcul les fichiers Povray et les fichiers de configurations (Mx,My,Mz)
-* `gra_Beff` .F.     outputs local effective field at the frequency gra_freq
-* `gra_freq` 100.       fréquence d'écriture des fichiers (ici tout les 100 itérations)
-* `CalTheta` .F.       calcul les fichier de configuration en fonction de theta et phi
-* `Energy_Distrib` .F.     calcul le densité de distribution de l'énergie
-* `energy_detail` .F.     keeps more detail about the origin of the Hamiltonian energy output (e.g. for Energy_Distrib)
-* `write_ham`.true.        écriture de l'Hamiltonian
-
 # Lattice parameters
 
 The input neccessary to setup the lattice geometry is described in more detail [here](https://github.com/bertdupe/Matjes/wiki/Geometry-setup).
@@ -109,6 +97,7 @@ The input neccessary to setup the lattice geometry is described in more detail [
 The keywords are:
 
     Nsize 10 10 1  #repetition of supercell
+    Periodic_log T T F  #periodic boundary conditions
     alat 1.0 1.0 1.0  #lattice scale in nm
 
     lattice    #lattice vectors
@@ -229,6 +218,10 @@ The following flags allow to initialize some modes to constant values (and for n
 * `Tfin` 1.0d0             Final Temperature in Kelvin if multiple Temperatures are used
 * `n_Tsteps` 10            Number of step from initial to final Temperature considered in simulations where multiple Temperatures are considered
 
+More complicated specifications can be be initialized using the `init.config`-file as described [here](https://github.com/bertdupe/Matjes/wiki/init-config-file).
+
+Furthermore, mode input files can be read from files in using the order parameter name (`magnetic`, `Efield`, `Bfield`, `temperature`, `phonon`) combined with the suffix `.inp`. 
+
 ## Excitations
 Alternatively, in time-dependent simulations (eg. magnetization-dynamics) some external modes can be tuned according to predefined paramters.
 This possibility is described here.
@@ -287,4 +280,14 @@ and
 * `Tau` 100.0d0       controls damping of the gaussian enveloppe (fs), time width of pulse will be 6*Tau centred on t_0 if t_start > 0, t_cut > 0, otherwise it will be t_cut-t_start
 * `I_0` 1.0d7        amplitude of pulse in W.cm<sup>-2</sup>, the code will convert back to V/nm
 * `t_0` 7.0d0        time shift of pulse (fs)
+
+# input/output
+* `gra_topo` .F       trace la distribution de charge topologique
+* `gra_fft` .F       calcul la FFT
+* `gra_log` .F       calcul les fichiers Povray et les fichiers de configurations (Mx,My,Mz)
+* `gra_Beff` .F.     outputs local effective field at the frequency gra_freq
+* `gra_freq` 100.       fréquence d'écriture des fichiers (ici tout les 100 itérations)
+* `CalTheta` .F.       calcul les fichier de configuration en fonction de theta et phi
+* `Energy_Distrib` .F.     calcul le densité de distribution de l'énergie
+* `energy_detail` .F.     keeps more detail about the origin of the Hamiltonian energy output (e.g. for Energy_Distrib)
 
