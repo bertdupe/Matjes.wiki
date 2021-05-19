@@ -1,12 +1,19 @@
-The tight-binding input parameters can be found [here](https://github.com/bertdupe/Matjes/wiki/Tight-binding-input)
+# Simulation type
 
-* #le chat mange la souris     Nom de la simulation
-* `simulation` magnet-dynamics   type de simulation (magnet-dynamics , spin-dynamics, metropolis, GNEB, parallel-tempering, minimization, minimize_infdamp, entropic, tight-binding)
-* `convergence_criteria` 1.0d-8 dimensionless max torque component for minimize_infdamp routine
-* `H_ext` 0.0 0.0 0.0      Champ magnétique externe en Tesla
-* `E_ext` 0.0 0.0 0.0      Champ électrique externe en V/nm
-* `Tini` 1.0d0      température initiale en Kelvin
-* `Tfin` 1.0d0      température finale en Kelvin
+The type of the simulation can be chosen using the keyword `simulation`.
+
+The possible values are:
+* `magnet-dynamics` Does magnetization-dynamics ([input](https://github.com/bertdupe/Matjes/wiki/input-file/#magnetization-dynamics))
+* `metropolis`: Metropolis Monte-Carlo ([input](https://github.com/bertdupe/Matjes/wiki/input-file/#metropolis))
+* `parallel-tempering`: Parallel-tempering ([input](https://github.com/bertdupe/Matjes/wiki/input-file/#parallel-tempering))
+* `minimization`: Minimization of the magnetization lattice ([input](https://github.com/bertdupe/Matjes/wiki/input-file/#minimization))
+* `minimize_infdamp`: Minimization of the magnetization lattice using the infinite damping method ([input](https://github.com/bertdupe/Matjes/wiki/input-file/#minimization))
+* `GNEB`: geodesic nudged elastic band method ([input](https://github.com/bertdupe/Matjes/wiki/input-file/#gneb))
+* `tight-binding`: Evaluation of static properties of a tight-binding model   ([input](https://github.com/bertdupe/Matjes/wiki/input-file/#tight-binding))
+* `molecular_dynamics`: Molecular dynamics ([input](https://github.com/bertdupe/Matjes/wiki/input-file/#molecular-dynamics))
+* `llg_diag`: Calculate transition matrix of LLG
+
+Only one simulation type can be used at a time.
 
 # Hamiltonian setup
 ### Hamiltonian implementation
@@ -20,7 +27,7 @@ For the Hamiltonian in normal space 5 distinct modes exist:
 5. Dense matrix using intrinsic functions
 6. Cuda (only for full evaluation)
 
-The dense case should always work irrespective of external libraries, but a sparse storage scheme is much faster and thus should always be used for production. The Sparse MKL implementation is preferable in the case of evaluations of the entire system (spin-dynamics), while the Eigen case works also for evaluation of energies caused by single size as necessary in case of Monte-Carlo based calculations.
+The dense case should always work irrespective of external libraries, but a sparse storage scheme is much faster and thus should always be used for production. The Sparse MKL implementation is preferable in the case of evaluations of the entire system (magnetization-dynamics), while the Eigen case works also for evaluation of energies caused by single size as necessary in case of Monte-Carlo based calculations.
 
 The default values is always set depending on the [environment variables](https://github.com/bertdupe/Matjes/wiki/Installation#hamiltonian-description).
 
@@ -86,7 +93,7 @@ The following gives an overview of the inputs:
 
 # Lattice parameters
 
-The input neccessary to setup the lattice geometry is described [here](https://github.com/bertdupe/Matjes/wiki/Geometry-setup).
+The input neccessary to setup the lattice geometry is described in more detail [here](https://github.com/bertdupe/Matjes/wiki/Geometry-setup).
 
 The keywords are:
 
@@ -116,8 +123,13 @@ It is possible to manually enable the initialization of the different order para
 
 This might be necessary in case of time-dependent external fields.
 
-# Dynamics (fs)
-* `integration` 1             (1: simple integration 2:Heun  3: SIB ) 
+# Simulation mode specifications
+
+## Tight-binding
+The tight-binding input parameters are described in more detail [here](https://github.com/bertdupe/Matjes/wiki/Tight-binding-input)
+
+## Magnetization-dynamics
+* `integration` 1          (1: simple integration 2:Heun  3: SIB ) 
 * `timestep` 100.0         (pas de temps en fs)
 * `duration` 10000         (in units of dt)
 * `damping` 0.0            damping de la dynamique no units
@@ -139,7 +151,7 @@ This might be necessary in case of time-dependent external fields.
 Infinite damping minimization
 * `convergence_criteria` 1.0d-10 dimensionless convergence criteria on max torque
 
-# Monte Carlo
+## Monte Carlo
 * `n_Tsteps` 21 for the loop on T: start with Tini, finish with Tfin and do n_Tsteps
 * `Total_MC_Steps` 1000 
 * `T_relax` 20 number of thermalization steps
@@ -150,9 +162,9 @@ Infinite damping minimization
 * `do_fluct .T.` #for fluctuations: computes <Mj+Mi->, etc
 * `fluct_direction 1.0 0.0 0.0` #propagation direction of fluctuations to consider
 
-# GNEB
+## GNEB
 
-### Input parameters choosing the intitial magnetic configuration
+### Input parameters choosing the initial magnetic configuration
 Parameters which determine from which files the initial configurations are read
 * `momfile_i`  'momfile_i'         #File name for initial magn. configuration, takes precedence over `restartfile_if`
 * `momfile_f`  'momfile_f'        #File name for final magn. configuration, takes precedence over `restartfile_if`
@@ -190,20 +202,32 @@ Furthermore, there is the legacy input variable `initpath` which sets the previo
 
 Notice that the minimization parameters may affect the GNEB-calculation, since the first and last image may first be minimized using either minimize or minimize_infdamp (`gnebinit_min_type`) with its [parameters](https://github.com/bertdupe/Matjes/wiki/input-file#minimization).
 
-# Minimization
+## Minimization
 * `steps` very large number                #maxmimal number of steps to try to satisfy convergence criterium  
 * `masse` 1.0d0                            #mass used in minimize  
 * `timestep` 0.1d0                         #timestep used in minimize  
 * `min_Efreq` 100                          #frequency of writing out energy and torque information  
 * `convergence_criteria` 1.0d-6            #torque convergence criteria  
 
-# Excitations
+# Control of the modes
+## Constant initialization
+The following flags allow to initialize some modes to constant values (and for non-zero values thus enable the usage of the particular mode)
+* `H_ext` 0.0 0.0 0.0      Constant external magnetic field in Tesla
+* `E_ext` 0.0 0.0 0.0      Constant external electric field in V/nm
+* `Tini` 1.0d0             (Initial) Temperature in Kelvin 
+* `Tfin` 1.0d0             Final Temperature in Kelvin if multiple Temperatures are used
+* `n_Tsteps` 10            Number of step from initial to final Temperature considered in simulations where multiple Temperatures are considered
+
+## Excitations
+Alternatively, in time-dependent simulations (eg. magnetization-dynamics) some external modes can be tuned according to predefined paramters.
+This possibility is described here.
+
 * `num_excitations` 2   total number of excitations       
 * `EMwave_1` `T` `Efield` 0.0 0.0 0.0 0.0 0.0 0.0 0 0        time function (heavyside_i, rampe_i, TPulse_i, EMwave_i) where i is the excitation index, boolean (T/F), order parameter name (Bfield, Efield, temperature), initial_value(3 or 1), end_value(3 or 1), t_start(fs) t_end(fs). For EMwave and Tpulse only time function, T/F and order parameter are used.
 * `TPulse_2` `T` `temperature` 0.0 0.0 0.0 0.0
 * `shape` `plane`   25.0 25.0 0.0 10.0               spatial shape (square, plane, cylinder,gaussian), centre(x y z), cutoff distance
 
-##  Temperature pulse 
+###  Temperature pulse 
 
 in default form, the pulse has the following form:
 <a href="https://zupimages.net/viewer.php?id=20/20/gbxu.png"><img src="https://zupimages.net/up/20/20/gbxu.png" alt="" /></a>
@@ -231,7 +255,7 @@ t<sub>m</sub>=t<sub>frac</sub>
 * `t_cut_pulse` 2500      in default form, controls time when cooling stops (fs) when time > t_cut_pulse+t_start_pulse
 * `forme` `exponential`    will be default if unspecifed
 
-## EM wave
+### EM wave
 
 The EM wave has the form
 
