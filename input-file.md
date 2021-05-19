@@ -26,6 +26,8 @@ The possible values are:
 Only one simulation type can be used at a time.
 
 # Hamiltonian setup
+This section summarizes the input functionalities to create the Hamiltonian.
+
 ### Hamiltonian implementation
 
 One can choose between the different implementations of the Hamiltonian and the fourier-based Hamiltonian with the keywords `Hamiltonian_mode` and `Hamiltonian_fft_mode`. 
@@ -91,6 +93,7 @@ The following gives an overview of the inputs:
 The Hamiltonian inputs for the tight-binding part are described in more detail [here](https://github.com/bertdupe/Matjes/wiki/Tight-Binding#hamiltonian-setup).
 
 # Lattice parameters
+This section summarizes the input functionalities to define the lattice parameters such as unit-cell, number of repetitions, and periodicity.
 
 The input neccessary to setup the lattice geometry is described in more detail [here](https://github.com/bertdupe/Matjes/wiki/Geometry-setup).
 
@@ -124,6 +127,7 @@ It is possible to manually enable the initialization of the different order para
 This might be necessary in case of time-dependent external fields.
 
 # Simulation mode specifications
+This section summarizes the input parameters used in the respective simulation mode.
 
 ## Tight-binding
 The tight-binding input parameters are described in more detail [here](https://github.com/bertdupe/Matjes/wiki/Tight-binding-input)
@@ -210,6 +214,8 @@ Notice that the minimization parameters may affect the GNEB-calculation, since t
 * `convergence_criteria` 1.0d-6            #torque convergence criteria  
 
 # Control of the modes
+This section provides the input to specify the initialization of the different, externally controlled order parameters.
+
 ## Constant initialization
 The following flags allow to initialize some modes to constant values (and for non-zero values thus enable the usage of the particular mode)
 * `H_ext` 0.0 0.0 0.0      Constant external magnetic field in Tesla
