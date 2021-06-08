@@ -105,6 +105,7 @@ The following preprocessor flag are automatically set and allow different Hamilt
 * CPP_DEBUG : Provides some additional output.
 * CPP_MRG : Uses the Mersenne Twister algorithm for generating pseudo-random sequences (Same Random number every time, problem with integer boundary appears after many interations).
 * CPP_MPI : Enables some MPI-parallelization (should be expanded and described elsewhere in more detail).
+* CPP_SCRIPT : Changes some stops to warnings when inserting zero Hamiltonian entries
 
 ## Known Problems
 ### During compilation
