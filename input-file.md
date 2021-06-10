@@ -59,7 +59,7 @@ would enforce the Eigen sparse matrix storage with additional saving of the tran
 
 ### Hamiltonian choice
 
-The input parameters to define the magnetic Hamiltonian described in more detail [here](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian).
+**The input parameters to define the magnetic Hamiltonian described in more detail [here](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian).**
 
 The following gives an overview of the inputs:
 
@@ -90,12 +90,12 @@ The following gives an overview of the inputs:
 
     enable_zeeman T  #logical variable which enables the zeeman-exchange irrespective of `H_ext` 
 
-The Hamiltonian inputs for the tight-binding part are described in more detail [here](https://github.com/bertdupe/Matjes/wiki/Tight-Binding#hamiltonian-setup).
+**The Hamiltonian inputs for the tight-binding part are described in more detail [here](https://github.com/bertdupe/Matjes/wiki/Tight-Binding#hamiltonian-setup).**
 
 # Lattice parameters
 This section summarizes the input functionalities to define the lattice parameters such as unit-cell, number of repetitions, and periodicity.
 
-The input neccessary to setup the lattice geometry is described in more detail [here](https://github.com/bertdupe/Matjes/wiki/Geometry-setup).
+**The input neccessary to setup the lattice geometry is described in more detail [here](https://github.com/bertdupe/Matjes/wiki/Geometry-setup).**
 
 The keywords are:
 
@@ -229,8 +229,11 @@ More complicated specifications can be be initialized using the `init.config`-fi
 Furthermore, mode input files can be read from files in using the order parameter name (`magnetic`, `Efield`, `Bfield`, `temperature`, `phonon`) combined with the suffix `.inp`. 
 
 ## Excitations
-Alternatively, in time-dependent simulations (eg. magnetization-dynamics) some external modes can be tuned according to predefined paramters.
-This possibility is described here.
+Alternatively, in time-dependent simulations (eg. magnetization-dynamics) some external modes can be tuned according to predefined parameters.
+
+**This possibility is described [here](https://github.com/bertdupe/Matjes/wiki/Excitations).**
+
+In the following some obsolete input for the excitation input is stated:
 
 * `num_excitations` 2   total number of excitations       
 * `EMwave_1` `T` `Efield` 0.0 0.0 0.0 0.0 0.0 0.0 0 0        time function (heavyside_i, rampe_i, TPulse_i, EMwave_i) where i is the excitation index, boolean (T/F), order parameter name (Bfield, Efield, temperature), initial_value(3 or 1), end_value(3 or 1), t_start(fs) t_end(fs). For EMwave and Tpulse only time function, T/F and order parameter are used.
