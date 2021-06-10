@@ -116,8 +116,27 @@ Here, I₀, ω, and φ are vectors in the mode-dimension space.
 Hence, 3 constant value/vector (I₀,ω,φ) with the mode-dimension and 2 further reals (t₀ and τ) have to be defined:
 
     excitation_shape_t
-    name_t  gauss    0.0 40.0  3   1.0 2.0 3.0  20.0  10.0
     name_t  EMwave   0.0 40.0  3  1.0 2.0 3.0  5.0 5.0 5.0  0.0 1.0 0.5  20.0  10.0
 
 This corresponds to I₀=[1,2,3], ω=[5,5,5]fs, φ=[0,1,½]π, t₀=20fs, τ=10fs, tₛ=0 fs, and tₑ=40 fs.
 
+## Combination of excitation
+
+Finally, the real- and time-space shapes have to be combined with an order-parameter in order to finalize the setup of the excitation. The corresponding input-keyword is `excitations`. Each line following `excitations` corresponds to one excitation shape which is defined by 3 strings.  The first string shall be the order-parameter name, then time-shape indentifier, finalized by the real-space shape identifier. For example:
+
+    excitation_shape_r
+    shape plane
+
+    excitation_shape_t
+    const_start  const    0.0   40.0  3    1.0  2.0  3.0 
+    ramp         rampe   40.0  110.0  3    1.0  2.0  3.0  0.0  0.0  10.0
+    const_end    const  110.0  1.0d9  3    0.0  0.0 10.0
+    wave         EMwave   0.0  110.0  3   10.0 10.0 10.0  20.0 20.0 20.0  0.0 1.0 0.5  60.0  20.0
+
+    excitations
+    Efield const_start shape
+    Efield const_end   shape
+    Efield wave        shape
+    Efield ramp        shape
+
+Creates an electric-field shape homogeneous in real-space, first constant at [1,2,3], then changing linearly to [0,0,10], then staying constant at [0,0,10], and additionally modulated by a gaussian-shape enveloped wave.
