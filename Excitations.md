@@ -2,8 +2,9 @@
 For the time-dependent simulations it is possible to define a time-dependent change of order-parameters independent of the actual iteration.
 This functionality called excitations is described on this page.
 An example use-case would be the evolution of a magnetic texture when exposed to an electromagnetic wave.
+Notice that for all calculations supporting the excitation all previous order-parameter input gets overwritten as soon as an excitation for that order-parameter is defined. 
 
-The input setup consists of 3 parts, `excitation_shape_r` which allows to shape the excitation in real space, `excitation_shape_t` which allows to shape the excitation in time, and `excitations` which combines an excitation_shape_r and excitation_shape_t together with an order parameter identifier to finally specify the entire excitation.
+The input setup consists of 3 parts, `excitation_shape_r` which shapes the excitation in real space, `excitation_shape_t` which shapes the excitation in time, and `excitations` which combines an excitation_shape_r and excitation_shape_t together with an order parameter identifier to finally specify the entire excitation. The excitations are additive so that more complex shapes can be constructed by combining several entries for the same order-parameter.
 
 ## Real-space shape options
 All real-space shape options are inserted using the `excitation_shape_r`-keyword, followed by lines which each define all parameters of an option.
@@ -48,8 +49,75 @@ n=e^(- (r-r₀)²/σ²)
 
 ## Time shape options
 All time-space shape options are inserted using the `excitation_shape_t`-keyword, followed by lines which each define all parameters of an option.
-The first entry is an identifier string, used to identify to shape later. The second entry is also a character which defines the type of excitation time-space shapes as described in the following. Afterwards, the input line requires type-specific input as defined with the following descriptions of the options.
+The first entry is an identifier string, used to identify to shape later. The second entry is also a string which defines the type of excitation time-space shapes as described in the following subsections. Then 2 reals and 1 integer are required, which are the initial time, the final time, and the dimension of the considered mode (i.e. 1 for a scalar field or 3 for a vector-field such as the electric field). The time-interval is half-open (including the start-time) to allow contiguous combinations of excitations.  Afterwards, shape-dependent input parameters have to be specified as stated in the following. Notice that the magnitude of each excitation has to be given directly in the internal unit of the order-parameter.
 
-### heaviside
+### const
 
+The identifier `const` corresponds to a constant value between the start time (tₛ) and the end time (tₑ):
+
+I=I₀ for t∈[tₛ,tₑ).
+
+Hence, only the constant value/vector (I₀) has to be specified depending on the specified mode dimension:
+
+    excitation_shape_t
+    name_t  const    0.0 40.0  3   1.0 2.0 3.0 
+
+This corresponds to I₀=[1,2,3], tₛ=0 fs, and tₑ=40 fs.
+
+### rampe
+
+The identifier `rampe` corresponds to a linear interpolation between the start time (tₛ) and the end time (tₑ):
+
+ I=(I₁-I₀)/(tₑ-tₛ)·(t-tₛ)+I₀ for t∈[tₛ,tₑ).
+
+Hence, 2 constant value/vector (I₀ and I₁) have to be specified depending on the specified mode dimension:
+
+    excitation_shape_t
+    name_t  rampe    0.0 40.0  3   0.0 0.0 0.0   1.0 2.0 3.0 
+
+This corresponds to I₀=[0,0,0], I₁=[1,2,3], tₛ=0 fs, and tₑ=40 fs.
+
+
+### gauss
+
+The identifier `gauss` corresponds to a Gaussian distribution localized at t₀ and defined between the start time (tₛ) and the end time (tₑ):
+
+ I=I₀·e^(-(t-t₀)²/τ²) for t∈[tₛ,tₑ).
+
+Hence, 1 constant value/vector (I₀) with the mode-dimension and 2 further reals (t₀ and τ) have to be defined:
+
+    excitation_shape_t
+    name_t  gauss    0.0 40.0  3   1.0 2.0 3.0  20.0  10.0
+
+This corresponds to I₀=[1,2,3], t₀=20fs, τ=10fs, tₛ=0 fs, and tₑ=40 fs.
+
+
+### algebraic
+
+The identifier `algebraic` provides exponential decay between the start time (tₛ) and the end time (tₑ):
+
+ I=I₀/(t-t₀)ᵏ for t∈[tₛ,tₑ).
+
+Hence, 1 constant value/vector (I₀) with the mode-dimension and 2 further reals (t₀ and k) have to be defined:
+
+    excitation_shape_t
+    name_t algebraic  0.0 40.0  3  1.0 2.0 3.0 -10.0 0.1
+
+This corresponds to I₀=[1,2,3], t₀=-10fs, k=0.1, tₛ=0 fs, and tₑ=40 fs. Notice that t₀ should not be within [tₛ.tₑ] as this could create divergences.
+
+
+### EMwave
+
+The identifier `EMwave` corresponds to a wave modulated by a Gaussian distribution localized at t₀ and defined between the start time (tₛ) and the end time (tₑ):
+
+ I=I₀·cos(2π/ω·t+φ)·e^(-(t-t₀)²/τ²) for t∈[tₛ,tₑ).
+
+Here, I₀, ω, and φ are vectors in the mode-dimension space.
+Hence, 3 constant value/vector (I₀,ω,φ) with the mode-dimension and 2 further reals (t₀ and τ) have to be defined:
+
+    excitation_shape_t
+    name_t  gauss    0.0 40.0  3   1.0 2.0 3.0  20.0  10.0
+    name_t  EMwave   0.0 40.0  3  1.0 2.0 3.0  5.0 5.0 5.0  0.0 1.0 0.5  20.0  10.0
+
+This corresponds to I₀=[1,2,3], ω=[5,5,5]fs, φ=[0,1,½]π, t₀=20fs, τ=10fs, tₛ=0 fs, and tₑ=40 fs.
 
