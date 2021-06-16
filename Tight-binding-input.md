@@ -33,6 +33,10 @@ It is necessary to manually enable all parts of the tight-binding part functiona
 
 `do_highs_k`  calculate bandstructure (logical, default: F)
 
+`do_highs_k`  calculate bandstructure (logical, default: F)
+
+`do_proj_energy`  integrates energy times projected weight for all orbitals for all occupied states (logical, default: F)
+
 ## Hamiltonian setup
 ### Hamiltonian input
 A description of the necessary input for the different terms can be found [here](https://github.com/bertdupe/Matjes/wiki/Tight-Binding#hamiltonian-setup).
