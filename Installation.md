@@ -115,6 +115,13 @@ Cannot find Eigen3Config.cmake or eigen3-config.cmake.
 **Solution**:
 Set Eigen3-DIR as described on the [Eigen website](https://eigen.tuxfamily.org/dox/TopicCMakeGuide.html) in case of multiple installations (using the Matjes config.cmake) and make sure you have an installation including the cmake files there. In case of Ubuntu those files were included in the eigen-dev package.
 
+**Error**:
+At linking stage of the compilation (the end) a gigantic number of errors with complaining about invalid characters appears (This happened on archer 2 with the gnu environment).
+
+**Solution**:
+Set the linker language to C++ using the manual variable `set(manual_linker_language "CXX")` in the config.cmake file.
+
+
 ### After compilation
 **Error message**:
 error while loading shared libraries: libmkl_gf_lp64.so: cannot open shared object file: No such file or directory
