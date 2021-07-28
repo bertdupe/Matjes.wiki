@@ -24,17 +24,52 @@ Afterwards, the installation process is initiated by calling the ./compile.sh sc
 Then, Matjes is compiled in the build_cmake directory and a link to the executable is set in the main directory.
 
 ## config.cmake-File
-The config.cmake file located in the main directory is used to specify installation options, such as linking directories, compiler flags, and Preprocessor flags.
+The config.cmake file located in the main directory is used to specify installation options, such as linking directories, compiler flags, and Preprocessor flags. It is called within cmake before initialization of the project so that direct references to the different program parts are impossible, but one can preprocessor flags, compilers, compiler flags, and later used cmake variables. The basic idea is that all machine dependent information for compilation and well as the inclusion of features is specified locally in that file, while more general installation necessities are included in the git repository.
 
-Example config.cmake files can be obtained from ./cmake/configlist/ (removing the respective suffix from the file name).
+Example config.cmake-files can be obtained from ./cmake/configlist/ (removing the respective suffix from the file name) and should be placed in the main directory.
 
 Additional linking and include commands for the compiler can be added using the `add_lib` cmake-variables, respectively.
 For example:
 
-    set(add_lib ${add_lib} "-L$$NV{MKLROOT}/lib/intel64 -Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lgomp -lpthread -lm -ldl") 
+    set(add_lib ${add_lib} "-L$ENV{MKLROOT}/lib/intel64 -Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lgomp -lpthread -lm -ldl") 
     include_directories( $ENV{MKLROOT}}/include )
 
-MKL linking instructions can be conveniently obtained from the [Intel® Math Kernel Library Link Line Advisor](https://software.intel.com/content/www/us/en/develop/articles/intel-mkl-link-line-advisor.html)
+
+### Example config.cmake
+
+This example config.cmake-file gives an overview of possible choices:
+
+    #manually set compiler
+    #set(CMAKE_CXX_COMPILER "g++")            #set C++ compiler to serial gnu C++ compiler
+    #set(CMAKE_Fortran_COMPILER "gfortran")   #set Fortran compiler to serial gnu Fortran compiler
+    set(CMAKE_CXX_COMPILER "mpicxx")          #set C++ compiler to common mpi-wrapper      
+    set(CMAKE_Fortran_COMPILER "mpif90")      #set Fortran compiler to common mpi-wrapper 
+
+    #set faster release flags
+    set(CMAKE_Fortran_FLAGS_RELEASE "-O3 -fno-protect-parens -ffast-math -fopenmp")   #some optional further optimization flags for Fortran
+    set(CMAKE_CXX_FLAGS_RELEASE "-Ofast -march=native -mtune=intel")  #some optional further optimization flags for C++
+
+    include_directories( /usr/include ) #include an additional library include path
+
+    set(USE_CUDA TRUE)     #Enforce usage of CUDA
+    set(USE_EIGEN TRUE)    #Enforce usage of Eigen
+    set(USE_MKL TRUE)      #Enforce usage of MKL
+
+
+    set(MKL_library_path $ENV{MKLROOT}/lib/intel64)
+    set(MKL_include_path $ENV{MKLROOT}/include)
+    set(MKL_linker "-Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_sequential -lmkl_core -lpthread -lm -ldl")
+
+    set(CMAKE_CUDA_ARCHITECTURES 75)
+
+    #MANUALLY SET PREPROCESSOR FLAGS
+    add_compile_definitions(CPP_FFTW3)
+    add_compile_definitions(CPP_MPI)
+    add_compile_definitions(CPP_MRG)
+    #add_compile_definitions(CPP_DEBUG)
+
+
+### Feature selection
 
 The [preprocessor flags](https://github.com/bertdupe/Matjes/wiki/Installation/_edit#preprocessor-flags) should be added here using the `add_compile_definitions(CPP_EXAMPLE)` cmake-command.
 
@@ -49,45 +84,22 @@ It is possible to enforce the usage of the respective option though
 
 or respectively disable it with `FALSE`. 
 
-The MKL-library is located using the environment variable MKLROOT, which has to be set to the top mkl directory which includes `include` and `lib`. The include and link directories are set as `MKLROOT/include` and `${MKLROOT}/lib/intel64`, if this is incorrect it should be possible to add the correct directories directly in the config.cmake file.
-
 The Eigen-library is located using the cmake find_package function.
 
-The CUDA choice requires the environment $CUDA_PATH to be set, otherwise the cmake enable_language feature is used.
+The CUDA choice requires the environment $CUDA_PATH to be set, otherwise the cmake enable_language feature is used. Additionally the CUDA architecture might have to be set with eg. `set(CMAKE_CUDA_ARCHITECTURES 75)` depending on the graphic card generation.
 
-Additional helpful cmake-variables are:
 
-    set(CMAKE_CUDA_ARCHITECTURES 75)
+### MKL
+
+The Intel math kernel library (MKL) can be used for its implementation of lapack as well as more specifically for its implementation implementation of sparse matrices (SPBLAS,Inspector-executor Sparse BLAS Routines) and their diagonalization procedure for sparse matrices using the FEAST algorithm. 
+
+MKL linking instructions can be conveniently obtained from the [Intel® Math Kernel Library Link Line Advisor](https://software.intel.com/content/www/us/en/develop/articles/intel-mkl-link-line-advisor.html). 
+They should be used by setting the MKLROOT environment variable which most often gets set by default (the referred directory contains the "lib" and "include" directory).
+  specifics can be set through the following variables:
+
+    set(MKL_library_path $ENV{MKLROOT}/lib/intel64)
+    set(MKL_include_path $ENV{MKLROOT}/include)
     set(MKL_linker "-Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lgomp -lpthread -lm -ldl")
-
-which are set here with the default values.
-
-### Example config.cmake
-
-    #manually set compiler
-    #set(CMAKE_CXX_COMPILER "g++")
-    #set(CMAKE_Fortran_COMPILER "gfortran")
-    set(CMAKE_CXX_COMPILER "mpicxx")
-    set(CMAKE_Fortran_COMPILER "mpif90")
-
-    #set faster release flags
-    set(CMAKE_Fortran_FLAGS_RELEASE "-O3 -fno-protect-parens -ffast-math -fopenmp")
-    set(CMAKE_CXX_FLAGS_RELEASE "-Ofast -march=native -mtune=intel")
-
-    include_directories( /usr/include ) #FFTW directory include
-
-    set(USE_CUDA TRUE)     #Enforce usage of CUDA
-    set(USE_EIGEN TRUE)    #Enforce usage of Eigen
-    set(USE_MKL TRUE)      #Enforce usage of MKL
-
-    set(MKL_linker "-Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_gnu_thread -lmkl_core -lgomp -lpthread -lm -ldl")
-    set(CMAKE_CUDA_ARCHITECTURES 75)
-
-    #MANUALLY SET PREPROCESSOR FLAGS
-    add_compile_definitions(CPP_FFTW3)
-    add_compile_definitions(CPP_MPI)
-    add_compile_definitions(CPP_MRG)
-    #add_compile_definitions(CPP_DEBUG)
 
 
 ## Preprocessor flags
