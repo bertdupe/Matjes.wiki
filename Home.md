@@ -3,7 +3,7 @@ Welcome to the Matjes wikipage!
 The Matjes code has started in the [Spintronics Theory Group](http://www.itap.uni-kiel.de/theo-physik/heinze/) of Prof. Dr. Heinze in Kiel (Germany).
 It is now developed in the [Nanomat group](http://www.nanomat.ulg.ac.be) group of Dr. Bertrand Dupé and Prof. M. Verstraete in Liège (Belgium).
 
-Before using the code or modifying anything, you should read the small tutorial regarding [[GitHub|Tutorial for GitHub]].
+Before using and/or modifying Matjes, you should read the small tutorial regarding [[GitHub|Tutorial for GitHub]].
 
 Installation instructions can be found [[here|Installation]].
 
