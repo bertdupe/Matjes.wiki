@@ -217,12 +217,16 @@ Notice that the minimization parameters may affect the GNEB-calculation, since t
 This section provides the input to specify the initialization of the different, externally controlled order parameters.
 
 ## Constant initialization
-The following flags allow to initialize some modes to constant values (and for non-zero values thus enable the usage of the particular mode)
-* `H_ext` 0.0 0.0 0.0      Constant external magnetic field in Tesla
-* `E_ext` 0.0 0.0 0.0      Constant external electric field in V/nm
-* `Tini` 1.0d0             (Initial) Temperature in Kelvin 
-* `Tfin` 1.0d0             Final Temperature in Kelvin if multiple Temperatures are used
-* `n_Tsteps` 10            Number of step from initial to final Temperature considered in simulations where multiple Temperatures are considered
+The following flags allow to initialize some modes to constant values (and for non-zero values thus enable the usage of the particular mode):
+
+    H_ext 0.0 0.0 0.0         #Constant external magnetic field [Tesla] in Cartesian coordinates
+    H_ext_lat 0.0 0.0 1.0 0.0 #Constant external magnetic field, (1:3) direction in real-space lattice parameters, (4) magnitude in T 
+    E_ext 0.0 0.0 0.0         #Constant external electric field in V/nm
+    E_ext_lat 0.0 0.0 1.0 0.0 #Constant external electric field, (1:3) direction in real-space lattice parameters, (4) magnitude in V/nm 
+    Tini 1.0d0                #(Initial) Temperature in Kelvin 
+    Tfin 1.0d0                #Final Temperature in Kelvin if multiple Temperatures are used
+    n_Tsteps` 10              #Number of step from initial to final Temperature considered in simulations where multiple Temperatures are considered
+
 
 More complicated specifications can be be initialized using the `init.config`-file as described [here](https://github.com/bertdupe/Matjes/wiki/init-config-file).
 
