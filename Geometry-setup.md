@@ -17,6 +17,12 @@ For example:
 
 creates a hexagonal lattice with 60°-angle.
 
+The keyworkd
+
+    rotate_lattice 0.0 0.0 0.0         #rotate real-space lattice around ZXZ axes by angles in units of pi
+
+can be used to rotate the real-space lattice vectors using the euler rotations in the ZXZ order. The real input are the angles in units of pi. 
+
 The keyword `alat` allows to rescale each lattice-vector, hence it has to be followed by 3 real numbers.
 `alat 0.25 0.25 1.0` results in a lattice where the first 2 lattice vectors have a length of 0.25nm while the last has a length of 1nm.
 
