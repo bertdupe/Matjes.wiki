@@ -134,24 +134,24 @@ The tight-binding input parameters are described in more detail [here](https://g
 
 ## Magnetization-dynamics
 
-    integration 1          (1: simple integration 2:Heun  3: SIB ) 
-    timestep 100.0         (pas de temps en fs)
-    duration 10000         (in units of dt)
-    damping 0.0            damping de la dynamique no units
-    resolution 500 500     résolution des images Povray (ne sert plus)
-    torque 0.0000          torque SOT field like no units
-    damptorque 0.0         torque SOT damping-like no units
-    Ipol 0.0 0.0 0.0       polarisation du courant
-    adia 0.0       torque adiabatique Slonceswki (dépend de gradient de M) no units
-    nonadia 0.0       torque non-adiabatique Slonceswki (dépend de gradient de M) no units
-    stmtorque .F. 1.0 1.0 0.0.         torque SOT créé par STM (True/fasle tip radius / tip height / strength)
-    Ffield .F.        calcul la densité de distribution de la force
-    STMtemp .F.         calcul la température créée par la pointe
-    Efreq 10         fréquence d'écriture en dynamique (toute les 10 itérations)
-    print_Econt .F.     write out the energy decomposition on different Hamiltonian terms during dynamic steps (depends on `Efreq` and `energy_detail`)
-    update_time .false.       pas de temps adaptatif
-    discretization` 15       nombre de point par période
-    calc_topo  F          #enable/disable calculation of skyrmion number
+    integration 1               #(1: simple integration 2:Heun  3: SIB )
+    timestep 1.0                #full timestep (fs)
+    duration 10000              #number of timestep interations
+    damping 0.0                 #damping de la dynamique no units
+    resolution 500 500          #résolution des images Povray (ne sert plus)
+    torque 0.0000               #torque SOT field like no units
+    damptorque 0.0              #torque SOT damping-like no units
+    Ipol 0.0 0.0 0.0            #polarisation du courant
+    adia 0.0                    #torque adiabatique Slonceswki (dépend de gradient de M) no units
+    nonadia 0.0                 #torque non-adiabatique Slonceswki (dépend de gradient de M) no units
+    stmtorque .F. 1.0 1.0 0.0.  #torque SOT créé par STM (True/fasle tip radius / tip height / strength)
+    Ffield .F.                  #calcul la densité de distribution de la force
+    STMtemp .F.                 #calcul la température créée par la pointe
+    Efreq 10                    #fréquence d'écriture en dynamique (in units of duration)
+    print_Econt .F.             #write out the energy decomposition on different Hamiltonian terms during dynamic steps (depends on `Efreq` and `energy_detail`)
+    update_time .false.         #pas de temps adaptatif
+    discretization 15           #nombre de point par période
+    calc_topo  F                #enable/disable calculation of skyrmion number
  
 Infinite damping minimization
 * `convergence_criteria` 1.0d-10 dimensionless convergence criteria on max torque
