@@ -17,7 +17,7 @@ For example:
 
 creates a hexagonal lattice with 60°-angle.
 
-The keyworkd
+The keyword
 
     rotate_lattice 0.0 0.0 0.0         #rotate real-space lattice around ZXZ axes by angles in units of pi
 
