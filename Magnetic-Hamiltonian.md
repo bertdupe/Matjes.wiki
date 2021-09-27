@@ -45,16 +45,20 @@ The keyword `magnetic_D_fft` (default false) allows to describe the DMI in Fouri
 The magnetic anisotropy is defined as following:
  
     magnetic_anisotropy
-    1  0.0  0.0  0.4d0
+    1  0.0  0.0  1.0    0.4d0
 
-where the first integer defines the atom-type on which the anisotropy acts and the following 3 reals define the magnitude in the respective direction.
+where the first integer defines the atom-type on which the anisotropy acts. The following 3 reals determine the unit direction of the anisotropy axis (the vector is automatically normalized). The last real is the magnitude in eV also containing the sign. 
 
-Alternatively, the anisotropy can be defined via
+For backwards compatibility it is also possible to use only 3 reals, then the magnitude is determined as norm of the 3-vector with the sign of the first non-zero entry.
+
+Alternatively, the anisotropy can be in units of the real-space lattice parameters:
  
     magnetic_anisotropy_lat
-    1  0.0  0.0  2.0 0.4d0
+    1  0.0  0.0  2.0    0.4d0
 
-where the first 3 reals now define the direction in units of the real-space lattice parameters and the 4. real gives the magnitude in eV. Both entries yield the same anisotropy if the third real-space unit-cell vector is along z-direction. 
+where the first 3 reals now define the direction in units of the real-space lattice parameters and the 4. real gives the magnitude in eV. 
+
+Both examples yield the same anisotropy if the third real-space unit-cell vector is along z-direction. 
 
 The keyword `magnetic_anisotropy_fft` (default false) allows to describe the anisotropy in Fourier space which saved computational time if the dipolar magnetic interaction is also calculated in Fourier space.
 
