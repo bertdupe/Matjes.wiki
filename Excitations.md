@@ -46,6 +46,18 @@ where the first 3 real-parameters are the center position in real-space r₀=(10
 
 n=e^(- (r-r₀)²/σ²)
 
+### Laguerre-Gauss
+
+The option `laguerre-gauss` allows to define a Laguerre-Gauss beam excitation. It requires 6 numbers (3 real, 2 integers, 1 real). The first 3 real parameters are the center position of the beam. The 2 integers describes the Laguerre-Gauss mode (l and p). The last parameter corresponds to the width of the beam. Example:
+
+    excitation_shape_r
+    name_r laguerre-gauss 10.0d0 20.d0 2 1 0.0d0 10.0d0
+
+The equation for the excitation is:
+
+    ...
+
+The output of this excitation is a complex number.
 
 ## Time shape options
 All time-space shape options are inserted using the `excitation_shape_t`-keyword, followed by lines which each define all parameters of an option.
@@ -120,7 +132,20 @@ Hence, 3 constant value/vector (I₀,ω,φ) with the mode-dimension and 2 furthe
 
 This corresponds to I₀=[1,2,3], ω=[5,5,5]fs, φ=[0,1,½]π, t₀=20fs, τ=10fs, tₛ=0 fs, and tₑ=40 fs.
 
-## Combination of excitation
+### Phasor
+
+The identifier `phasor` corresponds to a phasor of the form
+
+    I=I₀·exp(-iω·t+φ) for t∈[tₛ,tₑ).
+
+It requires 6 entries. The first two are two real numbers corresponding to the start and end time. The next one is the mode dimension. The fourth one is the constant I₀ which has the mode-dimension. The last two are two real numbers: the period T and the initial phase φ in fractions of π. Example:
+
+    excitation_shape_t
+    name_t  phasor   0.0 40.0  3  1.0 2.0 3.0  100.0 .5
+
+This corresponds to I₀=[1,2,3], tₛ=0 fs, tₑ=40 fs, ω=2π/100, φ=.5·π.
+
++## Combination of excitation
 
 Finally, the real- and time-space shapes have to be combined with an order-parameter in order to finalize the setup of the excitation. The corresponding input-keyword is `excitations`. Each line following `excitations` corresponds to one excitation shape which is defined by 3 strings.  The first string shall be the order-parameter name, then time-shape indentifier, finalized by the real-space shape identifier. For example:
 
