@@ -156,16 +156,6 @@ The tight-binding input parameters are described in more detail [here](https://g
 Infinite damping minimization
 * `convergence_criteria` 1.0d-10 dimensionless convergence criteria on max torque
 
-## Monte Carlo
-* `n_Tsteps` 21 for the loop on T: start with Tini, finish with Tfin and do n_Tsteps
-* `Total_MC_Steps` 1000 
-* `T_relax` 20 number of thermalization steps
-* `T_auto` 5 measure steps occur every T_auto autocorrelation steps
-* `tracker` .F. tracks skyrmions
-* `ising` .T. Ising model: only up and down orientations
-* `print_relax` .F.
-* `do_fluct .T.` #for fluctuations: computes <Mj+Mi->, etc
-* `fluct_direction 1.0 0.0 0.0` #propagation direction of fluctuations to consider
 
 ## GNEB
 
