@@ -109,7 +109,7 @@ The keywords are:
     0.0 0.0 1.0
 
     atomtypes  2  #number of atom-types
-    Fe  2.3 0.0 0.0 F 1   #atom type: (name, mag. moment, mass, charge, displacement, number TB-orb.
+    Fe  2.3 0.0 0.0 F 1   #atom type: (name, magnetic moment (in muB), charge, mass (atomic mass unit), displacement, number TB-orb.
     Ag  0.0 1.0 1.0 T 2
 
     atoms 2    #number of atoms
@@ -213,6 +213,26 @@ Notice that the minimization parameters may affect the GNEB-calculation, since t
 * `timestep` 0.1d0                         #timestep used in minimize  
 * `min_Efreq` 100                          #frequency of writing out energy and torque information  
 * `convergence_criteria` 1.0d-6            #torque convergence criteria  
+
+## Metropolis
+
+* `Tini` 1.0d0 !lower bound temperature (K)
+* `Tfin` 30.0d0 !upper bound temperature (K)
+* `n_Tsteps`  1 !number of MC simulations at different T, uses Tini and Tfin
+* `Total_MC_Steps` 2000 !total number of MC steps per temperature
+* `T_relax`  20 !number of thermalization steps (will be T_relax*N)
+* `T_auto` 5 !measure steps occur every T_auto autocorrelation steps
+* `tracker` .F. !tracks skyrmions
+* `ising` .F. !Ising model: only up and down orientations
+* `do_fluct` .T. !for fluctuations
+* `fluct_direction` 0.0 1.0 0.0 #direction of first neighbour to consider when computing autocorrelations
+
+
+
+## Molecular Dynamics
+
+* `phonon_harmonic` <p>
+`1 1 1 1.0 ` #
 
 # Control of the modes
 This section provides the input to specify the initialization of the different, externally controlled order parameters.
