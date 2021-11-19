@@ -14,6 +14,7 @@ The background is defined as the coefficient given in the spin spiral part of th
 ## Spin spiral
 
 The general formula for creating a spin spiral is
+![](https://ibb.co/hmv9rgF)
 
 ## Skyrmion
 The creation of a skyrmion is the default case
