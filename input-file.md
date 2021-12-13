@@ -224,6 +224,9 @@ Notice that the minimization parameters may affect the GNEB-calculation, since t
 * `phonon_harmonic` <p>
 `1 1 1 1.0 ` !interaction between atoms 1 and 1, shell 1, amplitude in eV/nm^2 (only if read from input)
 
+* `damp_Fluid` 0.1 
+* `ensemble` NVT #NVE for microcanonical, NVT for canonical
+
 # Control of the modes
 This section provides the input to specify the initialization of the different, externally controlled order parameters.
 
