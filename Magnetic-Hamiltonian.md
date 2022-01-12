@@ -41,7 +41,28 @@ defines a DMI interaction between the nearest-neighbors of atom-type 1 with magn
 
 The keyword `magnetic_D_fft` (default false) allows to describe the DMI in Fourier space which saved computational time if the dipolar magnetic interaction is also calculated in Fourier space.
 
-## General exchange tensor
+## General Exchange tensor
+
+The Exchange and the Dzyaloshinskii–Moriya interaction (DMI) can also be given as a single matrix controlled by the `magnetic_r2_tensor` keyword. Compared to the Heisenberg exchange and DMI it requires an additional information about the bound direction where the tensor should apply. In that case, there is no need of a "source" of DMI; the general tensor is a purely mathematical form. The bound direction is given as 3 reals after the tensor written in line. All tensors for each bounds are being printed in the output for the user to check. 
+
+For example,
+
+    magnetic_r2_tensor
+    1 1 1  -6.1367d-3  0.1433d-3 -0.0333d-3  0.1433d-3 -5.9900d-3 -0.0578d-3 -0.0333d-3 -0.0578d-3 -6.2289d-3 -3.3222369641 -1.9465726106  0.0000003973
+
+defines an exchange tensor between atom type 1 and 1 for shell 1 first nearest neighbor. The exchange tensor is then given by
+
+    -6.1367d-3  0.1433d-3 -0.0333d-3
+     0.1433d-3 -5.9900d-3 -0.0578d-3
+    -0.0333d-3 -0.0578d-3 -6.2289d-3
+
+This exchange tensor should be applied along the bound
+
+    -3.3222369641 -1.9465726106  0.0000003973
+
+if there are no neighbors along that bound direction, the exchange tensor will be rotated along the bounds' neighbor.
+
+The keyword `magnetic_tensor_fft` (default false) allows to describe the general exchange tensor in Fourier space which saved computational time if the dipolar magnetic interaction is also calculated in Fourier space.
 
 ## Magnetic anisotropy
 
