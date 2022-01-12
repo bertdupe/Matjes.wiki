@@ -1,6 +1,6 @@
 This page includes all the interactions which can be used when evaluating the magnetic Hamiltonian:
 * [Heisenberg exchange](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#heisenberg-exchange)
-* [Dzyaloshinskii–Moriya interaction](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#dzyaloshinskii–moriya-interaction)
+* [Dzyaloshinskii–Moriya interaction](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#dzyaloshinskii–-moriya-interaction)
 * [General Exchange tensor](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#general–exchange-tensor)
 * [Magnetic anisotropy](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#magnetic-anisotropy)
 * [Dipolar interaction](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#dipolar-interaction)
@@ -43,7 +43,7 @@ The keyword `magnetic_D_fft` (default false) allows to describe the DMI in Fouri
 
 ## General Exchange tensor
 
-The Exchange and the Dzyaloshinskii–Moriya interaction (DMI) can also be given as a single matrix controlled by the `magnetic_r2_tensor` keyword. Compared to the Heisenberg exchange and DMI it requires an additional information about the bound direction where the tensor should apply. In that case, there is no need of a "source" of DMI; the general tensor is a purely mathematical form. The bound direction is given as 3 reals after the tensor written in line. All tensors for each bounds are being printed in the output for the user to check. 
+The Exchange and the Dzyaloshinskii–Moriya interaction (DMI) can also be given as a single matrix controlled by the `magnetic_r2_tensor` keyword. Compared to the Heisenberg exchange and DMI it requires an additional information about the direction where the tensor should apply. In that case, there is no need of a "source" of DMI; the general tensor is a purely mathematical form. The direction is given as 3 reals after the tensor written in line. All tensors for each bounds are printed in the output for the user to check. 
 
 For example,
 
@@ -60,7 +60,7 @@ This exchange tensor should be applied along the bound
 
     -3.3222369641 -1.9465726106  0.0000003973
 
-if there are no neighbors along that bound direction, the exchange tensor will be rotated along the bounds' neighbor.
+if there are no neighbors along the direction of reference, the exchange tensor will be rotated along the bounds' neighbor.
 
 The keyword `magnetic_tensor_fft` (default false) allows to describe the general exchange tensor in Fourier space which saved computational time if the dipolar magnetic interaction is also calculated in Fourier space.
 
