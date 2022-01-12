@@ -1,5 +1,5 @@
 This page includes all the interactions which can be used when evaluating the magnetic Hamiltonian:
-* [Heisenberg exchange](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#heisenberg-exchange)
+* [Heisenberg exchange](#heisenberg-exchange)
 * [Dzyaloshinskii–Moriya interaction](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#dzyaloshinskii–moriya-interaction)
 * [General Exchange tensor](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#general–exchange-tensor)
 * [Magnetic anisotropy](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#magnetic-anisotropy)
