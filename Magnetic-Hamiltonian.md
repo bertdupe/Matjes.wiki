@@ -1,6 +1,7 @@
 This page includes all the interactions which can be used when evaluating the magnetic Hamiltonian:
 * [Heisenberg exchange](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#heisenberg-exchange)
 * [Dzyaloshinskii–Moriya interaction](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#dzyaloshinskii–moriya-interaction)
+* [General Exchange tensor](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#general–exchange-tensor)
 * [Magnetic anisotropy](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#magnetic-anisotropy)
 * [Dipolar interaction](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#dipolar-interaction)
 * [Zeeman energy](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#zeeman-energy)
@@ -39,6 +40,8 @@ For example,
 defines a DMI interaction between the nearest-neighbors of atom-type 1 with magnitude 1meV and with an orientation defined by the nearest set of atom-type 2 atoms. 
 
 The keyword `magnetic_D_fft` (default false) allows to describe the DMI in Fourier space which saved computational time if the dipolar magnetic interaction is also calculated in Fourier space.
+
+## General exchange tensor
 
 ## Magnetic anisotropy
 
