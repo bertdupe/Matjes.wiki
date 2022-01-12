@@ -12,7 +12,7 @@ This page includes all the interactions which can be used when evaluating the ma
 
 Most interactions are inserted though a keyword, which is followed by a set of lines which include the different entries for that particular interaction. No empty lines or comment lines shall appear between the lines which would be treated as signature of the end of entries, however comments at the end of each line are possible. Each interaction keyword shall only appear once. 
 
-### Heisenberg exchange
+## Heisenberg exchange
 
 The Heisenberg exchange can be switched on through the keyword `magnetic_J`. This interaction the atom types of the connected atoms, the distance between them, and the real value. 
 
@@ -28,7 +28,7 @@ defines a Heisenberg exchange of magnitude 1.0meV between all atoms of atom-type
 
 The keyword `magnetic_J_fft` (default false) allows to describe the exchange interaction in Fourier space which saved computational time if the dipolar magnetic interaction is also calculated in Fourier space.
 
-### Dzyaloshinskii–Moriya interaction
+## Dzyaloshinskii–Moriya interaction
 
 The Dzyaloshinskii–Moriya interaction (DMI) is controlled by the `magnetic_D` keyword. Compared to the Heisenberg exchange it requires an additional atom type input which defines the non-magnetic "source" atom-type. With respect to the center position between the two magnetic atoms the first occurrence of the non-magnetic atom-type is searched which then defines the orientation of the DMI-vectors. Those orientations are provided in the printed output. 
 
@@ -41,7 +41,7 @@ defines a DMI interaction between the nearest-neighbors of atom-type 1 with magn
 
 The keyword `magnetic_D_fft` (default false) allows to describe the DMI in Fourier space which saved computational time if the dipolar magnetic interaction is also calculated in Fourier space.
 
-### General Exchange tensor
+## General Exchange tensor
 
 The Exchange and the Dzyaloshinskii–Moriya interaction (DMI) can also be given as a single matrix controlled by the `magnetic_r2_tensor` keyword. Compared to the Heisenberg exchange and DMI it requires an additional information about the direction where the tensor should apply. In that case, there is no need of a "source" of DMI; the general tensor is a purely mathematical form. The direction is given as 3 reals after the tensor written in line. All tensors for each bounds are printed in the output for the user to check. 
 
