@@ -1,14 +1,14 @@
 This page includes all the interactions which can be used when evaluating the magnetic Hamiltonian:
 * [Heisenberg exchange](#heisenberg-exchange)
-* [Dzyaloshinskii–Moriya interaction](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#dzyaloshinskii–moriya-interaction)
-* [General Exchange tensor](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#general–exchange-tensor)
-* [Magnetic anisotropy](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#magnetic-anisotropy)
-* [Dipolar interaction](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#dipolar-interaction)
-* [Zeeman energy](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#zeeman-energy)
-* [Biquadratic-exchange](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#biquadratic-exchange)
-* [4-spin interaction](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#4-spin-interaction)
-* [Magneto-electric coupling](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#magneto-electric-coupling)
-* [Magneto-temperature coupling](https://github.com/bertdupe/Matjes/wiki/Magnetic-Hamiltonian#magneto-temperature-coupling)
+* [Dzyaloshinskii–Moriya interaction](#dzyaloshinskii–moriya-interaction)
+* [General Exchange tensor](#general–exchange-tensor)
+* [Magnetic anisotropy](#magnetic-anisotropy)
+* [Dipolar interaction](#dipolar-interaction)
+* [Zeeman energy](#zeeman-energy)
+* [Biquadratic-exchange](#biquadratic-exchange)
+* [4-spin interaction](#4-spin-interaction)
+* [Magneto-electric coupling](#magneto-electric-coupling)
+* [Magneto-temperature coupling](#magneto-temperature-coupling)
 
 Most interactions are inserted though a keyword, which is followed by a set of lines which include the different entries for that particular interaction. No empty lines or comment lines shall appear between the lines which would be treated as signature of the end of entries, however comments at the end of each line are possible. Each interaction keyword shall only appear once. 
 
