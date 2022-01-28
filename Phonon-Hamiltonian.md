@@ -23,7 +23,12 @@ defines a force constant of magnitude 1.0meV between all atoms of atom-type 1 wh
 
 ## Force tensor
 
-not implemented except when starting from DFT (could be implemented relatively easily)
+You have the possibility to input the full Force tensor. The format is shown below. The force tensor have to be written in line (should not matter because force tensors are symmetric). You need to tell the code along which direction the force tensor should be applied. The tensor will then be rotated for each of the bounds.
+
+    force_tensor
+    1 1 1 Fxx Fxy Fxz Fyx Fyy Fyz Fzx Fzy Fzz Rx Ry Rz
+
+This input means that you have a non-zero force tensor between atom 1 and atom 1 for the first nearest neighbor along the direction Rx Ry Rz. The force tensor is then applied with the sign of 'c_phtensor' which is by default -1. It can be changed in the input
 
 ## Acoustic sum rule
 
