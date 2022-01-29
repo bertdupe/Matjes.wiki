@@ -36,8 +36,7 @@ The acoustic sum rule (ASR) is taken into account automatically. It enforces tha
 
 ## Dipolar interaction
 
-NOT IMPLEMENTED YET
-The dipolar interaction can be calculated using either the conventional Hamiltonian setup or the more efficient discrete fourier-transformation implementation which requires FFTW3 ([CPP_FFTW3](https://github.com/bertdupe/Matjes/wiki/Installation#other-flags)). It is highly advised to use the fft implementation which will be much faster even for medium-sized computational grids. In case of periodic boundary conditions the number of considered periodic cells has to be specified through `mag_dip_period_cut`, in case of open boundaries the respective value is ignored. 
+The dipolar interaction can be calculated using either the conventional Hamiltonian setup or the more efficient discrete fourier-transformation implementation which requires FFTW3 ([CPP_FFTW3](https://github.com/bertdupe/Matjes/wiki/Installation#other-flags)). It is highly advised to use the fft implementation which will be much faster even for medium-sized computational grids. In case of periodic boundary conditions the number of considered periodic cells has to be specified through `mag_dip_period_cut`, in case of open boundaries the respective value is ignored. In the ferroelectric case, the surface charges can be considered. So far no conditions on the charges are implemented - like in the magnetic case.
 
 The inputs are:
 
