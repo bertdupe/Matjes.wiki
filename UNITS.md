@@ -6,6 +6,7 @@ The units of the code are
 * nm for the distances
 * Tesla for the magnetic fields
 * eV for the force constants
+* Kelvin for the temperature
 * the magnetization and the atomic displacements have no units
 
 in the files constant.f90, all units are being converted
