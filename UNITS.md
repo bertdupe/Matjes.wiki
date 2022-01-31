@@ -7,6 +7,8 @@ The units of the code are
 * Tesla for the magnetic fields
 * eV for the force constants
 * Kelvin for the temperature
+* V/nm for the electric field
+* C.nm for the born effective charge
 * the magnetization and the atomic displacements have no units
 
-in the files constant.f90, all units are being converted
+in the files constant.f90, all units are being converted. There is also a basic unit converter that is implemented but not linked in the code yet. I am looking for the best place to put it.
