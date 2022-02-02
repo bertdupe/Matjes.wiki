@@ -1,6 +1,6 @@
 Welcome to the Matjes wikipage!
 
-The Matjes code is developed in the [Nanomat group](http://www.nanomat.ulg.ac.be) group of Dr. Bertrand Dupé and Prof. M. Verstraete in Liège (Belgium).
+The Matjes code is developed in the group of Dr. Bertrand Dupé in Liège (Belgium).
 
 Before using and/or modifying Matjes, you should read the small tutorial regarding [[GitHub|Tutorial for GitHub]].
 
