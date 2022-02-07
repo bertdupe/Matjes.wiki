@@ -7,6 +7,7 @@ It is split up into the following sections:
 * [Lattice setup](https://github.com/bertdupe/Matjes/wiki/input-file#lattice-setup)
 * [Simulation mode specifications](https://github.com/bertdupe/Matjes/wiki/input-file#simulation-mode-specifications)
 * [Control of the modes](https://github.com/bertdupe/Matjes/wiki/input-file#control-of-the-modes)
+* [Random number generator](https://github.com/bertdupe/Matjes/wiki/input-file#random-number-generator)
 
 # Simulation type
 
@@ -317,4 +318,18 @@ and
 * `CalTheta` .F.       calcul les fichier de configuration en fonction de theta et phi
 * `Energy_Distrib` .F.     calcul le densité de distribution de l'énergie
 * `energy_detail` .F.     keeps more detail about the origin of the Hamiltonian energy output (e.g. for Energy_Distrib)
+
+# Random number generator
+
+By default the random number generator is the GNU rnd. Two other random number generators can be chosen:
+* the internal _mtprng_ which can be used with the preprocessor flag -DCPP_MRG
+* the mkl random number generator which can be used if the MKL libraries are correctly linked.
+In both cases, the random numbers are generated at the beginning of each step and can be printed by setting `print_rnd` to True. When both are chosen by the user, some tags in the code can change between the 2
+* `rnd_num_type` can be 1 for internal random numbers and 2 for the mkl.
+
+if the MKL are chosen, more options can be chosen
+* `vsl_method` is VSL_RNG_METHOD_GAUSSIAN_BOXMULLER by default
+* `vsl_brng` is VSL_BRNG_MT19937 by default
+if you want to know more, you can go to the website of the mkl libraries.
+
 
