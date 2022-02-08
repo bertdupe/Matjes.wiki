@@ -223,7 +223,7 @@ Notice that the minimization parameters may affect the GNEB-calculation, since t
 ## Molecular Dynamics
 
 * `phonon_harmonic` <p>
-`1 1 1 1.0 ` !interaction between atoms 1 and 1, shell 1, amplitude in eV/nm^2 (only if read from input)
+`1 1 1 1.0d-3 ` !interaction between atoms 1 and 1, shell 1, amplitude in eV/nm^2 (only if read from input)
 <p>
 OR
 <p>
