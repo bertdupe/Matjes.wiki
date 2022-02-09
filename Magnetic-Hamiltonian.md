@@ -104,7 +104,7 @@ The inputs are:
 
 ## Zeeman energy
 
-The Zeeman energy will automatically be taken into account if the external magnetic field `H_ext` is non-zero. Alternatively, it can be manually switched on through the logical keyword `enable_zeeman T` which might be necessary in case of time-dependent external magnetic field changes.
+The Zeeman energy will automatically be taken into account if the external magnetic field `H_ext` is non-zero. Alternatively, it can be manually switched on through the logical keyword `enable_H T` which might be necessary in case of time-dependent external magnetic field changes.
 
 ## 4-spin interaction
 
