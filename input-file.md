@@ -153,6 +153,8 @@ The tight-binding input parameters are described in more detail [here](https://g
     update_time .false.         #pas de temps adaptatif
     discretization 15           #nombre de point par période
     calc_topo  F                #enable/disable calculation of skyrmion number
+    update_time F.              #enable/disable the time step to change as a function of simulation step
+    discretization 15           #number of points that will describe one precession (t=2.0d0*pi*hbar/max_B/discretization)
  
 Infinite damping minimization
 * `convergence_criteria` 1.0d-10 dimensionless convergence criteria on max torque
