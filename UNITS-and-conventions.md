@@ -1,3 +1,11 @@
+# Conventions of the Hamiltonian
+
+The code has 3 Hamiltonian implemented: A magnetic Hamiltonian based on an extended Heisenberg scheme, an phonon Hamiltonian and a tight binding Hamiltonian.
+
+## The magnetic Hamiltonian
+
+# Units
+
 The units are becoming a problem in Matjes. There is therefore a unit converter implemented in the code so that people can use whatever they want.
 The units of the code are
 * eV for the energies
