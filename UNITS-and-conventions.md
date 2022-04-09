@@ -4,6 +4,7 @@ The code has 3 Hamiltonian implemented: A magnetic Hamiltonian based on an exten
 
 ## The magnetic Hamiltonian
 
+The magnetic Hamiltonian can be written in the form $H=\sum_{I,j}$
 # Units
 
 The units are becoming a problem in Matjes. There is therefore a unit converter implemented in the code so that people can use whatever they want.
