@@ -122,7 +122,7 @@ This corresponds to I₀=[1,2,3], t₀=-10fs, k=0.1, tₛ=0 fs, and tₑ=40 fs. 
 
 The identifier `EMwave` corresponds to a wave modulated by a Gaussian distribution localized at t₀ and defined between the start time (tₛ) and the end time (tₑ):
 
- I=I₀·cos(2π/ω·t+φ)·e^(-(t-t₀)²/τ²) for t∈[tₛ,tₑ).
+ I=I₀·cos(ωt+φ)·e^(-(t-t₀)²/τ²) for t∈[tₛ,tₑ).
 
 Here, I₀, ω, and φ are vectors in the mode-dimension space.
 Hence, 3 constant value/vector (I₀,ω,φ) with the mode-dimension and 2 further reals (t₀ and τ) have to be defined:
@@ -130,7 +130,7 @@ Hence, 3 constant value/vector (I₀,ω,φ) with the mode-dimension and 2 furthe
     excitation_shape_t
     name_t  EMwave   0.0 40.0  3  1.0 2.0 3.0  5.0 5.0 5.0  0.0 1.0 0.5  20.0  10.0
 
-This corresponds to I₀=[1,2,3], ω=[5,5,5]fs, φ=[0,1,½]π, t₀=20fs, τ=10fs, tₛ=0 fs, and tₑ=40 fs.
+This corresponds to I₀=[1,2,3], ω=[5,5,5] 2pi/fs, φ=[0,1,½]π, t₀=20fs, τ=10fs, tₛ=0 fs, and tₑ=40 fs.
 
 ### Phasor
 
