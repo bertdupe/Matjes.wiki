@@ -4,7 +4,7 @@ The Matjes code has several level of parallelization to allow the a significant 
 
 there are many courses online about the different parallelization. We will give here only a very small introduction so that a beginner user can start with the topic and use basic parallelizations
 The different parallelization procedure are divided into 2 parts: the one that share the memory (OpenMP for example) and those who do not share the memory (MPI).
-When the parallelization shares memory 
+When the parallelization shares memory, there is no need of a communicator to exchange information. The compiler only books some memory regions and executes the calculations on separate cores but on the same node.
 
 ### OpenMP parallelization
 
