@@ -6,6 +6,8 @@ there are many courses online about the different parallelization. We will give 
 The different parallelization procedure are divided into 2 parts: the one that share the memory (OpenMP for example) and those who do not share the memory (MPI).
 When the parallelization shares memory, there is no need of a communicator to exchange information. The compiler only books some memory regions and executes the calculations on separate cores but on the same node.
 
+![-](https://user-images.githubusercontent.com/26724856/173395706-cd6999ef-39be-4c10-a5e2-3ccc1bf9b7bb.png)
+
 ### OpenMP parallelization
 
 The openMP parallelization is used when large sums are calculated. Large involves typically 1M terms. This can occur when the lattice size is higher than 1000x1000 for example. It can also be used to accelerate the FFTW.
