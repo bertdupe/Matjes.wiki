@@ -1,5 +1,11 @@
 The Matjes code has several level of parallelization to allow the a significant speedup on cluster. At the moment, we have implemented a two level Message Passing Interface (MPI) or CUDA and one level OpenMP.
 
+### crash course
+
+there are many courses online about the different parallelization. We will give here only a very small introduction so that a beginner user can start with the topic and use basic parallelizations
+The different parallelization procedure are divided into 2 parts: the one that share the memory (OpenMP for example) and those who do not share the memory (MPI).
+When the parallelization shares memory 
+
 ### OpenMP parallelization
 
 The openMP parallelization is used when large sums are calculated. Large involves typically 1M terms. This can occur when the lattice size is higher than 1000x1000 for example. It can also be used to accelerate the FFTW.
@@ -11,4 +17,4 @@ to come
 
 ### MPI parallelization
 
-The MPI parallelization is the more advanced because it is used more often. It have the advantage of being
+The MPI parallelization is the more advanced because it is used more often. It have the advantage of being a splitting the memory used per MPI processes and allow larger calculations
