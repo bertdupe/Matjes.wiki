@@ -23,4 +23,5 @@ to come
 
 ### MPI parallelization
 
-The MPI parallelization is the more advanced because it is used more often. It have the advantage of being a splitting the memory used per MPI processes and allow larger calculations
+The MPI parallelization is the more advanced because it is used more often. It have the advantage of being a splitting the memory used per MPI processes and allow larger calculations.
+The MPI communication is split into 2 levels. These 2 levels are used especially in the Monte Carlo simulations or the dynamics simulations when non-zero temperature is used. In that case the ------ parallelization is splitting the temperatures on N_inner processors and the ---- parallelization is splitting the Hamiltonian between the N_outer processors. The code check that the N_inner* N_outer is smaller or equal to the total number of processors requested for the simulation.
