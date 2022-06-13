@@ -4,7 +4,11 @@ The Matjes code has several level of parallelization to allow the a significant 
 
 there are many courses online about the different parallelization. We will give here only a very small introduction so that a beginner user can start with the topic and use basic parallelizations
 The different parallelization procedure are divided into 2 parts: the one that share the memory (OpenMP for example) and those who do not share the memory (MPI).
-When the parallelization shares memory, there is no need of a communicator to exchange information. The compiler only books some memory regions and executes the calculations on separate cores but on the same node.
+When the parallelization shares memory, there is no need of a communicator to exchange information. The compiler only books some memory regions and executes the calculations on separate cores but on the same node. On the figure below, the OpenMP parallelization corresponds to the red links that occur between the different cores within node i and j BUT NOT between the nodes.
+
+On the other hand, the MPI parallelization corresponds to a parallelization between the nodes. In practice, it means that the do not share the Cache memory (where the calculations are done before they are stored on the hard drive). Therefore, for the program to coordinate between the nodes, the main CPU (called the master thread) has to send the information from node i to node j so that both nodes can work on a different chunk of data. This operation involves a communication through the network. When the operation is done, the main CPU must gather the results of the calculations.
+
+In practice, when the code is compiled with MPI and/or OMP parallelization the wrapper MPIRUN or MPIEXEC (other names are possible) is taking care of the number of CPUs assigned to the execution. On large clusters, workload managers (usually slurm) are used to tell the operating system how much processes should be dedicated to OMP and/or MPI tasks. All these variables are architecture dependent and you should contact your system administrator for more information.
 
 ![-](https://user-images.githubusercontent.com/26724856/173395706-cd6999ef-39be-4c10-a5e2-3ccc1bf9b7bb.png)
 
