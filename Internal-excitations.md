@@ -8,8 +8,9 @@ The input looks like this:
 * `gra_ft_Ham` calculate the FT of the Hamiltonian
 * `calc_evec` calculate the Eigenvectors
 * `q_N_highsym 4` number of high symmetry path
-* `q_highs_pts
-0.0 0.0 0.0     1 Gamma
-0.333 0.333 0.0 1 R
-0.5 0.0 0.0     1 M
-0 0 0           1  Gamma`
+
+    q_highs_pts
+    0.0 0.0 0.0     1 Gamma
+    0.333 0.333 0.0 1 R
+    0.5 0.0 0.0     1 M
+    0 0 0           1  Gamma`
