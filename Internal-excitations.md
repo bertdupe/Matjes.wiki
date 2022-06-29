@@ -19,4 +19,8 @@ Then, the high symmetry points along the path are given
     0.5 0.0 0.0     1 M
     0 0 0           1  Gamma
 
-* `q_highs_dist 0.002` to obtain a uniform path, the distance between the 2 successive k-points is given.  
+* `q_highs_dist 0.002` to obtain a uniform path, the distance between the 2 successive k-points is given.
+
+# Fourier transform of the effective field
+
+to come
