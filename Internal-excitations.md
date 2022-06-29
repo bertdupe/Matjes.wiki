@@ -4,12 +4,14 @@ It is possible to study the excitations such as magnon or phonon. The problem is
 
 It is possible to calculate the FT of the Hamiltonian of the chemical unit cell. In that case, the Hamiltonian is multiplied by exp(ikr) with r is the distance between the central atom and the neighbor considered. The obtained metrix is then Bloch diagonal and can be diagonalized for each k-point. It is possible to obtain also the Eigenvectors for each of the eigenvalues.
 
+In this particular case, the size of the unit cell must be 1 1 1 i.e. `Nsize 1 1 1`
+
 The input looks like this:
 * `gra_ft_Ham` calculate the FT of the Hamiltonian
 * `calc_evec` calculate the Eigenvectors
 * `q_N_highsym 4` number of high symmetry path
 
-toto
+Then, the high symmetry points along the path are given
 
     q_highs_pts
     0.0 0.0 0.0     1 Gamma
@@ -17,4 +19,4 @@ toto
     0.5 0.0 0.0     1 M
     0 0 0           1  Gamma
 
-** nono **
+* `q_highs_dist 0.002` to obtain a uniform path, 
