@@ -5,4 +5,4 @@ It is possible to study the excitations such as magnon or phonon. The problem is
 It is possible to calculate the FT of the Hamiltonian of the chemical unit cell. In that case, the Hamiltonian is multiplied by exp(ikr) with r is the distance between the central atom and the neighbor considered. The obtained metrix is then Bloch diagonal and can be diagonalized for each k-point. It is possible to obtain also the Eigenvectors for each of the eigenvalues.
 
 The input looks like this
-`calc_evec` calculate the Eigenvectors
+*`calc_evec` calculate the Eigenvectors
