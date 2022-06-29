@@ -9,7 +9,7 @@ The input looks like this:
 * `calc_evec` calculate the Eigenvectors
 * `q_N_highsym 4` number of high symmetry path
 
-*toto*
+toto
 
     q_highs_pts
     0.0 0.0 0.0     1 Gamma
