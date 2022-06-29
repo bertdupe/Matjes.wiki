@@ -1,0 +1,1 @@
+It is possible to use different random numbers generators. So far, 2 random numbers are implemented: the GNU and the MKL
