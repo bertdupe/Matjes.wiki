@@ -2,8 +2,32 @@ It is possible to use different random numbers generators. So far, 3 random numb
 
 ` rnd_num_type 1, 2 or 3`
 
-# rnd_num_type 1 The GNU end number generator
+The random numbers are all picked up at the same time and then read from a table. In the spin dynamics, they are picked up at each time step for the whole lattice.
 
-# rnd_num_type 2 The MKL end number generator
+# the different and number generator
 
-# rnd_num_type 3 The MTPRNG end number generator
+## rnd_num_type 1 The GNU end number generator
+
+The GNU random number generator is initialized based on the normal one.
+
+`call random_number(r)`
+
+It is a normal distribution of random number between 0 and 1. several option can be chosen depending on what you want.
+
+`print_rnd .F.` print the series of random numbers in files rnd_num_
+`rnd_noise .F.` enforce random noise even if no temperature is given in the input. This is over-ruled if the a temperature is set in the input.
+`mean 1.0d0` mean of the distribution
+`sigma 1.0d0` sigma of the distribution
+ 
+
+## rnd_num_type 2 The MKL end number generator
+
+## rnd_num_type 3 The MTPRNG end number generator
+
+# The distribution
+
+The different distribution can be chosen depending on the variable
+
+`name_rnd uniform|normal|exponential|gamma|chi square|inverse gamma|weibull|cauchy|student t|laplace|log-normal|beta`
+
+## distribution for the 
