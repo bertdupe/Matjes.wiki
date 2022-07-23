@@ -38,4 +38,6 @@ The different distribution can be chosen depending on the variable
 
 `name_rnd uniform|normal|exponential|gamma|chi square|inverse gamma|weibull|cauchy|student t|laplace|log-normal|beta`
 
-## distribution for the 
+The library is inspired from: http://www.johndcook.com/julia_rng.html. Original author in julia : John D Cook
+coded : Sukhbinder in fortran
+Date : 28th Feb 2012
