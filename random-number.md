@@ -15,10 +15,16 @@ The GNU random number generator is initialized based on the normal one.
 It is a normal distribution of random number between 0 and 1. several option can be chosen depending on what you want.
 
 `print_rnd .F.` print the series of random numbers in files rnd_num_
+
 `rnd_noise .F.` enforce random noise even if no temperature is given in the input. This is over-ruled if the a temperature is set in the input.
+
 `mean 1.0d0` mean of the distribution
+
 `sigma 1.0d0` sigma of the distribution
- 
+
+`min_rnd_val 0.0d0` minimum value of the random number
+
+`max_rnd_val 1.0d0` maximum value of the random number
 
 ## rnd_num_type 2 The MKL end number generator
 
