@@ -6,7 +6,7 @@ The random numbers are all picked up at the same time and then read from a table
 
 # the different and number generator
 
-## rnd_num_type 1 The GNU end number generator
+## rnd_num_type 1 The GNU end number generator (default)
 
 The GNU random number generator is initialized based on the normal one.
 
@@ -18,7 +18,7 @@ It is a normal distribution of random number between 0 and 1. several option can
 
 `rnd_noise .F.` enforce random noise even if no temperature is given in the input. This is over-ruled if the a temperature is set in the input.
 
-`mean 1.0d0` mean of the distribution
+`mean 0.0d0` mean of the distribution
 
 `sigma 1.0d0` sigma of the distribution
 
@@ -29,6 +29,8 @@ It is a normal distribution of random number between 0 and 1. several option can
 ## rnd_num_type 2 The MKL end number generator
 
 ## rnd_num_type 3 The MTPRNG end number generator
+
+The MTPRNG random number generator has the same option as the GNU.
 
 # The distribution
 
