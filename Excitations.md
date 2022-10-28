@@ -152,7 +152,7 @@ The identifier
     excitation_shape_r
     shape file
 
-will allow you to read the excitation from a file. The file should then be called shape_file (so "name of the shape"_file). The file must be formatted with the number of columns equal the dimension of the mode. The number of line is then the number of sites in the supercell.
+will allow you to read the excitation from a file. The file should then be called shape_file (so "name of the shape"_file). The file must be formatted with the number of columns equal the dimension of the mode. The number of line is then the number of sites in the supercell. Then for each of the position, the excitation is updated by adding the component read in the file to the order parameter times the temporal part.
 
 ### Combination of excitation
 
