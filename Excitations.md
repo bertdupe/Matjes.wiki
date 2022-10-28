@@ -145,7 +145,16 @@ It requires 6 entries. The first two are two real numbers corresponding to the s
 
 This corresponds to I₀=[1,2,3], tₛ=0 fs, tₑ=40 fs, ω=2π/100, φ=.5·π.
 
-+## Combination of excitation
+### Excitation from a file
+
+The identifier
+
+    excitation_shape_r
+    shape file
+
+will allow you to read the excitation from a file. The file should then be called shape_file (so "name of the shape"_file). The file must be formatted with the number of columns equal the dimension of the mode. The number of line is then the number of sites in the supercell.
+
+### Combination of excitation
 
 Finally, the real- and time-space shapes have to be combined with an order-parameter in order to finalize the setup of the excitation. The corresponding input-keyword is `excitations`. Each line following `excitations` corresponds to one excitation shape which is defined by 3 strings.  The first string shall be the order-parameter name, then time-shape indentifier, finalized by the real-space shape identifier. For example:
 
